@@ -1,0 +1,50 @@
+/* Featherlite: background video for Cover and Group. Loaded only when used. */
+.fl-has-video-bg {
+	position: relative;
+	overflow: hidden;
+}
+
+.fl-video-bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.8s ease;
+}
+
+.fl-video-bg.is-ready {
+	opacity: 1;
+}
+
+/* Cover the box at 16:9 whatever its shape. */
+.fl-video-bg > iframe,
+.fl-video-bg > video {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(100%, 177.78cqh);
+	height: max(100%, 56.25cqw);
+	border: 0;
+	transform: translate(-50%, -50%);
+	object-fit: cover;
+}
+
+.fl-video-bg {
+	container-type: size;
+}
+
+/* Group: keep its content above the video. Cover already layers its overlay
+   and content above. */
+.wp-block-group.fl-has-video-bg > :not(.fl-video-bg, .fl-shape) {
+	position: relative;
+	z-index: 1;
+}
+
+/* Cover: background image, then video, then overlay, then content. */
+.wp-block-cover.fl-has-video-bg > .wp-block-cover__image-background { z-index: 0; }
+.wp-block-cover.fl-has-video-bg > .fl-video-bg { z-index: 1; }
+.wp-block-cover.fl-has-video-bg > .wp-block-cover__background { z-index: 2; }
+.wp-block-cover.fl-has-video-bg > .wp-block-cover__inner-container { z-index: 3; }
+.wp-block-cover.fl-has-video-bg > .fl-shape { z-index: 4; }

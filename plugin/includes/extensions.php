@@ -33,12 +33,14 @@ function featherlite_blocks_ext_attributes() {
 			'flShapeTop'    => array( 'type' => 'object' ),
 			'flShapeBottom' => array( 'type' => 'object' ),
 			'flAnimatedBg'  => array( 'type' => 'object' ),
+			'flVideoBg'     => array( 'type' => 'object' ),
 		),
 		'core/cover'   => array(
 			'flShapeTop'    => array( 'type' => 'object' ),
 			'flShapeBottom' => array( 'type' => 'object' ),
 			'flAnimatedBg'  => array( 'type' => 'object' ),
 			'flParallax'    => array( 'type' => 'object' ),
+			'flVideoBg'     => array( 'type' => 'object' ),
 		),
 		'core/column'  => array(
 			'flColumn' => array( 'type' => 'object' ),
@@ -70,7 +72,7 @@ add_filter( 'register_block_type_args', 'featherlite_blocks_ext_register_attribu
  * Front-end assets for the extensions. Registered here, enqueued on demand.
  */
 function featherlite_blocks_ext_register_assets() {
-	$css = array( 'visibility', 'animate', 'shapes', 'parallax', 'animated-bg', 'columns' );
+	$css = array( 'visibility', 'animate', 'shapes', 'parallax', 'animated-bg', 'columns', 'video-bg' );
 
 	foreach ( $css as $file ) {
 		$path = FEATHERLITE_BLOCKS_DIR . 'assets/css/' . $file . '.css';
@@ -88,6 +90,12 @@ function featherlite_blocks_ext_register_assets() {
 		wp_register_script_module(
 			'featherlite-animate',
 			FEATHERLITE_BLOCKS_URL . 'assets/js/animate.js',
+			array(),
+			FEATHERLITE_BLOCKS_VERSION
+		);
+		wp_register_script_module(
+			'featherlite-video-bg',
+			FEATHERLITE_BLOCKS_URL . 'assets/js/video-bg.js',
 			array(),
 			FEATHERLITE_BLOCKS_VERSION
 		);
@@ -228,7 +236,7 @@ function featherlite_blocks_ext_decorate( $html, $classes, $styles = array() ) {
 function featherlite_blocks_ext_render( $html, $block ) {
 	$attrs = $block['attrs'] ?? array();
 
-	if ( '' === trim( $html ) || ! array_intersect_key( $attrs, array_flip( array( 'flHide', 'flAnim', 'flShapeTop', 'flShapeBottom', 'flAnimatedBg', 'flParallax', 'flColumn', 'flReverseMobile' ) ) ) ) {
+	if ( '' === trim( $html ) || ! array_intersect_key( $attrs, array_flip( array( 'flHide', 'flAnim', 'flShapeTop', 'flShapeBottom', 'flAnimatedBg', 'flParallax', 'flColumn', 'flReverseMobile', 'flVideoBg' ) ) ) ) {
 		return $html;
 	}
 
@@ -326,6 +334,41 @@ function featherlite_blocks_ext_render( $html, $block ) {
 		wp_enqueue_style( 'featherlite-ext-columns' );
 	}
 
+	// YouTube / Vimeo / file background video, created by JS after load.
+	$video_bg = '';
+	$vbg      = is_array( $attrs['flVideoBg'] ?? null ) ? $attrs['flVideoBg'] : array();
+	if ( ! empty( $vbg['url'] ) ) {
+		$video = featherlite_blocks_parse_video(
+			$vbg['url'],
+			array(
+				'autoplay'   => 1,
+				'mute'       => 1,
+				'muted'      => 1,
+				'loop'       => 1,
+				'controls'   => 0,
+				'playsinline' => 1,
+				'background' => 1,
+			)
+		);
+		if ( $video ) {
+			if ( 'youtube' === $video['provider'] ) {
+				// YouTube only loops a single video when given a playlist.
+				$video['embed'] = add_query_arg( 'playlist', $video['id'], $video['embed'] );
+			}
+			$classes[] = 'fl-has-video-bg';
+			$video_bg  = sprintf(
+				'<div class="fl-video-bg" aria-hidden="true" data-provider="%1$s" data-src="%2$s"%3$s></div>',
+				esc_attr( $video['provider'] ),
+				esc_url( $video['embed'] ),
+				! empty( $vbg['mobile'] ) ? ' data-mobile="1"' : ''
+			);
+			wp_enqueue_style( 'featherlite-ext-video-bg' );
+			if ( function_exists( 'wp_enqueue_script_module' ) ) {
+				wp_enqueue_script_module( 'featherlite-video-bg' );
+			}
+		}
+	}
+
 	// Shape dividers.
 	$top    = featherlite_blocks_ext_shape( $attrs['flShapeTop'] ?? null, 'top' );
 	$bottom = featherlite_blocks_ext_shape( $attrs['flShapeBottom'] ?? null, 'bottom' );
@@ -337,7 +380,7 @@ function featherlite_blocks_ext_render( $html, $block ) {
 	$html = featherlite_blocks_ext_decorate( $html, $classes, $styles );
 
 	// Insert markup just inside the outer element.
-	$inner_start = $top . $link;
+	$inner_start = $video_bg . $top . $link;
 	if ( $inner_start || $bottom ) {
 		$html = trim( $html );
 		if ( $inner_start ) {

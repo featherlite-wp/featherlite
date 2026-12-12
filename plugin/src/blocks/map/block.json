@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/map",
+	"version": "0.1.0",
+	"title": "Map",
+	"category": "featherlite",
+	"icon": "location-alt",
+	"description": "An OpenStreetMap or Google map with a marker. No API key needed. Can wait for a click before loading.",
+	"keywords": [ "map", "location", "address", "openstreetmap", "google maps" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"provider": { "type": "string", "default": "osm" },
+		"address": { "type": "string", "default": "" },
+		"lat": { "type": "number" },
+		"lng": { "type": "number" },
+		"zoom": { "type": "number", "default": 15 },
+		"height": { "type": "number", "default": 420 },
+		"grayscale": { "type": "boolean", "default": false },
+		"clickToLoad": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true },
+		"shadow": true,
+		"__experimentalBorder": { "radius": true, "width": true, "color": true, "style": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

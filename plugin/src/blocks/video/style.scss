@@ -1,0 +1,127 @@
+.wp-block-featherlite-video {
+	position: relative;
+	overflow: hidden;
+	background: #000;
+
+	&.is-trigger-button {
+		display: inline-block;
+		overflow: visible;
+		background: none;
+	}
+
+	&__facade {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	&__poster {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.4s ease;
+	}
+
+	&__facade:hover &__poster {
+		transform: scale(1.03);
+	}
+
+	&__play {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 4.5rem;
+		height: 4.5rem;
+		border-radius: 50%;
+		background: var(--wp--preset--color--primary, #2f55e4);
+		color: #fff;
+		box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+		svg {
+			margin-inline-start: 4px;
+		}
+	}
+
+	&__facade:hover &__play,
+	&__button:hover &__play {
+		transform: scale(1.08);
+		box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.25);
+	}
+
+	&__button {
+		display: inline-flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+
+		.wp-block-featherlite-video__play {
+			width: 3.5rem;
+			height: 3.5rem;
+		}
+	}
+
+	&__player {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	// Popup.
+	&__dialog {
+		width: min(1100px, calc(100vw - 2rem));
+		max-width: none;
+		padding: 0;
+		border: 0;
+		background: #000;
+		overflow: visible;
+
+		&::backdrop {
+			background: rgba(0, 0, 0, 0.85);
+		}
+	}
+
+	&__frame {
+		position: relative;
+		max-height: calc(100dvh - 4rem);
+		margin-inline: auto;
+	}
+
+	&__close {
+		position: absolute;
+		bottom: 100%;
+		inset-inline-end: 0;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: #fff;
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__poster,
+		&__play {
+			transition: none;
+		}
+	}
+}

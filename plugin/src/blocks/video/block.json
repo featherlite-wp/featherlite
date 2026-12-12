@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/video",
+	"version": "0.1.0",
+	"title": "Video (privacy-friendly)",
+	"category": "featherlite",
+	"icon": "video-alt3",
+	"description": "YouTube, Vimeo or a video file. Nothing loads from the video site until the visitor presses play. Can open in a popup.",
+	"keywords": [ "youtube", "vimeo", "video", "popup", "play button", "embed" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"url": { "type": "string", "default": "" },
+		"posterId": { "type": "number" },
+		"posterUrl": { "type": "string", "default": "" },
+		"remoteThumb": { "type": "boolean", "default": true },
+		"title": { "type": "string", "default": "" },
+		"mode": { "type": "string", "default": "inline" },
+		"trigger": { "type": "string", "default": "image" },
+		"buttonText": { "type": "string", "default": "Watch the video" },
+		"aspectRatio": { "type": "string", "default": "16/9" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true },
+		"shadow": true,
+		"__experimentalBorder": { "radius": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

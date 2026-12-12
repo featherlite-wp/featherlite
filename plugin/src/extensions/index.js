@@ -31,12 +31,14 @@ const EXTRA_ATTRIBUTES = {
 		flShapeTop: { type: 'object' },
 		flShapeBottom: { type: 'object' },
 		flAnimatedBg: { type: 'object' },
+		flVideoBg: { type: 'object' },
 	},
 	'core/cover': {
 		flShapeTop: { type: 'object' },
 		flShapeBottom: { type: 'object' },
 		flAnimatedBg: { type: 'object' },
 		flParallax: { type: 'object' },
+		flVideoBg: { type: 'object' },
 	},
 	'core/column': { flColumn: { type: 'object' } },
 	'core/columns': { flReverseMobile: { type: 'boolean' } },
@@ -225,6 +227,7 @@ const SectionPanels = ( { name, attributes, setAttributes } ) => {
 	const [ bottom, updateBottom ] = useUpdater( attributes, setAttributes, 'flShapeBottom' );
 	const [ bg, updateBg ] = useUpdater( attributes, setAttributes, 'flAnimatedBg' );
 	const [ px, updatePx ] = useUpdater( attributes, setAttributes, 'flParallax' );
+	const [ vbg, updateVbg ] = useUpdater( attributes, setAttributes, 'flVideoBg' );
 
 	return (
 		<>
@@ -263,6 +266,28 @@ const SectionPanels = ( { name, attributes, setAttributes } ) => {
 					) }
 				</PanelBody>
 			) }
+
+			<PanelBody title={ __( 'Video background', 'featherlite-blocks' ) } initialOpen={ false }>
+				<TextControl
+					label={ __( 'YouTube, Vimeo or video file link', 'featherlite-blocks' ) }
+					type="url"
+					value={ vbg.url || '' }
+					onChange={ ( v ) => updateVbg( { url: v } ) }
+					placeholder="https://"
+					help={ __( 'Plays muted and looped behind the content. Loads after the page, never for visitors who prefer reduced motion. YouTube and Vimeo are contacted when it loads.', 'featherlite-blocks' ) }
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+				/>
+				{ vbg.url && (
+					<ToggleControl
+						label={ __( 'Also play on phones', 'featherlite-blocks' ) }
+						help={ __( 'Off saves mobile data; the block’s background image or colour shows instead.', 'featherlite-blocks' ) }
+						checked={ !! vbg.mobile }
+						onChange={ ( v ) => updateVbg( { mobile: v } ) }
+						__nextHasNoMarginBottom
+					/>
+				) }
+			</PanelBody>
 
 			<PanelBody title={ __( 'Animated background', 'featherlite-blocks' ) } initialOpen={ false }>
 				<ToggleControl

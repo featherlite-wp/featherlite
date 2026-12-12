@@ -17,3 +17,26 @@
 		pointer-events: none;
 	}
 }
+
+.fl-map-coords {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.fl-video-url-form {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+
+	.components-base-control {
+		flex: 1;
+	}
+}
+
+.fl-video-poster-control {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 12px;
+}

@@ -97,3 +97,60 @@ function featherlite_blocks_editor_settings() {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'featherlite_blocks_editor_settings' );
+
+/**
+ * Work out the provider and embed address of a video link.
+ *
+ * @param string $url    YouTube, Vimeo or direct video file URL.
+ * @param array  $params Extra player parameters for the embed URL.
+ * @return array{provider:string,id:string,embed:string,thumb:string,start:int}|null
+ */
+function featherlite_blocks_parse_video( $url, $params = array() ) {
+	$url = trim( (string) $url );
+	if ( '' === $url ) {
+		return null;
+	}
+
+	$start = 0;
+	if ( preg_match( '/[?&#]t=(?:(\d+)h)?(?:(\d+)m)?(\d+)s?/', $url, $t ) ) {
+		$start = (int) $t[1] * 3600 + (int) $t[2] * 60 + (int) $t[3];
+	}
+
+	if ( preg_match( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})~i', $url, $m ) ) {
+		$query = array_merge( array( 'rel' => 0 ), $start ? array( 'start' => $start ) : array(), $params );
+		return array(
+			'provider' => 'youtube',
+			'id'       => $m[1],
+			'embed'    => add_query_arg( $query, 'https://www.youtube-nocookie.com/embed/' . $m[1] ),
+			'thumb'    => 'https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg',
+			'start'    => $start,
+		);
+	}
+
+	if ( preg_match( '~vimeo\.com/(?:video/|channels/[\w-]+/|groups/[\w-]+/videos/)?(\d+)(?:/(\w+))?~i', $url, $m ) ) {
+		$query = array_merge( array( 'dnt' => 1 ), empty( $m[2] ) ? array() : array( 'h' => $m[2] ), $params );
+		$embed = add_query_arg( $query, 'https://player.vimeo.com/video/' . $m[1] );
+		if ( $start ) {
+			$embed .= '#t=' . $start . 's';
+		}
+		return array(
+			'provider' => 'vimeo',
+			'id'       => $m[1],
+			'embed'    => $embed,
+			'thumb'    => '',
+			'start'    => $start,
+		);
+	}
+
+	if ( preg_match( '~\.(mp4|webm|ogv|mov)(\?.*)?$~i', $url ) ) {
+		return array(
+			'provider' => 'file',
+			'id'       => '',
+			'embed'    => esc_url_raw( $url ),
+			'thumb'    => '',
+			'start'    => $start,
+		);
+	}
+
+	return null;
+}
