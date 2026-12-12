@@ -48,3 +48,54 @@ Tags:              block-patterns, block-styles, full-site-editing, wide-blocks,
 	width: 1px;
 	word-wrap: normal !important;
 }
+
+/* Header: logo in the middle. */
+.fl-header-split {
+	align-items: center;
+}
+
+/* Header: side (vertical). Fixed on the left on desktop, a normal top
+   header on smaller screens. */
+@media (min-width: 1024px) {
+	.wp-site-blocks:has(.fl-header-side) {
+		padding-inline-start: var(--fl-side-width, 280px);
+	}
+
+	.fl-header-side {
+		position: fixed;
+		top: var(--wp-admin--admin-bar--height, 0px);
+		bottom: 0;
+		inset-inline-start: 0;
+		z-index: 100;
+		box-sizing: border-box;
+		width: var(--fl-side-width, 280px);
+		justify-content: space-between !important;
+		overflow-y: auto;
+		border-inline-end: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+		background: var(--wp--preset--color--base);
+	}
+
+	.fl-header-side > .wp-block-group:first-child {
+		flex-direction: column;
+		align-items: flex-start !important;
+		gap: var(--wp--preset--spacing--50) !important;
+	}
+
+	.fl-header-side__nav {
+		font-size: var(--wp--preset--font-size--large);
+	}
+}
+
+@media (max-width: 1023px) {
+	.fl-header-side {
+		padding-block: var(--wp--preset--spacing--30) !important;
+	}
+
+	.fl-header-side__foot {
+		display: none !important;
+	}
+
+	.fl-header-side__nav .wp-block-navigation__container {
+		flex-direction: row !important;
+	}
+}

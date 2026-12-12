@@ -158,10 +158,16 @@
 	},
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "header-split", "title": "Header: logo in the middle", "area": "header" },
+		{ "name": "header-centered", "title": "Header: logo on top", "area": "header" },
+		{ "name": "header-top-bar", "title": "Header with top bar", "area": "header" },
+		{ "name": "header-offcanvas", "title": "Header: menu button only (off-canvas)", "area": "header" },
+		{ "name": "header-side", "title": "Header: side (vertical)", "area": "header" },
 		{ "name": "footer", "title": "Footer", "area": "footer" }
 	],
 	"customTemplates": [
 		{ "name": "page-full-width", "title": "Full width (no title)", "postTypes": [ "page", "post" ] },
+		{ "name": "page-transparent-header", "title": "Transparent header (over the first section)", "postTypes": [ "page", "post", "fl_portfolio" ] },
 		{ "name": "page-footer-only", "title": "Content and footer only", "postTypes": [ "page" ] },
 		{ "name": "page-blank", "title": "Blank (content only)", "postTypes": [ "page" ] }
 	]

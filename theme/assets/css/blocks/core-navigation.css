@@ -1,0 +1,88 @@
+/* Navigation: hover styles and animated sub-menus. */
+
+/* Sub-menus: card look, fade and slide in. */
+.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
+	border: 1px solid color-mix(in srgb, currentColor 10%, transparent) !important;
+	border-radius: var(--wp--custom--radius--small, 8px);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+	padding-block: 0.4rem;
+}
+
+/* Not inside the open mobile menu: there sub-menus are plain lists. */
+.wp-block-navigation .is-menu-open .wp-block-navigation__submenu-container {
+	border: 0 !important;
+	box-shadow: none;
+	padding-block: 0;
+}
+
+@media (min-width: 600px) {
+	.wp-block-navigation .wp-block-navigation__submenu-container {
+		transform: translateY(6px);
+		transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+	}
+
+	.wp-block-navigation .has-child:not(.open-on-click):hover > .wp-block-navigation__submenu-container,
+	.wp-block-navigation .has-child:not(.open-on-click):not(.open-on-hover-click):focus-within > .wp-block-navigation__submenu-container,
+	.wp-block-navigation .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+		transform: none;
+	}
+}
+
+.wp-block-navigation :not(.is-menu-open) .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.45rem 1.1rem !important;
+}
+
+/* Shared: a line under or through the top-level items. */
+:is(.is-style-underline, .is-style-strike) > .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content,
+:is(.is-style-underline, .is-style-strike) .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	position: relative;
+	text-decoration: none;
+}
+
+.wp-block-navigation:is(.is-style-underline, .is-style-strike) .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	height: 2px;
+	background: currentColor;
+	transform: scaleX(0);
+	transform-origin: right;
+	transition: transform 0.3s ease;
+}
+
+.wp-block-navigation.is-style-underline .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
+	bottom: -0.2em;
+}
+
+.wp-block-navigation.is-style-strike .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
+	top: 52%;
+}
+
+.wp-block-navigation:is(.is-style-underline, .is-style-strike) .wp-block-navigation__container > .wp-block-navigation-item:is(:hover, :focus-within) > .wp-block-navigation-item__content::after,
+.wp-block-navigation:is(.is-style-underline, .is-style-strike) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content[aria-current]::after {
+	transform: scaleX(1);
+	transform-origin: left;
+}
+
+/* Pill: soft background behind the hovered item. */
+.wp-block-navigation.is-style-pill .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container {
+	gap: 0.25rem;
+}
+
+.wp-block-navigation.is-style-pill .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	padding: 0.4rem 0.9rem;
+	border-radius: 999px;
+	transition: background-color 0.2s ease;
+}
+
+.wp-block-navigation.is-style-pill .wp-block-navigation__container > .wp-block-navigation-item:is(:hover, :focus-within) > .wp-block-navigation-item__content,
+.wp-block-navigation.is-style-pill .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content[aria-current] {
+	background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-navigation .wp-block-navigation__submenu-container,
+	.wp-block-navigation .wp-block-navigation-item__content::after {
+		transition: none !important;
+	}
+}

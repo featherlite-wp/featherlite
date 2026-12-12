@@ -69,6 +69,11 @@ function featherlite_block_style_options() {
 		'core/categories' => array(
 			'pills' => __( 'Pills', 'featherlite' ),
 		),
+		'core/navigation' => array(
+			'underline' => __( 'Underline on hover', 'featherlite' ),
+			'strike'    => __( 'Line through on hover', 'featherlite' ),
+			'pill'      => __( 'Pill on hover', 'featherlite' ),
+		),
 		'core/post-author' => array(
 			'box' => __( 'Author box', 'featherlite' ),
 		),

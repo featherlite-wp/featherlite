@@ -28,7 +28,7 @@ Featherlite is two pieces that live in this repo:
 
 ## Notes from Phase 1
 
-- Core's Navigation block loads the Interactivity API and its own view script on every page (for the mobile overlay). Phase 6 decides whether to keep it or replace it with a lighter menu block.
+- Core's Navigation block loads the Interactivity API and its own view script on every page (for the mobile overlay). Decided in Phase 6: keep it and extend it.
 - The 404 template's "Back to home" button links to `/`. Move it to a PHP pattern using `home_url()` so sub-directory installs work.
 
 ## Phase 2: Core block styles and extensions
@@ -58,7 +58,7 @@ Featherlite is two pieces that live in this repo:
 **Moved to later phases**
 - YouTube/Vimeo background video → Phase 3, with the privacy-friendly Video block
 - Video-play button style → Phase 3 (Video Popup)
-- Header colour switching per section → Phase 6 (header)
+- Header colour switching per section → Phase 7 (page-level header controls)
 - Per-device text alignment and spacing: fluid spacing presets cover most cases; revisit if needed
 
 ## Phase 3: Content blocks
@@ -155,11 +155,36 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 6: Header and navigation
 
-Header layout patterns (default, split, logo on top, side, off-canvas), sticky header (simple, shrink, show on scroll up), transparent header with light/dark logos, mega menu, menu hover styles, off-canvas/mobile menu, header elements (search modal, socials, button, text), top bar, Safe Button panel, anchor menu and one-page dot navigation, breadcrumbs, back to top
+**Header layouts** (template parts, chosen per template or swapped in the Site Editor)
+- [x] Default, split (menu either side of the logo), logo on top, top bar + header, off-canvas (menu button only), side header (fixed left column on desktop, normal header on tablet and mobile)
+- [x] Header elements use core blocks: Site Logo, Navigation, Social Icons, Buttons, Paragraph; the top bar hides on mobile with the visibility extension
+
+**Header behaviour** (Group block with the "header" tag › Header behaviour panel)
+- [x] Sticky: simple, shrink on scroll, hide on scroll down / show on scroll up. Gets a background and shadow once scrolled; in-page links stop below it
+- [x] Transparent header over the first section: "Transparent header" page template; light or dark text; white logo filter or a separate light logo
+- [x] CSS and JS load only when a header uses them
+
+**Navigation** (core Navigation block, extended)
+- [x] Menu hover styles: underline, strike-through, pill. Sub-menus get a card look and a short fade/slide
+- [x] Mobile menu as a side panel (right or left, width) or a drop-down from the top, with a backdrop
+- [x] Mega Menu block inside Navigation: its panel is a synced pattern (edit it like any content); site, full or custom width; opens on hover or click; Escape and focus handling; becomes an accordion in the mobile menu. Starter pattern "Mega menu: link columns"
+
+**Header tools**
+- [x] Search Popup block: icon button that opens a full-screen search (native dialog), optionally limited to one post type
+- [x] Safe Button: Modal block can open as a side panel (left or right) from a floating corner button with an icon
+- [x] Back to Top block: appears after scrolling, circle or square, respects reduced motion; in the footer by default
+
+**In-page navigation**
+- [x] Section Navigation block: sticky bar of links or side dots for one-page sites. Builds itself from the page's sections with an anchor (or links chosen by hand); highlights the section in view
+- [x] Breadcrumbs: core block, styled, added to single, archive and project templates. Adds BreadcrumbList structured data unless Yoast, Rank Math or AIOSEO is active
+
+**Decisions**
+- Keep core Navigation (its overlay, accessibility and Site Editor support are worth the Interactivity API script) and extend it instead of shipping a separate menu block.
+- Header colour switching per section (header changes colour over dark sections): moved to Phase 7 with the page-level header controls.
 
 ## Phase 7: Page-level and site tools
 
-Page title/hero area and hero patterns, per-page header and footer controls, layout modes (boxed, framed), sidebars, footer patterns, bottom bar area, search modal and search template, 404, coming soon / maintenance mode, code injection, image sizes, login branding, starter pattern library
+Page title/hero area and hero patterns, per-page header and footer controls (including header colour switching per section), layout modes (boxed, framed), sidebars, footer patterns, bottom bar area, search template, 404, coming soon / maintenance mode, code injection, image sizes, login branding, starter pattern library
 
 ## Phase 8: Release
 
