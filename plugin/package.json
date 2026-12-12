@@ -1,6 +1,6 @@
 {
 	"name": "featherlite-blocks",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": true,
 	"description": "Lightweight custom blocks for the Featherlite theme.",
 	"license": "GPL-2.0-or-later",

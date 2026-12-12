@@ -13,7 +13,7 @@ sed -i -E "s/^(Version:[[:space:]]+).*/\1$v/" "$root/theme/style.css"
 sed -i -E "s/^(Stable tag:[[:space:]]+).*/\1$v/" "$root/theme/readme.txt" "$root/plugin/readme.txt"
 sed -i -E "s/^( \* Version:[[:space:]]+).*/\1$v/" "$root/plugin/featherlite-blocks.php"
 sed -i -E "s/(define\( 'FEATHERLITE_BLOCKS_VERSION', ')[^']+/\1$v/" "$root/plugin/featherlite-blocks.php"
-sed -i -E "0,/\"version\": \"[^\"]+\"/s//\"version\": \"$v\"/" "$root/plugin/package.json"
+sed -i -E "1,/\"version\":/ s/(\"version\": \")[^\"]+/\1$v/" "$root/plugin/package.json"
 
 grep -H -E "^Version:|^Stable tag:| \* Version:|FEATHERLITE_BLOCKS_VERSION'|\"version\"" \
 	"$root/theme/style.css" "$root/theme/readme.txt" "$root/plugin/readme.txt" \

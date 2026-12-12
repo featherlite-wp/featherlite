@@ -15,4 +15,5 @@ check theme/readme.txt "$(sed -n -E 's/^Stable tag:[[:space:]]+(.*)/\1/p' "$root
 check plugin/readme.txt "$(sed -n -E 's/^Stable tag:[[:space:]]+(.*)/\1/p' "$root/plugin/readme.txt")"
 check "plugin header" "$(sed -n -E 's/^ \* Version:[[:space:]]+(.*)/\1/p' "$root/plugin/featherlite-blocks.php")"
 check "plugin constant" "$(sed -n -E "s/.*FEATHERLITE_BLOCKS_VERSION', '([^']+)'.*/\1/p" "$root/plugin/featherlite-blocks.php")"
+check plugin/package.json "$(sed -n -E 's/^[[:space:]]*"version": "([^"]+)".*/\1/p' "$root/plugin/package.json" | head -1)"
 exit $fail
