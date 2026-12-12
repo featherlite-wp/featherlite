@@ -13,3 +13,23 @@
 	border-radius: 10px;
 	box-shadow: var(--wp--preset--shadow--small);
 }
+
+/* Reveal footer: the page slides up to uncover the footer. Only on larger
+   screens, and best with a footer shorter than the screen. */
+@media (min-width: 768px) {
+	.wp-site-blocks:has(.is-style-footer-reveal) > :not(.wp-block-template-part:has(> .is-style-footer-reveal)) {
+		position: relative;
+		z-index: 1;
+		background: var(--wp--preset--color--base, #fff);
+	}
+
+	.wp-site-blocks > .wp-block-template-part:has(> .is-style-footer-reveal) {
+		position: sticky;
+		bottom: 0;
+		z-index: 0;
+	}
+
+	.is-style-footer-reveal {
+		margin-top: 0 !important;
+	}
+}

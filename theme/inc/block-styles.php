@@ -34,8 +34,9 @@ function featherlite_block_style_options() {
 			'line-under'  => __( 'Line under', 'featherlite' ),
 		),
 		'core/group'     => array(
-			'callout' => __( 'Callout', 'featherlite' ),
-			'card'    => __( 'Card', 'featherlite' ),
+			'callout'       => __( 'Callout', 'featherlite' ),
+			'card'          => __( 'Card', 'featherlite' ),
+			'footer-reveal' => __( 'Reveal footer', 'featherlite' ),
 		),
 		'core/list'      => array(
 			'checks' => __( 'Check marks', 'featherlite' ),
@@ -46,8 +47,9 @@ function featherlite_block_style_options() {
 			'large' => __( 'Large', 'featherlite' ),
 		),
 		'core/button'    => array(
-			'line'  => __( 'Underline', 'featherlite' ),
-			'arrow' => __( 'Text with arrow', 'featherlite' ),
+			'line'        => __( 'Underline', 'featherlite' ),
+			'arrow'       => __( 'Text with arrow', 'featherlite' ),
+			'scroll-down' => __( 'Scroll-down arrow', 'featherlite' ),
 		),
 		'core/separator' => array(
 			'double' => __( 'Double', 'featherlite' ),

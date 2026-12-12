@@ -25,6 +25,12 @@ function featherlite_setup() {
 
 	// Core block patterns are not needed: Featherlite ships its own.
 	remove_theme_support( 'core-block-patterns' );
+
+	// Crops for grids and cards. Images are lazy-loaded by WordPress.
+	add_image_size( 'featherlite-landscape', 1200, 800, true );
+	add_image_size( 'featherlite-portrait', 900, 1125, true );
+	add_image_size( 'featherlite-square', 900, 900, true );
+	add_image_size( 'featherlite-wide', 1600, 900, true );
 }
 add_action( 'after_setup_theme', 'featherlite_setup' );
 
@@ -72,7 +78,33 @@ function featherlite_pattern_categories() {
 			'description' => __( 'Ready-made sections from the Featherlite theme.', 'featherlite' ),
 		)
 	);
+	register_block_pattern_category(
+		'featherlite-widgets',
+		array(
+			'label'       => __( 'Sidebar and footer widgets', 'featherlite' ),
+			'description' => __( 'Small blocks for sidebars and footer columns.', 'featherlite' ),
+		)
+	);
 }
 add_action( 'init', 'featherlite_pattern_categories' );
+
+/**
+ * Name the image crops in the editor's size menu.
+ *
+ * @param array $sizes Size names.
+ * @return array
+ */
+function featherlite_image_size_names( $sizes ) {
+	return array_merge(
+		$sizes,
+		array(
+			'featherlite-landscape' => __( 'Landscape (3:2)', 'featherlite' ),
+			'featherlite-portrait'  => __( 'Portrait (4:5)', 'featherlite' ),
+			'featherlite-square'    => __( 'Square', 'featherlite' ),
+			'featherlite-wide'      => __( 'Wide (16:9)', 'featherlite' ),
+		)
+	);
+}
+add_filter( 'image_size_names_choose', 'featherlite_image_size_names' );
 
 require FEATHERLITE_DIR . '/inc/block-styles.php';

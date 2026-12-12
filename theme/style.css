@@ -99,3 +99,75 @@ Tags:              block-patterns, block-styles, full-site-editing, wide-blocks,
 		flex-direction: row !important;
 	}
 }
+
+/* Sidebar templates (width and gap from theme.json custom.sidebar). */
+@media (min-width: 782px) {
+	.fl-with-sidebar.wp-block-columns {
+		gap: var(--wp--custom--sidebar--gap, 3rem) !important;
+	}
+
+	.fl-with-sidebar > .fl-sidebar.wp-block-column {
+		flex: 0 0 var(--wp--custom--sidebar--width, 320px) !important;
+	}
+
+	.fl-with-sidebar > .fl-main-column {
+		min-width: 0;
+	}
+}
+
+.fl-sidebar-area {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--50);
+}
+
+.fl-sidebar-area > * {
+	margin-block: 0 !important;
+}
+
+/* A sticky sidebar stays below a sticky header. */
+html:has(.fl-header--sticky) .wp-block-column.fl-sticky {
+	top: calc(var(--fl-header-height, 0px) + var(--fl-sticky-top, 24px) + var(--wp-admin--admin-bar--height, 0px));
+}
+
+/* Widget patterns. */
+.fl-widget-title {
+	margin-bottom: var(--wp--preset--spacing--20);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.fl-widget-list {
+	padding-left: 0;
+	list-style: none;
+}
+
+.fl-widget-list li + li {
+	margin-top: 0.75rem;
+}
+
+.fl-widget-list .wp-block-latest-posts__post-date {
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+/* Links in a row (centred footer). */
+.wp-block-list.fl-inline-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 1.5rem;
+}
+
+.wp-block-list.fl-inline-list li {
+	margin: 0;
+}
+
+/* Search results. */
+.fl-search-card .wp-block-post-featured-image {
+	width: 100%;
+}
+
+.fl-search-card .wp-block-post-excerpt {
+	margin: 0;
+}

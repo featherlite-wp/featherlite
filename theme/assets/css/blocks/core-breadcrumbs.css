@@ -1,0 +1,33 @@
+/* Breadcrumbs: small, muted, current page in the text colour. */
+.wp-block-breadcrumbs {
+	color: var(--wp--preset--color--contrast-2, #5b6270);
+}
+
+.wp-block-breadcrumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wp-block-breadcrumbs a:hover,
+.wp-block-breadcrumbs a:focus-visible {
+	color: var(--wp--preset--color--contrast, #14171c);
+	text-decoration: underline;
+}
+
+.wp-block-breadcrumbs [aria-current] {
+	color: var(--wp--preset--color--contrast, #14171c);
+}
+
+.wp-block-breadcrumbs.is-centered ol {
+	justify-content: center;
+}
+
+/* On images and dark sections, follow the text colour. */
+:is(.wp-block-cover, .has-contrast-background-color, .is-style-section-dark) .wp-block-breadcrumbs,
+:is(.wp-block-cover, .has-contrast-background-color, .is-style-section-dark) .wp-block-breadcrumbs :is(a:hover, [aria-current]) {
+	color: inherit;
+}
+
+:is(.wp-block-cover, .has-contrast-background-color, .is-style-section-dark) .wp-block-breadcrumbs {
+	opacity: 0.85;
+}

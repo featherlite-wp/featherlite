@@ -67,3 +67,43 @@
 	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);
 }
+
+/* Scroll-down arrow: a round button with a bouncing arrow. The text stays
+   for screen readers. */
+.wp-block-button.is-style-scroll-down > .wp-block-button__link {
+	position: relative;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	overflow: hidden;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 0;
+}
+
+.wp-block-button.is-style-scroll-down > .wp-block-button__link::before {
+	content: "";
+	position: absolute;
+	top: 40%;
+	left: 50%;
+	width: 0.6rem;
+	height: 0.6rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translate(-50%, -50%) rotate(45deg);
+	animation: fl-scroll-hint 1.8s ease-in-out infinite;
+}
+
+@keyframes fl-scroll-hint {
+	50% {
+		top: 55%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button.is-style-scroll-down > .wp-block-button__link::before {
+		animation: none;
+	}
+}

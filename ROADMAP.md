@@ -184,7 +184,35 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 7: Page-level and site tools
 
-Page title/hero area and hero patterns, per-page header and footer controls (including header colour switching per section), layout modes (boxed, framed), sidebars, footer patterns, bottom bar area, search template, 404, coming soon / maintenance mode, code injection, image sizes, login branding, starter pattern library
+**Page settings** (editor sidebar panel on every page, post and project; stored in one meta field)
+- [x] Header: pick another header layout or none, show it over the first section with light or dark text, use a different menu, hide the top bar
+- [x] Title: default, coloured band, featured-image hero (with breadcrumbs and a scroll-down arrow), or hidden. Hide breadcrumbs
+- [x] Footer: pick another footer or none; bottom bar (a synced pattern above the footer) per page or site-wide
+- [x] Layout mode and text width (narrow for reading, wide) per page; sidebar content per page
+- [x] Header colour switching per section: Group and Cover › "Header over this section" makes a sticky header transparent with light or dark text while that section is under it
+- [x] Logo options: logo once scrolled, logo on phones, custom logo link (plus the light logo from Phase 6)
+
+**Templates and parts**
+- [x] Title area parts: default, coloured band, featured image
+- [x] Sidebar: page templates with the sidebar on the right or left, post template with a sidebar; sticky sidebar that stays below a sticky header; width and gap in theme.json (`custom.sidebar`); custom sidebars are template parts named "Sidebar …"
+- [x] Footer parts: columns on dark, centred; "Reveal footer" group style
+- [x] 404 built from a pattern (big number, search, home link that works in sub-folder installs)
+- [x] Search results as a card grid with a styled "nothing found" message
+
+**Settings › Featherlite**
+- [x] Layout mode: stretched, boxed (width), framed (colour)
+- [x] Coming soon / maintenance mode: pick a page (shown without header and footer) or a built-in message; maintenance returns 503 with Retry-After; editors still see the site; admin bar reminder
+- [x] Code before `</head>`, after `<body>` and before `</body>` (only for users who may add unfiltered HTML). Custom CSS uses core Additional CSS
+- [x] Login page branding: site logo or icon, link to the site, theme colours
+
+**Patterns** (starter library, now 36 Featherlite patterns)
+- [x] Heroes: image with centred text, text beside an image, large statement, full-screen slider, video popup
+- [x] Questions and answers, contact details, coming soon page
+- [x] Sidebar and footer widgets: recent posts, categories, about, contact info, links, latest projects
+- [x] Image sizes for grids: landscape, portrait, square, wide
+
+**Fixed along the way**
+- Closed mega menu panels took up space and could make pages scroll sideways (Phase 6)
 
 ## Phase 8: Release
 
