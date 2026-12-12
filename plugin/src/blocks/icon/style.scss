@@ -1,0 +1,64 @@
+// Icon block. Background, border and padding come from block supports; the
+// wrapper shrinks to the icon so those apply around it.
+.wp-block-featherlite-icon {
+	display: flex;
+	width: fit-content;
+	line-height: 0;
+
+	&.is-justify-center {
+		margin-inline: auto;
+	}
+
+	&.is-justify-right {
+		margin-inline-start: auto;
+	}
+
+	&.is-shape-circle,
+	&.is-shape-rounded,
+	&.is-shape-square {
+		padding: calc(var(--fl-icon-size, 48px) * 0.45);
+	}
+
+	&.is-shape-circle {
+		border-radius: 50%;
+	}
+
+	&.is-shape-rounded {
+		border-radius: 18%;
+	}
+
+	svg {
+		display: block;
+		width: var(--fl-icon-size, 48px);
+		height: var(--fl-icon-size, 48px);
+	}
+
+	a {
+		color: inherit;
+	}
+
+	&[class*="has-hover-"] {
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+	}
+
+	&.has-hover-grow:hover {
+		transform: scale(1.1);
+	}
+
+	&.has-hover-lift:hover {
+		transform: translateY(-4px);
+	}
+
+	&.has-hover-spin:hover svg {
+		transform: rotate(360deg);
+		transition: transform 0.6s ease;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&[class*="has-hover-"],
+		&[class*="has-hover-"] svg {
+			transition: none;
+			transform: none !important;
+		}
+	}
+}

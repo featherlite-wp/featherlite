@@ -247,7 +247,7 @@ function featherlite_blocks_ext_render( $html, $block ) {
 
 	// Animate on scroll.
 	$anim  = is_array( $attrs['flAnim'] ?? null ) ? $attrs['flAnim'] : array();
-	$types = array( 'fade', 'fade-up', 'fade-down', 'fade-left', 'fade-right', 'zoom-in', 'zoom-out' );
+	$types = array( 'fade', 'fade-up', 'fade-down', 'fade-left', 'fade-right', 'zoom-in', 'zoom-out', 'words' );
 	if ( ! empty( $anim['type'] ) && in_array( $anim['type'], $types, true ) ) {
 		$classes[] = 'fl-anim';
 		$classes[] = 'fl-anim--' . $anim['type'];

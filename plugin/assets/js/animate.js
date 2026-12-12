@@ -5,10 +5,43 @@
  */
 const items = document.querySelectorAll( '.fl-anim' );
 
+// "Reveal word by word": wrap each word in a span with its index.
+const splitWords = ( el ) => {
+	const walker = document.createTreeWalker( el, NodeFilter.SHOW_TEXT );
+	const nodes = [];
+	while ( walker.nextNode() ) {
+		nodes.push( walker.currentNode );
+	}
+	let i = 0;
+	nodes.forEach( ( node ) => {
+		const frag = document.createDocumentFragment();
+		node.textContent.split( /(\s+)/ ).forEach( ( part ) => {
+			if ( ! part ) {
+				return;
+			}
+			if ( /^\s+$/.test( part ) ) {
+				frag.append( part );
+				return;
+			}
+			const span = document.createElement( 'span' );
+			span.className = 'fl-w';
+			span.style.setProperty( '--i', i++ );
+			span.textContent = part;
+			frag.append( span );
+		} );
+		node.replaceWith( frag );
+	} );
+	el.dataset.words = i;
+	el.classList.add( 'is-split' );
+};
+
+document.querySelectorAll( '.fl-anim--words' ).forEach( splitWords );
+
 const finish = ( el ) => {
 	const style = getComputedStyle( el );
 	const ms = ( parseFloat( style.getPropertyValue( '--fl-dur' ) ) || 700 ) +
-		( parseFloat( style.getPropertyValue( '--fl-delay' ) ) || 0 );
+		( parseFloat( style.getPropertyValue( '--fl-delay' ) ) || 0 ) +
+		( parseInt( el.dataset.words || 0, 10 ) * 70 );
 	el.classList.add( 'is-in' );
 	setTimeout( () => {
 		el.className = el.className.replace( /\bfl-anim(--[\w-]+)?\b/g, '' ).replace( /\s+/g, ' ' ).trim();

@@ -5,9 +5,10 @@
 	"description": "Lightweight custom blocks for the Featherlite theme.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
-		"build": "npm run build:blocks && npm run build:extensions",
+		"build": "npm run build:blocks && npm run build:extensions && npm run build:icons",
 		"build:blocks": "wp-scripts build --experimental-modules --blocks-manifest --webpack-src-dir=src/blocks --output-path=build/blocks",
 		"build:extensions": "wp-scripts build index.js --webpack-src-dir=src/extensions --output-path=build/extensions",
+		"build:icons": "node bin/build-icons.mjs",
 		"start": "wp-scripts start --experimental-modules --blocks-manifest --webpack-src-dir=src/blocks --output-path=build/blocks",
 		"start:extensions": "wp-scripts start index.js --webpack-src-dir=src/extensions --output-path=build/extensions",
 		"lint:js": "wp-scripts lint-js src",
@@ -15,6 +16,8 @@
 		"format": "wp-scripts format src"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^37.3.0"
+		"@fortawesome/fontawesome-free": "^7.3.1",
+		"@wordpress/scripts": "^37.3.0",
+		"lucide-static": "^1.90.0"
 	}
 }

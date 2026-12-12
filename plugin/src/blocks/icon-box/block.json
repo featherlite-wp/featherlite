@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/icon-box",
+	"version": "0.1.0",
+	"title": "Icon Box",
+	"category": "featherlite",
+	"icon": "id-alt",
+	"description": "An icon with a heading and text beside or above it. Optionally links the whole box.",
+	"keywords": [ "feature", "service", "icon", "box", "card" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"icon": { "type": "string", "default": "" },
+		"iconName": { "type": "string", "default": "" },
+		"iconSize": { "type": "number", "default": 40 },
+		"iconShape": { "type": "string", "default": "" },
+		"iconColor": { "type": "string", "default": "" },
+		"iconBackground": { "type": "string", "default": "" },
+		"layout": { "type": "string", "default": "top" },
+		"textAlign": { "type": "string", "default": "" },
+		"verticalAlign": { "type": "string", "default": "top" },
+		"url": { "type": "string", "default": "" },
+		"newTab": { "type": "boolean", "default": false },
+		"linkLabel": { "type": "string", "default": "" },
+		"hover": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true, "gradients": true, "link": true },
+		"spacing": { "margin": true, "padding": true, "blockGap": true },
+		"shadow": true,
+		"__experimentalBorder": { "radius": true, "width": true, "color": true, "style": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

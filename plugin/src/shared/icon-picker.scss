@@ -1,0 +1,69 @@
+.fl-icon-picker {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.fl-icon-picker__button {
+	gap: 8px;
+}
+
+.fl-icon-picker__preview svg {
+	display: block;
+	width: 20px;
+	height: 20px;
+}
+
+.fl-icon-modal .components-search-control {
+	margin: 16px 0;
+}
+
+.fl-icon-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+	gap: 6px;
+	max-height: 55vh;
+	overflow-y: auto;
+
+	.fl-icon-grid__item {
+		justify-content: center;
+		width: 100%;
+		height: 56px;
+		border: 1px solid #e0e0e0;
+		border-radius: 4px;
+
+		&.is-selected {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+			box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+		}
+
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+}
+
+.fl-icon-credit {
+	margin-top: 12px;
+	color: #757575;
+	font-size: 12px;
+}
+
+.fl-icon-custom {
+	display: grid;
+	gap: 12px;
+	margin-top: 16px;
+	justify-items: start;
+
+	.components-base-control {
+		width: 100%;
+	}
+}
+
+// Admin button styles fill every SVG; keep outline icons as outlines.
+.fl-icon-grid__item svg[fill="none"],
+.fl-icon-picker__preview svg[fill="none"] {
+	fill: none;
+}

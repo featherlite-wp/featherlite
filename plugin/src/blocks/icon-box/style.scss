@@ -1,0 +1,120 @@
+// Icon Box.
+.wp-block-featherlite-icon-box {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--style--block-gap, 1rem);
+	position: relative;
+	box-sizing: border-box;
+
+	&.is-layout-top {
+		align-items: flex-start;
+	}
+
+	&.is-layout-start,
+	&.is-layout-end {
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	&.is-layout-end {
+		flex-direction: row-reverse;
+	}
+
+	&.is-vertically-centered {
+		align-items: center;
+	}
+
+	&.has-text-align-center.is-layout-top {
+		align-items: center;
+	}
+
+	&.has-text-align-right.is-layout-top {
+		align-items: flex-end;
+	}
+
+	&__icon {
+		display: inline-flex;
+		flex: none;
+		line-height: 0;
+		color: var(--wp--preset--color--primary, currentColor);
+		transition: color 0.25s ease, background-color 0.25s ease;
+
+		svg {
+			width: var(--fl-icon-size, 40px);
+			height: var(--fl-icon-size, 40px);
+		}
+
+		&[class*="is-shape-"] {
+			padding: calc(var(--fl-icon-size, 40px) * 0.4);
+			background-color: var(--wp--preset--color--base-2, #f4f5f7);
+		}
+
+		&.is-shape-circle {
+			border-radius: 50%;
+		}
+
+		&.is-shape-rounded {
+			border-radius: 18%;
+		}
+	}
+
+	&__content {
+		flex: 1;
+		min-width: 0;
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	// Stretched link: inner links and buttons stay clickable above it.
+	&__link {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	&.has-link :is(a, button):not(.wp-block-featherlite-icon-box__link) {
+		position: relative;
+		z-index: 2;
+	}
+
+	&[class*="has-hover-"] {
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+	}
+
+	&.has-hover-lift:hover {
+		transform: translateY(-6px);
+	}
+
+	&.has-hover-shadow:hover {
+		box-shadow: var(--wp--preset--shadow--medium, 0 10px 30px rgba(0, 0, 0, 0.12));
+	}
+
+	&.has-hover-fill:hover .wp-block-featherlite-icon-box__icon[class*="is-shape-"] {
+		background-color: var(--wp--preset--color--primary, #2f55e4) !important;
+		color: var(--wp--preset--color--base, #fff) !important;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&[class*="has-hover-"] {
+			transition: none;
+			transform: none !important;
+		}
+	}
+}
+
+.wp-block-featherlite-icon-box .screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}

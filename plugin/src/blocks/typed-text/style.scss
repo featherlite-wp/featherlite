@@ -1,0 +1,39 @@
+.wp-block-featherlite-typed-text {
+	&__words {
+		color: var(--wp--preset--color--primary, currentColor);
+		white-space: pre;
+	}
+
+	&__cursor {
+		display: inline-block;
+		width: 0.08em;
+		height: 1em;
+		margin-inline-start: 0.05em;
+		vertical-align: -0.1em;
+		background: currentColor;
+		animation: fl-cursor-blink 1s steps(1) infinite;
+	}
+
+	.screen-reader-text {
+		border: 0;
+		clip-path: inset(50%);
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		padding: 0;
+		position: absolute;
+		width: 1px;
+	}
+}
+
+@keyframes fl-cursor-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-featherlite-typed-text__cursor {
+		animation: none;
+	}
+}

@@ -21,6 +21,7 @@ import {
 } from '@wordpress/components';
 
 import './editor.scss';
+import '../shared/icon-picker.scss';
 
 const SECTION_BLOCKS = [ 'core/group', 'core/cover' ];
 
@@ -94,6 +95,9 @@ const ANIMATIONS = [
 	{ label: __( 'Zoom out', 'featherlite-blocks' ), value: 'zoom-out' },
 ];
 
+const TEXT_BLOCKS = [ 'core/heading', 'core/paragraph' ];
+const WORDS_OPTION = { label: __( 'Reveal word by word', 'featherlite-blocks' ), value: 'words' };
+
 const SHAPES = [
 	{ label: __( 'None', 'featherlite-blocks' ), value: '' },
 	{ label: __( 'Wave', 'featherlite-blocks' ), value: 'wave' },
@@ -132,14 +136,15 @@ const VisibilityPanel = ( { attributes, setAttributes } ) => {
 	);
 };
 
-const AnimationPanel = ( { attributes, setAttributes } ) => {
+const AnimationPanel = ( { name, attributes, setAttributes } ) => {
 	const [ anim, update ] = useUpdater( attributes, setAttributes, 'flAnim' );
+	const options = TEXT_BLOCKS.includes( name ) ? [ ...ANIMATIONS, WORDS_OPTION ] : ANIMATIONS;
 	return (
 		<PanelBody title={ __( 'Animation', 'featherlite-blocks' ) } initialOpen={ false }>
 			<SelectControl
 				label={ __( 'Animate on scroll', 'featherlite-blocks' ) }
 				value={ anim.type || '' }
-				options={ ANIMATIONS }
+				options={ options }
 				onChange={ ( v ) => update( { type: v } ) }
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom

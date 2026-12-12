@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/typed-text",
+	"version": "0.1.0",
+	"title": "Typed Text",
+	"category": "featherlite",
+	"icon": "editor-textcolor",
+	"description": "A heading or sentence where one part types itself out, cycling through several words.",
+	"keywords": [ "typing", "typewriter", "animated", "rotating words", "heading" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"before": { "type": "string", "default": "We build" },
+		"words": { "type": "array", "default": [ "websites", "brands", "stores" ], "items": { "type": "string" } },
+		"after": { "type": "string", "default": "" },
+		"tagName": { "type": "string", "default": "h2" },
+		"textAlign": { "type": "string", "default": "" },
+		"typeSpeed": { "type": "number", "default": 80 },
+		"pause": { "type": "number", "default": 1800 },
+		"loop": { "type": "boolean", "default": true },
+		"cursor": { "type": "boolean", "default": true },
+		"highlightColor": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "lineHeight": true, "__experimentalFontFamily": true, "__experimentalFontWeight": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
