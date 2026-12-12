@@ -226,6 +226,7 @@ Featherlite is two pieces that live in this repo:
 - [x] Plugin readme, theme readme with features and credits, 1200×900 theme screenshot
 - [x] Theme Check: no errors or warnings
 - [x] Plugin Check: no errors; block template variables prefixed, wrapper output escaped, Tested up to 7.2
+- [x] First release, v0.1.0, published from the workflow (2026-12-12)
 - [ ] Submit the theme and plugin (manual step on wordpress.org)
 
 **Translation and RTL**
