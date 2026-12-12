@@ -3,7 +3,7 @@
  * Plugin Name:       Featherlite Blocks
  * Plugin URI:        https://github.com/featherlite-wp/featherlite
  * Description:       Lightweight custom blocks for the Featherlite theme. Each block loads its CSS and JavaScript only on pages that use it.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Featherlite contributors
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FEATHERLITE_BLOCKS_VERSION', '0.1.0' );
+define( 'FEATHERLITE_BLOCKS_VERSION', '0.1.1' );
 define( 'FEATHERLITE_BLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FEATHERLITE_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 

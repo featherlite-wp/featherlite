@@ -3,7 +3,7 @@ Contributors: featherlite
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ No. Featherlite Blocks adds extra blocks and options, but the theme works on its
 Create a folder with a style.css whose header says "Template: featherlite". Templates, parts and theme.json in the child theme override the parent's.
 
 == Changelog ==
+
+= 0.1.1 =
+* New: child theme starter for client sites, released as featherlite-child.zip.
 
 = 0.1.0 =
 * Initial development release.
