@@ -42,6 +42,8 @@ const EXTRA_ATTRIBUTES = {
 	},
 	'core/column': { flColumn: { type: 'object' } },
 	'core/columns': { flReverseMobile: { type: 'boolean' } },
+	'core/gallery': { flGallery: { type: 'object' } },
+	'core/query': { flCarousel: { type: 'object' } },
 };
 
 const supportsExtensions = ( settings ) =>
@@ -401,6 +403,214 @@ const ColumnsPanel = ( { attributes, setAttributes } ) =>
 		</PanelBody>
 	) : null;
 
+
+/* Slider options shared by Gallery and Query Loop. */
+const SliderFields = ( { value, update, showEffect } ) => (
+	<>
+		{ showEffect && (
+			<SelectControl
+				label={ __( 'Transition', 'featherlite-blocks' ) }
+				value={ value.effect || 'slide' }
+				options={ [
+					{ label: __( 'Slide', 'featherlite-blocks' ), value: 'slide' },
+					{ label: __( 'Fade', 'featherlite-blocks' ), value: 'fade' },
+				] }
+				onChange={ ( v ) => update( { effect: v === 'slide' ? undefined : v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+		) }
+		<ToggleControl
+			label={ __( 'Arrows', 'featherlite-blocks' ) }
+			checked={ value.arrows !== false }
+			onChange={ ( v ) => update( { arrows: v ? undefined : false } ) }
+			__nextHasNoMarginBottom
+		/>
+		{ value.arrows !== false && (
+			<ToggleControl
+				label={ __( 'Arrows outside the slides', 'featherlite-blocks' ) }
+				checked={ !! value.arrowsOutside }
+				onChange={ ( v ) => update( { arrowsOutside: v } ) }
+				__nextHasNoMarginBottom
+			/>
+		) }
+		<ToggleControl
+			label={ __( 'Dots', 'featherlite-blocks' ) }
+			checked={ value.dots !== false }
+			onChange={ ( v ) => update( { dots: v ? undefined : false } ) }
+			__nextHasNoMarginBottom
+		/>
+		<ToggleControl
+			label={ __( 'Loop back to the start', 'featherlite-blocks' ) }
+			checked={ !! value.loop }
+			onChange={ ( v ) => update( { loop: v } ) }
+			__nextHasNoMarginBottom
+		/>
+		<ToggleControl
+			label={ __( 'Autoplay', 'featherlite-blocks' ) }
+			help={ value.autoplay ? __( 'Pauses on hover and focus, adds a pause button, and stays off for visitors who prefer reduced motion.', 'featherlite-blocks' ) : undefined }
+			checked={ !! value.autoplay }
+			onChange={ ( v ) => update( { autoplay: v } ) }
+			__nextHasNoMarginBottom
+		/>
+		{ value.autoplay && (
+			<RangeControl
+				label={ __( 'Seconds per slide', 'featherlite-blocks' ) }
+				value={ value.interval || 5 }
+				min={ 2 }
+				max={ 30 }
+				onChange={ ( v ) => update( { interval: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+		) }
+	</>
+);
+
+const RATIOS = [
+	{ label: __( 'Original shape', 'featherlite-blocks' ), value: 'auto' },
+	{ label: '1:1', value: '1/1' },
+	{ label: '4:3', value: '4/3' },
+	{ label: '3:2', value: '3/2' },
+	{ label: '16:9', value: '16/9' },
+	{ label: '21:9', value: '21/9' },
+	{ label: '3:4', value: '3/4' },
+	{ label: '2:3', value: '2/3' },
+];
+
+const GalleryPanel = ( { attributes, setAttributes } ) => {
+	const [ g, update ] = useUpdater( attributes, setAttributes, 'flGallery' );
+	const layout = g.layout || '';
+	const isSlider = layout === 'slider';
+	return (
+		<PanelBody title={ __( 'Layout and lightbox', 'featherlite-blocks' ) } initialOpen>
+			<SelectControl
+				label={ __( 'Layout', 'featherlite-blocks' ) }
+				value={ layout }
+				options={ [
+					{ label: __( 'Default', 'featherlite-blocks' ), value: '' },
+					{ label: __( 'Grid, columns per device', 'featherlite-blocks' ), value: 'grid' },
+					{ label: __( 'Masonry', 'featherlite-blocks' ), value: 'masonry' },
+					{ label: __( 'Carousel', 'featherlite-blocks' ), value: 'carousel' },
+					{ label: __( 'Slider (one image at a time)', 'featherlite-blocks' ), value: 'slider' },
+				] }
+				onChange={ ( v ) => update( { layout: v } ) }
+				help={ layout && ! isSlider ? __( 'Desktop columns use the Columns setting above.', 'featherlite-blocks' ) : undefined }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			{ layout && ! isSlider && (
+				<>
+					<RangeControl
+						label={ __( 'Columns on tablet', 'featherlite-blocks' ) }
+						value={ g.colsTablet || Math.min( attributes.columns || 3, 2 ) }
+						min={ 1 }
+						max={ 6 }
+						onChange={ ( v ) => update( { colsTablet: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<RangeControl
+						label={ __( 'Columns on mobile', 'featherlite-blocks' ) }
+						value={ g.colsMobile || 1 }
+						min={ 1 }
+						max={ 4 }
+						onChange={ ( v ) => update( { colsMobile: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+				</>
+			) }
+			{ ( layout === 'carousel' || isSlider ) && (
+				<>
+					<SelectControl
+						label={ __( 'Image shape', 'featherlite-blocks' ) }
+						value={ g.ratio || ( isSlider ? '16/9' : '4/3' ) }
+						options={ RATIOS }
+						onChange={ ( v ) => update( { ratio: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<SliderFields value={ g } update={ update } showEffect={ isSlider } />
+				</>
+			) }
+			<SelectControl
+				label={ __( 'Hover effect', 'featherlite-blocks' ) }
+				value={ g.hover || '' }
+				options={ [
+					{ label: __( 'None', 'featherlite-blocks' ), value: '' },
+					{ label: __( 'Zoom', 'featherlite-blocks' ), value: 'zoom' },
+					{ label: __( 'Grayscale to colour', 'featherlite-blocks' ), value: 'grayscale' },
+					{ label: __( 'Lift', 'featherlite-blocks' ), value: 'lift' },
+					{ label: __( 'Show captions on hover', 'featherlite-blocks' ), value: 'caption' },
+				] }
+				onChange={ ( v ) => update( { hover: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			<ToggleControl
+				label={ __( 'Open images in a lightbox', 'featherlite-blocks' ) }
+				help={ __( 'Full-size images with previous/next. Images linked to another page keep their link.', 'featherlite-blocks' ) }
+				checked={ !! g.lightbox }
+				onChange={ ( v ) => update( { lightbox: v } ) }
+				__nextHasNoMarginBottom
+			/>
+			{ ( layout === 'carousel' || isSlider ) && (
+				<p className="components-base-control__help">
+					{ __( 'The editor shows the images as a grid; the carousel appears on the site.', 'featherlite-blocks' ) }
+				</p>
+			) }
+		</PanelBody>
+	);
+};
+
+const QueryCarouselPanel = ( { attributes, setAttributes } ) => {
+	const [ c, update ] = useUpdater( attributes, setAttributes, 'flCarousel' );
+	return (
+		<PanelBody title={ __( 'Carousel', 'featherlite-blocks' ) } initialOpen={ !! c.enabled }>
+			<ToggleControl
+				label={ __( 'Show the posts as a carousel', 'featherlite-blocks' ) }
+				help={ __( 'Set how many posts to load under the query settings. Pagination is best turned off.', 'featherlite-blocks' ) }
+				checked={ !! c.enabled }
+				onChange={ ( v ) => update( { enabled: v } ) }
+				__nextHasNoMarginBottom
+			/>
+			{ c.enabled && (
+				<>
+					<RangeControl
+						label={ __( 'Posts visible on desktop', 'featherlite-blocks' ) }
+						value={ c.perView || 3 }
+						min={ 1 }
+						max={ 6 }
+						onChange={ ( v ) => update( { perView: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<RangeControl
+						label={ __( 'On tablet', 'featherlite-blocks' ) }
+						value={ c.perViewTablet || Math.min( c.perView || 3, 2 ) }
+						min={ 1 }
+						max={ 4 }
+						onChange={ ( v ) => update( { perViewTablet: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<RangeControl
+						label={ __( 'On mobile', 'featherlite-blocks' ) }
+						value={ c.perViewMobile || 1 }
+						min={ 1 }
+						max={ 3 }
+						onChange={ ( v ) => update( { perViewMobile: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					<SliderFields value={ c } update={ update } showEffect={ ( c.perView || 3 ) === 1 } />
+				</>
+			) }
+		</PanelBody>
+	);
+};
+
 /* 2. Controls */
 const withControls = createHigherOrderComponent(
 	( BlockEdit ) => ( props ) => {
@@ -415,6 +625,8 @@ const withControls = createHigherOrderComponent(
 					{ SECTION_BLOCKS.includes( name ) && <SectionPanels { ...props } /> }
 					{ name === 'core/column' && <ColumnPanel { ...props } /> }
 					{ name === 'core/columns' && <ColumnsPanel { ...props } /> }
+					{ name === 'core/gallery' && <GalleryPanel { ...props } /> }
+					{ name === 'core/query' && <QueryCarouselPanel { ...props } /> }
 					<AnimationPanel { ...props } />
 					<VisibilityPanel { ...props } />
 				</InspectorControls>

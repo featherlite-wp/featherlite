@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/carousel",
+	"version": "0.1.0",
+	"title": "Carousel",
+	"category": "featherlite",
+	"icon": "slides",
+	"description": "A carousel where every slide can hold any blocks: cards, testimonials, images, logos. Swipeable even before JavaScript loads.",
+	"keywords": [ "slider", "carousel", "slideshow", "slides", "testimonials", "logos" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"perView": { "type": "number", "default": 3 },
+		"perViewTablet": { "type": "number", "default": 2 },
+		"perViewMobile": { "type": "number", "default": 1 },
+		"gap": { "type": "number", "default": 24 },
+		"effect": { "type": "string", "default": "slide" },
+		"arrows": { "type": "boolean", "default": true },
+		"arrowsOutside": { "type": "boolean", "default": false },
+		"dots": { "type": "boolean", "default": true },
+		"loop": { "type": "boolean", "default": false },
+		"autoplay": { "type": "boolean", "default": false },
+		"interval": { "type": "number", "default": 5 },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php"
+}

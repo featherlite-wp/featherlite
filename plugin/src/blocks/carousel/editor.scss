@@ -1,0 +1,19 @@
+// Editor preview: slides in a scrollable row, sized like the front end.
+.wp-block-featherlite-carousel__track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: calc((100% - (var(--fl-pv, 3) - 1) * var(--fl-gap, 24px)) / var(--fl-pv, 3));
+	gap: var(--fl-gap, 24px);
+	overflow-x: auto;
+	padding-bottom: 8px;
+
+	> * {
+		min-width: 0;
+		margin: 0 !important;
+	}
+
+	> .block-list-appender {
+		align-self: center;
+		width: auto;
+	}
+}

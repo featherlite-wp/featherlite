@@ -70,3 +70,4 @@ require FEATHERLITE_BLOCKS_DIR . 'includes/helpers.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/extensions.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/integrations.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/patterns.php';
+require FEATHERLITE_BLOCKS_DIR . 'includes/media.php';

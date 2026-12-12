@@ -1,0 +1,129 @@
+/* Featherlite lightbox. Loaded only on pages that use it. */
+.fl-lightbox-trigger {
+	cursor: zoom-in;
+}
+
+.fl-lightbox {
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: rgba(8, 9, 12, 0.94);
+	color: #fff;
+}
+
+.fl-lightbox::backdrop {
+	background: transparent;
+}
+
+.fl-lightbox[open] {
+	display: grid;
+	animation: fl-lightbox-in 0.2s ease;
+}
+
+.fl-lightbox__figure {
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 4rem 4.5rem 3rem;
+	min-height: 0;
+}
+
+.fl-lightbox__img {
+	max-width: 100%;
+	max-height: calc(100dvh - 9rem);
+	object-fit: contain;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.fl-lightbox__img.is-loaded {
+	opacity: 1;
+}
+
+.fl-lightbox__caption {
+	max-width: 60rem;
+	text-align: center;
+	font-size: 0.95rem;
+	opacity: 0.85;
+}
+
+.fl-lightbox__counter {
+	position: absolute;
+	top: 1.25rem;
+	inset-inline-start: 1.5rem;
+	font-size: 0.9rem;
+	opacity: 0.8;
+}
+
+.fl-lightbox__btn {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.08);
+	color: #fff;
+	cursor: pointer;
+}
+
+.fl-lightbox__btn:hover {
+	background: rgba(255, 255, 255, 0.18);
+}
+
+.fl-lightbox__btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.fl-lightbox__close {
+	top: 0.75rem;
+	inset-inline-end: 0.75rem;
+}
+
+.fl-lightbox__prev,
+.fl-lightbox__next {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.fl-lightbox__prev { inset-inline-start: 0.75rem; }
+.fl-lightbox__next { inset-inline-end: 0.75rem; }
+
+[dir="rtl"] .fl-lightbox__prev svg,
+[dir="rtl"] .fl-lightbox__next svg {
+	transform: scaleX(-1);
+}
+
+.fl-lightbox.is-single :is(.fl-lightbox__prev, .fl-lightbox__next) {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.fl-lightbox__figure { padding: 4rem 0.5rem 2rem; }
+	.fl-lightbox__prev,
+	.fl-lightbox__next { top: auto; bottom: 1rem; transform: none; }
+}
+
+html:has(.fl-lightbox[open]) {
+	overflow: hidden;
+}
+
+@keyframes fl-lightbox-in {
+	from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-lightbox[open] { animation: none; }
+	.fl-lightbox__img { transition: none; }
+}

@@ -101,7 +101,23 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 4: Media, sliders and lightbox
 
-Shared slider engine and lightbox (both loaded only when used), masonry, Image Gallery, Image Carousel, Image Slider, Slider with Content, Flexible Carousel
+**Shared engines** (no libraries; each loads only on pages that use it)
+- [x] Slider engine (about 3 KB of JS gzipped): native CSS scroll-snap, so slides swipe even before JavaScript loads. Slides per view per device, arrows (inside or outside), dots, loop, slide or fade, autoplay that pauses on hover/focus/hidden tab, has a pause button and stays off with reduced motion. Keyboard arrows, ARIA carousel roles, right-to-left support
+- [x] Lightbox (about 2 KB of JS gzipped): native `<dialog>`, previous/next, keyboard, swipe, caption, counter, preloads neighbours; uses the largest image from `srcset`
+
+**Gallery options** (core Gallery block; saved content stays plain core markup)
+- [x] Layouts: grid with columns per device, masonry (CSS columns), carousel, slider (covers Image Gallery, Image Carousel, Image Slider)
+- [x] Image shape for carousels and sliders, hover effects (zoom, grayscale to colour, lift, captions on hover), lightbox. Images linked to another page keep their link
+
+**New block**
+- [x] Carousel (covers Flexible Carousel): every slide can hold any blocks; testimonials, logos, cards
+
+**Options added to existing blocks**
+- [x] Query Loop: "Show the posts as a carousel" (covers Slider with Content, and Posts / Portfolio / Testimonial carousels once those content types exist in Phase 5)
+
+**Notes**
+- The editor shows carousels and sliders as a grid or scrollable row; the moving slider appears on the site
+- Core Image "Expand on click" still works for single images; the Gallery lightbox adds browsing between images
 
 ## Phase 5: Content types and query blocks
 

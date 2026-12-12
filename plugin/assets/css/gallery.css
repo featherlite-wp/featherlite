@@ -1,0 +1,131 @@
+/* Featherlite: Gallery layouts and hover effects. Loaded only when used. */
+.fl-gallery {
+	--fl-cols: var(--fl-cols-d, 3);
+	--fl-g-gap: var(--wp--style--unstable-gallery-gap, 1rem);
+}
+
+@media (max-width: 1023px) {
+	.fl-gallery { --fl-cols: var(--fl-cols-t, 2); }
+}
+
+@media (max-width: 767px) {
+	.fl-gallery { --fl-cols: var(--fl-cols-m, 1); }
+}
+
+/* Grid with columns per device. */
+.wp-block-gallery.fl-gallery--grid {
+	display: grid !important;
+	grid-template-columns: repeat(var(--fl-cols), minmax(0, 1fr));
+	gap: var(--fl-g-gap) !important;
+}
+
+.wp-block-gallery.fl-gallery--grid > figure.wp-block-image {
+	width: auto !important;
+	margin: 0 !important;
+}
+
+.wp-block-gallery.fl-gallery--grid > .blocks-gallery-caption {
+	grid-column: 1 / -1;
+}
+
+/* Masonry: CSS columns, images keep their own shape. */
+.wp-block-gallery.fl-gallery--masonry {
+	display: block !important;
+	columns: var(--fl-cols);
+	column-gap: var(--fl-g-gap);
+}
+
+.wp-block-gallery.fl-gallery--masonry > figure.wp-block-image {
+	display: block;
+	width: 100% !important;
+	margin: 0 0 var(--fl-g-gap) !important;
+	break-inside: avoid;
+}
+
+.wp-block-gallery.fl-gallery--masonry > figure.wp-block-image img {
+	height: auto !important;
+	aspect-ratio: auto !important;
+}
+
+/* Carousel and slider: images share one shape. */
+.fl-gallery-slider .fl-slider__track {
+	--fl-gap: var(--wp--style--unstable-gallery-gap, 1rem);
+}
+
+.fl-gallery-slider--slider .fl-slider__track {
+	--fl-gap: 0px;
+}
+
+.fl-gallery-slider .wp-block-gallery > figure.wp-block-image {
+	display: block;
+	height: auto;
+}
+
+.fl-gallery-slider .wp-block-gallery > figure.wp-block-image img {
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: var(--fl-ratio, 4/3);
+	object-fit: cover;
+}
+
+.fl-gallery-slider--slider .wp-block-gallery > figure.wp-block-image figcaption {
+	padding: 3rem 1.5rem 1.25rem;
+	font-size: 1rem;
+}
+
+.fl-gallery-slider__caption .blocks-gallery-caption {
+	margin-top: 0.75rem;
+	text-align: center;
+}
+
+/* Hover effects. */
+.fl-gallery figure.wp-block-image {
+	overflow: hidden;
+}
+
+.fl-gallery[class*="fl-hover-"] figure.wp-block-image img {
+	transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+.fl-hover-zoom figure.wp-block-image:hover img {
+	transform: scale(1.06);
+}
+
+.fl-hover-grayscale figure.wp-block-image img {
+	filter: grayscale(1);
+}
+
+.fl-hover-grayscale figure.wp-block-image:is(:hover, :focus-within) img {
+	filter: none;
+}
+
+.fl-hover-lift figure.wp-block-image {
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fl-hover-lift figure.wp-block-image:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--wp--preset--shadow--medium, 0 10px 30px rgba(0, 0, 0, 0.15));
+}
+
+.fl-hover-caption figure.wp-block-image figcaption {
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.fl-hover-caption figure.wp-block-image:is(:hover, :focus-within) figcaption {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.fl-hover-caption figure.wp-block-image figcaption { opacity: 1; }
+	.fl-hover-grayscale figure.wp-block-image img { filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-gallery[class*="fl-hover-"] figure.wp-block-image img,
+	.fl-hover-lift figure.wp-block-image {
+		transition: none;
+		transform: none !important;
+	}
+}
