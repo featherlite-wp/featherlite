@@ -246,6 +246,49 @@ function featherlite_blocks_content_patterns() {
 <div class="wp-block-group alignfull is-style-section-soft" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">' . featherlite_blocks_pattern_heading( __( 'Kind words', 'featherlite-blocks' ) ) . '<!-- wp:featherlite/testimonials {"layout":"carousel","design":"centered","columns":1,"columnsTablet":1,"autoplay":true} /--></div>
 <!-- /wp:group -->',
 		),
+		'mega-menu'           => array(
+			__( 'Mega menu: link columns', 'featherlite-blocks' ),
+			array(),
+			'<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"small","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.06em"}}} -->
+<h3 class="wp-block-heading has-small-font-size" style="letter-spacing:0.06em;text-transform:uppercase">' . esc_html__( 'Services', 'featherlite-blocks' ) . '</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-plain"} -->
+<ul class="wp-block-list is-style-plain"><!-- wp:list-item --><li><a href="#">' . esc_html__( 'Branding', 'featherlite-blocks' ) . '</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#">' . esc_html__( 'Web design', 'featherlite-blocks' ) . '</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#">' . esc_html__( 'Photography', 'featherlite-blocks' ) . '</a></li><!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"small","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.06em"}}} -->
+<h3 class="wp-block-heading has-small-font-size" style="letter-spacing:0.06em;text-transform:uppercase">' . esc_html__( 'Company', 'featherlite-blocks' ) . '</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"is-style-plain"} -->
+<ul class="wp-block-list is-style-plain"><!-- wp:list-item --><li><a href="#">' . esc_html__( 'About us', 'featherlite-blocks' ) . '</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#">' . esc_html__( 'Team', 'featherlite-blocks' ) . '</a></li><!-- /wp:list-item --><!-- wp:list-item --><li><a href="#">' . esc_html__( 'Careers', 'featherlite-blocks' ) . '</a></li><!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-card"><!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">' . esc_html__( 'Start a project', 'featherlite-blocks' ) . '</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>' . esc_html__( 'Tell us about your idea and we will get back within a day.', 'featherlite-blocks' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact">' . esc_html__( 'Get in touch', 'featherlite-blocks' ) . '</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->',
+		),
 		'list-title'          => array(
 			__( 'Project list with hover images', 'featherlite-blocks' ),
 			array( 'portfolio' ),

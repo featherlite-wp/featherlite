@@ -9,9 +9,10 @@ import { addFilter } from '@wordpress/hooks';
 import { useSelect } from '@wordpress/data';
 import { getBlockType } from '@wordpress/blocks';
 import { createHigherOrderComponent } from '@wordpress/compose';
-import { InspectorControls, useSettings } from '@wordpress/block-editor';
+import { InspectorControls, MediaUpload, MediaUploadCheck, useSettings } from '@wordpress/block-editor';
 import {
 	BaseControl,
+	Button,
 	ColorPalette,
 	PanelBody,
 	RangeControl,
@@ -30,6 +31,7 @@ const SECTION_BLOCKS = [ 'core/group', 'core/cover' ];
 const EXTRA_ATTRIBUTES = {
 	'*': { flHide: { type: 'object' }, flAnim: { type: 'object' } },
 	'core/group': {
+		flHeader: { type: 'object' },
 		flShapeTop: { type: 'object' },
 		flShapeBottom: { type: 'object' },
 		flAnimatedBg: { type: 'object' },
@@ -46,7 +48,16 @@ const EXTRA_ATTRIBUTES = {
 	'core/columns': { flReverseMobile: { type: 'boolean' } },
 	'core/gallery': { flGallery: { type: 'object' } },
 	'core/query': { flCarousel: { type: 'object' }, flQuery: { type: 'object' } },
+	'core/navigation': { flNav: { type: 'object' } },
 };
+
+// The Mega Menu can go inside Navigation.
+addFilter( 'blocks.registerBlockType', 'featherlite/extensions/mega-menu', ( settings, name ) => {
+	if ( name === 'core/navigation' && Array.isArray( settings.allowedBlocks ) && ! settings.allowedBlocks.includes( 'featherlite/mega-menu' ) ) {
+		return { ...settings, allowedBlocks: [ ...settings.allowedBlocks, 'featherlite/mega-menu' ] };
+	}
+	return settings;
+} );
 
 const supportsExtensions = ( settings ) =>
 	settings?.supports?.className !== false && ! settings?.parent?.includes?.( 'core/post-template' );
@@ -780,6 +791,116 @@ const QueryPanel = ( { attributes, setAttributes } ) => {
 	);
 };
 
+
+const HeaderPanel = ( { attributes, setAttributes } ) => {
+	const [ h, update ] = useUpdater( attributes, setAttributes, 'flHeader' );
+	const logo = useSelect( ( select ) => ( h.lightLogo ? select( 'core' ).getMedia( h.lightLogo ) : null ), [ h.lightLogo ] );
+	return (
+		<PanelBody title={ __( 'Header behaviour', 'featherlite-blocks' ) } initialOpen>
+			<SelectControl
+				label={ __( 'While scrolling', 'featherlite-blocks' ) }
+				value={ h.sticky || '' }
+				options={ [
+					{ label: __( 'Scrolls away', 'featherlite-blocks' ), value: '' },
+					{ label: __( 'Sticky', 'featherlite-blocks' ), value: 'sticky' },
+					{ label: __( 'Sticky and smaller', 'featherlite-blocks' ), value: 'shrink' },
+					{ label: __( 'Hide on scroll down, show on scroll up', 'featherlite-blocks' ), value: 'reveal' },
+				] }
+				onChange={ ( v ) => update( { sticky: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			<p className="components-base-control__help">
+				{ __( 'Pages using the "Transparent header" template show the header over their first section:', 'featherlite-blocks' ) }
+			</p>
+			<SelectControl
+				label={ __( 'Text on transparent pages', 'featherlite-blocks' ) }
+				value={ h.overlayText || 'light' }
+				options={ [
+					{ label: __( 'Light (for dark images)', 'featherlite-blocks' ), value: 'light' },
+					{ label: __( 'Dark (for light images)', 'featherlite-blocks' ), value: 'dark' },
+				] }
+				onChange={ ( v ) => update( { overlayText: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			<SelectControl
+				label={ __( 'Logo on transparent pages', 'featherlite-blocks' ) }
+				value={ h.overlayLogo || '' }
+				options={ [
+					{ label: __( 'Same logo', 'featherlite-blocks' ), value: '' },
+					{ label: __( 'Make it white', 'featherlite-blocks' ), value: 'white' },
+					{ label: __( 'A different image', 'featherlite-blocks' ), value: 'custom' },
+				] }
+				onChange={ ( v ) => update( { overlayLogo: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			{ h.overlayLogo === 'custom' && (
+				<MediaUploadCheck>
+					<MediaUpload
+						allowedTypes={ [ 'image' ] }
+						value={ h.lightLogo }
+						onSelect={ ( m ) => update( { lightLogo: m.id } ) }
+						render={ ( { open } ) => (
+							<div className="fl-light-logo">
+								{ logo?.source_url && <img src={ logo.source_url } alt="" style={ { maxWidth: '100%', maxHeight: 60, background: '#333', padding: 8 } } /> }
+								<Button variant="secondary" onClick={ open }>
+									{ h.lightLogo ? __( 'Replace light logo', 'featherlite-blocks' ) : __( 'Choose light logo', 'featherlite-blocks' ) }
+								</Button>
+								{ h.lightLogo && (
+									<Button variant="link" isDestructive onClick={ () => update( { lightLogo: undefined } ) }>
+										{ __( 'Remove', 'featherlite-blocks' ) }
+									</Button>
+								) }
+							</div>
+						) }
+					/>
+				</MediaUploadCheck>
+			) }
+		</PanelBody>
+	);
+};
+
+const NavPanel = ( { attributes, setAttributes } ) => {
+	const [ n, update ] = useUpdater( attributes, setAttributes, 'flNav' );
+	if ( attributes.overlayMenu === 'never' ) {
+		return null;
+	}
+	return (
+		<PanelBody title={ __( 'Mobile menu panel', 'featherlite-blocks' ) } initialOpen={ false }>
+			<SelectControl
+				label={ __( 'Opens as', 'featherlite-blocks' ) }
+				value={ n.panel || '' }
+				options={ [
+					{ label: __( 'Full screen (default)', 'featherlite-blocks' ), value: '' },
+					{ label: __( 'Panel from the right', 'featherlite-blocks' ), value: 'right' },
+					{ label: __( 'Panel from the left', 'featherlite-blocks' ), value: 'left' },
+					{ label: __( 'Drop down from the top', 'featherlite-blocks' ), value: 'top' },
+				] }
+				onChange={ ( v ) => update( { panel: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			{ ( n.panel === 'right' || n.panel === 'left' ) && (
+				<RangeControl
+					label={ __( 'Panel width (px)', 'featherlite-blocks' ) }
+					value={ n.width || 380 }
+					min={ 260 }
+					max={ 720 }
+					step={ 10 }
+					onChange={ ( v ) => update( { width: v } ) }
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+				/>
+			) }
+			<p className="components-base-control__help">
+				{ __( 'Colours come from the Navigation block’s Submenu & overlay colours.', 'featherlite-blocks' ) }
+			</p>
+		</PanelBody>
+	);
+};
+
 /* 2. Controls */
 const withControls = createHigherOrderComponent(
 	( BlockEdit ) => ( props ) => {
@@ -797,6 +918,8 @@ const withControls = createHigherOrderComponent(
 					{ name === 'core/gallery' && <GalleryPanel { ...props } /> }
 					{ name === 'core/query' && <QueryCarouselPanel { ...props } /> }
 					{ name === 'core/query' && <QueryPanel { ...props } /> }
+					{ name === 'core/group' && props.attributes.tagName === 'header' && <HeaderPanel { ...props } /> }
+					{ name === 'core/navigation' && <NavPanel { ...props } /> }
 					<AnimationPanel { ...props } />
 					<VisibilityPanel { ...props } />
 				</InspectorControls>

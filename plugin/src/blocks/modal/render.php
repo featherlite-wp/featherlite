@@ -13,7 +13,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fl_trigger = in_array( $attributes['trigger'] ?? 'button', array( 'button', 'link', 'auto' ), true ) ? $attributes['trigger'] : 'button';
+$fl_trigger = in_array( $attributes['trigger'] ?? 'button', array( 'button', 'link', 'auto', 'floating' ), true ) ? $attributes['trigger'] : 'button';
+$fl_display = in_array( $attributes['display'] ?? 'center', array( 'center', 'left', 'right' ), true ) ? $attributes['display'] : 'center';
 $fl_width   = max( 320, min( 1200, (int) ( $attributes['width'] ?? 640 ) ) );
 $fl_dialog  = wp_unique_id( 'fl-modal-' );
 $fl_title   = trim( (string) ( $attributes['title'] ?? '' ) );
@@ -31,7 +32,26 @@ if ( 'button' === $fl_trigger ) {
 	);
 }
 
-$fl_data = array( 'class' => 'is-trigger-' . $fl_trigger );
+if ( 'floating' === $fl_trigger ) {
+	$fl_icons  = array(
+		'plus' => '<path d="M12 5v14M5 12h14"/>',
+		'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+		'chat' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+		'info' => '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+		'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+	);
+	$fl_icon   = $fl_icons[ $attributes['floatIcon'] ?? 'plus' ] ?? $fl_icons['plus'];
+	$fl_label  = trim( wp_strip_all_tags( (string) ( $attributes['floatLabel'] ?? '' ) ) );
+	$fl_button = sprintf(
+		'<button type="button" class="wp-block-featherlite-modal__float is-%1$s" aria-haspopup="dialog" aria-controls="%2$s" aria-label="%3$s" data-fl-modal-open><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%4$s</svg></button>',
+		'left' === ( $attributes['floatPosition'] ?? '' ) ? 'left' : 'right',
+		esc_attr( $fl_dialog ),
+		esc_attr( $fl_label ? $fl_label : __( 'More information', 'featherlite-blocks' ) ),
+		$fl_icon
+	);
+}
+
+$fl_data = array( 'class' => 'is-trigger-' . $fl_trigger . ' is-display-' . $fl_display );
 if ( 'auto' === $fl_trigger ) {
 	$fl_data['data-delay'] = (string) max( 0, min( 120, (int) ( $attributes['delay'] ?? 5 ) ) );
 	if ( ! empty( $attributes['once'] ) ) {

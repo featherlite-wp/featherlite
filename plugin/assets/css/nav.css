@@ -1,0 +1,61 @@
+/* Featherlite: mobile menu as a side panel or a drop-down. Loaded only
+   when a Navigation block uses it. */
+.fl-nav-panel .wp-block-navigation__responsive-container.is-menu-open {
+	box-shadow: 0 0 0 100vmax rgba(10, 12, 16, 0.45);
+}
+
+.fl-nav-panel--right .wp-block-navigation__responsive-container.is-menu-open,
+.fl-nav-panel--left .wp-block-navigation__responsive-container.is-menu-open {
+	box-sizing: border-box;
+	width: min(var(--fl-nav-panel-width, 380px), 100%);
+	animation: fl-nav-in-right 0.3s ease both;
+}
+
+.fl-nav-panel--right .wp-block-navigation__responsive-container.is-menu-open {
+	left: auto;
+	right: 0;
+}
+
+.fl-nav-panel--left .wp-block-navigation__responsive-container.is-menu-open {
+	right: auto;
+	left: 0;
+	animation-name: fl-nav-in-left;
+}
+
+.fl-nav-panel--top .wp-block-navigation__responsive-container.is-menu-open {
+	bottom: auto;
+	max-height: 100dvh;
+	overflow-y: auto;
+	animation: fl-nav-in-top 0.3s ease both;
+}
+
+/* Items read better left-aligned in a panel, whatever the desktop menu's
+   justification. */
+.fl-nav-panel .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	--navigation-layout-align: flex-start;
+	text-align: start;
+}
+
+.fl-nav-panel .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-navigation-item, .wp-block-navigation__submenu-container) {
+	align-items: flex-start;
+}
+
+@keyframes fl-nav-in-right {
+	from { transform: translateX(100%); }
+}
+
+@keyframes fl-nav-in-left {
+	from { transform: translateX(-100%); }
+}
+
+@keyframes fl-nav-in-top {
+	from { transform: translateY(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-nav-panel .wp-block-navigation__responsive-container.is-menu-open {
+		animation: none;
+	}
+}

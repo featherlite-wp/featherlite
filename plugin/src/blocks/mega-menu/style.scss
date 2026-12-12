@@ -1,0 +1,108 @@
+.wp-block-navigation .fl-mega-menu {
+	position: static;
+	gap: 0.2em;
+}
+
+.fl-mega-menu__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+
+	&.is-icon-only {
+		padding: 0.25em;
+	}
+}
+
+.fl-mega-menu__icon {
+	transition: transform 0.2s ease;
+}
+
+.fl-mega-menu.is-open .fl-mega-menu__icon {
+	transform: rotate(180deg);
+}
+
+.fl-mega-menu__panel {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 60;
+	box-sizing: border-box;
+	width: min(var(--fl-mega-width, 720px), 100vw);
+	padding: var(--wp--preset--spacing--40, 2rem);
+	border-radius: 0 0 var(--wp--custom--radius--medium, 12px) var(--wp--custom--radius--medium, 12px);
+	background: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #14171c);
+	box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+	text-align: start;
+	white-space: normal;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(6px);
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+
+	.is-width-full > & {
+		border-radius: 0;
+	}
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+
+	a {
+		color: inherit;
+	}
+}
+
+.fl-mega-menu.is-open > .fl-mega-menu__panel {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+}
+
+/* Inside the open mobile menu: an accordion. */
+.wp-block-navigation__responsive-container.is-menu-open {
+	.fl-mega-menu {
+		flex-wrap: wrap;
+		align-items: flex-start;
+	}
+
+	.fl-mega-menu__panel {
+		position: static;
+		display: none;
+		width: 100% !important;
+		padding: 1rem 0 0;
+		background: none;
+		color: inherit;
+		box-shadow: none;
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition: none;
+	}
+
+	.fl-mega-menu.is-open > .fl-mega-menu__panel {
+		display: block;
+	}
+}
+
+.fl-mega-menu__notice {
+	margin: 0.5rem 0 0;
+	font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-mega-menu__panel,
+	.fl-mega-menu__icon {
+		transition: none;
+	}
+}

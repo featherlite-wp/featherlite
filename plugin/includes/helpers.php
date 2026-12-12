@@ -120,6 +120,7 @@ add_filter( 'wp_kses_allowed_html', 'featherlite_blocks_allow_svg_in_posts', 10,
 function featherlite_blocks_editor_settings() {
 	$settings = array(
 		'iconsUrl' => FEATHERLITE_BLOCKS_URL . 'build/icons/icons.json?ver=' . FEATHERLITE_BLOCKS_VERSION,
+		'adminUrl' => admin_url(),
 	);
 	wp_add_inline_script(
 		'wp-blocks',

@@ -1,0 +1,143 @@
+.wp-block-featherlite-section-nav {
+	z-index: 50;
+}
+
+.fl-section-nav__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wp-block-featherlite-section-nav a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Sticky bar */
+.wp-block-featherlite-section-nav.is-display-bar {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--fl-sticky-offset, 0px));
+	background: var(--wp--preset--color--base, #fff);
+	border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+
+	.fl-section-nav__list {
+		display: flex;
+		gap: 1.75rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+		white-space: nowrap;
+	}
+
+	a {
+		display: block;
+		padding-block: 0.9rem;
+		border-bottom: 2px solid transparent;
+		font-size: var(--wp--preset--font-size--small, 0.9rem);
+		font-weight: 600;
+		opacity: 0.7;
+		transition: opacity 0.2s, border-color 0.2s;
+
+		&:hover,
+		&[aria-current="true"] {
+			opacity: 1;
+		}
+
+		&[aria-current="true"] {
+			border-bottom-color: var(--wp--preset--color--primary, currentColor);
+		}
+	}
+}
+
+/* With a sticky header, stop below it. */
+html:has(.fl-header--sticky) .wp-block-featherlite-section-nav.is-display-bar {
+	--fl-sticky-offset: var(--fl-header-height, 0px);
+}
+
+/* Dots */
+.wp-block-featherlite-section-nav.is-display-dots {
+	position: fixed;
+	top: 50%;
+	transform: translateY(-50%);
+
+	&.is-side-right {
+		inset-inline-end: 1.25rem;
+	}
+
+	&.is-side-left {
+		inset-inline-start: 1.25rem;
+	}
+
+	.fl-section-nav__list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	a {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+
+		&::before {
+			content: "";
+			width: 0.6rem;
+			height: 0.6rem;
+			border: 2px solid currentColor;
+			border-radius: 50%;
+			transition: background-color 0.2s, transform 0.2s;
+		}
+
+		&[aria-current="true"]::before {
+			background: currentColor;
+			transform: scale(1.15);
+		}
+	}
+
+	.fl-section-nav__label {
+		position: absolute;
+		top: 50%;
+		padding: 0.25rem 0.6rem;
+		border-radius: 4px;
+		background: var(--wp--preset--color--contrast, #14171c);
+		color: var(--wp--preset--color--base, #fff);
+		font-size: 0.8rem;
+		white-space: nowrap;
+		opacity: 0;
+		pointer-events: none;
+		transform: translateY(-50%);
+		transition: opacity 0.2s;
+	}
+
+	&.is-side-right .fl-section-nav__label {
+		inset-inline-end: 2rem;
+	}
+
+	&.is-side-left .fl-section-nav__label {
+		inset-inline-start: 2rem;
+	}
+
+	a:is(:hover, :focus-visible) .fl-section-nav__label {
+		opacity: 1;
+	}
+
+	@media (max-width: 767px) {
+		display: none;
+	}
+}
+
+.fl-section-nav__empty {
+	padding: 0.75rem 1rem;
+	border: 1px dashed currentColor;
+	font-size: 13px;
+	opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-featherlite-section-nav a,
+	.wp-block-featherlite-section-nav a::before,
+	.fl-section-nav__label {
+		transition: none;
+	}
+}

@@ -1,0 +1,11 @@
+import { registerBlockType } from '@wordpress/blocks';
+
+import './style.scss';
+import metadata from './block.json';
+import Edit from './edit';
+
+registerBlockType( metadata.name, {
+	edit: Edit,
+	// Rendered on the server by render.php.
+	save: () => null,
+} );

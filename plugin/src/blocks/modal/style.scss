@@ -1,7 +1,55 @@
 .wp-block-featherlite-modal {
 	&.is-trigger-link,
-	&.is-trigger-auto {
+	&.is-trigger-auto,
+	&.is-trigger-floating {
 		display: contents;
+	}
+
+	/* Side panel. */
+	&.is-display-right > &__dialog,
+	&.is-display-left > &__dialog {
+		width: min(var(--fl-modal-width, 420px), 100vw);
+		height: 100dvh;
+		max-height: 100dvh;
+		margin: 0 0 0 auto;
+		border-radius: 0;
+		animation: fl-panel-in-right 0.3s ease;
+	}
+
+	&.is-display-left > &__dialog {
+		margin: 0 auto 0 0;
+		animation-name: fl-panel-in-left;
+	}
+
+	/* Floating corner button. */
+	&__float {
+		position: fixed;
+		bottom: 1.5rem;
+		z-index: 90;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--wp--preset--color--primary, #2f55e4);
+		color: var(--wp--preset--color--base, #fff);
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		cursor: pointer;
+		transition: transform 0.2s ease;
+
+		&:hover {
+			transform: scale(1.06);
+		}
+
+		&.is-right {
+			inset-inline-end: 1.5rem;
+		}
+
+		&.is-left {
+			inset-inline-start: 1.5rem;
+		}
 	}
 
 	&__dialog {
@@ -58,6 +106,18 @@ html:has(.wp-block-featherlite-modal__dialog[open]) {
 	overflow: hidden;
 }
 
+@keyframes fl-panel-in-right {
+	from {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes fl-panel-in-left {
+	from {
+		transform: translateX(-100%);
+	}
+}
+
 @keyframes fl-modal-in {
 	from {
 		opacity: 0;
@@ -67,6 +127,6 @@ html:has(.wp-block-featherlite-modal__dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
 	.wp-block-featherlite-modal__dialog[open] {
-		animation: none;
+		animation: none !important;
 	}
 }

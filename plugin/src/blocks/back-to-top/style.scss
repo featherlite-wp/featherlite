@@ -1,0 +1,74 @@
+.wp-block-featherlite-back-to-top:not(.is-editor-preview) {
+	position: fixed;
+	bottom: 1.5rem;
+	z-index: 80;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--contrast, #14171c);
+	color: var(--wp--preset--color--base, #fff);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(0.75rem);
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+
+	&.is-right {
+		inset-inline-end: 1.5rem;
+	}
+
+	&.is-left {
+		inset-inline-start: 1.5rem;
+	}
+
+	&.is-shape-square {
+		border-radius: var(--wp--custom--radius--small, 8px);
+	}
+
+	&.is-visible,
+	&:focus-visible {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	&:hover {
+		transform: translateY(-2px);
+	}
+}
+
+/* With a Safe Button in the same corner, sit above it. */
+body:has(.wp-block-featherlite-modal__float.is-right) .wp-block-featherlite-back-to-top.is-right,
+body:has(.wp-block-featherlite-modal__float.is-left) .wp-block-featherlite-back-to-top.is-left {
+	bottom: 5.75rem;
+}
+
+.wp-block-featherlite-back-to-top.is-editor-preview {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 13px;
+
+	.fl-back-to-top__button {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		background: #14171c;
+		color: #fff;
+	}
+
+	&.is-shape-square .fl-back-to-top__button {
+		border-radius: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-featherlite-back-to-top {
+		transition: opacity 0.2s ease;
+		transform: none !important;
+	}
+}

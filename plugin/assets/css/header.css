@@ -1,0 +1,109 @@
+/* Featherlite header behaviour. Loaded only when used. */
+
+/* The template part wrapper steps aside so the header can stick for the
+   whole page (and a top bar above it can scroll away). */
+.wp-block-template-part:has(> .fl-header--sticky) {
+	display: contents;
+}
+
+.fl-header--sticky {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 100;
+	transition: top 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.fl-header--sticky:not(.has-background) {
+	background-color: var(--wp--preset--color--base, #fff);
+}
+
+.fl-header--sticky.is-scrolled {
+	box-shadow: 0 1px 0 color-mix(in srgb, currentColor 10%, transparent), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Shrink. */
+.fl-header--shrink.is-scrolled {
+	padding-top: 0.5rem !important;
+	padding-bottom: 0.5rem !important;
+}
+
+.fl-header--shrink .wp-block-site-logo img {
+	transition: width 0.3s ease;
+}
+
+.fl-header--shrink.is-scrolled .wp-block-site-logo img {
+	width: calc(var(--fl-logo-width, 40px) * 0.8) !important;
+}
+
+/* Show on scroll up: slide away by moving `top` (a transform would trap the
+   fixed mobile menu inside the header). */
+.fl-header--reveal.is-hidden {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--fl-header-height, 100px) - 10px);
+	box-shadow: none;
+}
+
+/* Transparent header ("Transparent header" page template). */
+.wp-block-template-part.fl-header-overlay {
+	position: absolute;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	inset-inline: 0;
+	z-index: 100;
+	margin: 0 !important;
+}
+
+.fl-header-overlay > .fl-header--sticky {
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	inset-inline: 0;
+}
+
+.fl-header-overlay > .fl-header--reveal.is-hidden {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--fl-header-height, 100px) - 10px);
+}
+
+.fl-header-overlay > .site-header:not(.is-scrolled) {
+	background-color: transparent !important;
+	box-shadow: none;
+}
+
+/* Light text over a dark hero (default), or dark text over a light one. */
+.fl-header-overlay > .site-header:not(.is-scrolled):not(.is-overlay-dark) {
+	--fl-header-fg: #fff;
+}
+
+.fl-header-overlay > .site-header.is-overlay-dark:not(.is-scrolled) {
+	--fl-header-fg: var(--wp--preset--color--contrast, #14171c);
+}
+
+.fl-header-overlay > .site-header:not(.is-scrolled) :is(.wp-block-site-title a, .wp-block-site-title, .wp-block-navigation-item__content, .wp-block-navigation__responsive-container-open, .wp-block-navigation-submenu__toggle, .fl-search-popup__toggle, .wp-block-social-link a, .fl-mega-menu__toggle) {
+	color: var(--fl-header-fg);
+}
+
+/* Sub-menus, mega menus and the open mobile menu keep their own colours. */
+.fl-header-overlay > .site-header :is(.wp-block-navigation__submenu-container, .fl-mega-menu__panel, .wp-block-navigation__responsive-container.is-menu-open) .wp-block-navigation-item__content {
+	color: inherit;
+}
+
+/* Logo on a transparent header. */
+.fl-logo-light {
+	display: none !important;
+}
+
+.fl-header-overlay > .site-header:not(.is-scrolled) .fl-logo-light {
+	display: block !important;
+}
+
+.fl-header-overlay > .site-header:not(.is-scrolled) .fl-logo-default {
+	display: none !important;
+}
+
+.fl-header-overlay > .site-header.has-white-logo:not(.is-scrolled) .wp-block-site-logo img {
+	filter: brightness(0) invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-header--sticky,
+	.fl-header--shrink .wp-block-site-logo img {
+		transition: none;
+	}
+}

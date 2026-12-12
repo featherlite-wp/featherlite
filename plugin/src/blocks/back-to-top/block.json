@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/back-to-top",
+	"version": "0.1.0",
+	"title": "Back to Top",
+	"category": "featherlite",
+	"icon": "arrow-up-alt2",
+	"description": "A button in the corner that appears after scrolling down and takes visitors back to the top. Put it in the footer to show it on every page.",
+	"keywords": [ "scroll", "top", "up", "arrow" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"shape": { "type": "string", "default": "circle" },
+		"position": { "type": "string", "default": "right" },
+		"showAfter": { "type": "number", "default": 600 }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"color": { "text": true, "background": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

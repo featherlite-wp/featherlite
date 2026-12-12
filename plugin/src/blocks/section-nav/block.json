@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/section-nav",
+	"version": "0.1.0",
+	"title": "Section Navigation",
+	"category": "featherlite",
+	"icon": "list-view",
+	"description": "Links to the sections of this page: a sticky bar, or dots at the side for one-page sites. The section in view is highlighted.",
+	"keywords": [ "anchor", "one page", "dots", "table of contents", "scrollspy", "menu" ],
+	"textdomain": "featherlite-blocks",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"display": { "type": "string", "default": "bar" },
+		"source": { "type": "string", "default": "auto" },
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": { "type": "object" }
+		},
+		"side": { "type": "string", "default": "right" },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

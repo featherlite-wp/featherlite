@@ -14,7 +14,7 @@ const TEMPLATE = [
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
-	const { trigger, buttonText, delay, once, width, title, anchor } = attributes;
+	const { trigger, buttonText, delay, once, width, title, anchor, display, floatPosition, floatIcon, floatLabel } = attributes;
 
 	// Every modal needs an anchor so links can open it.
 	useEffect( () => {
@@ -46,12 +46,51 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							{ label: __( 'Its own button', 'featherlite-blocks' ), value: 'button' },
 							{ label: __( 'Links only', 'featherlite-blocks' ), value: 'link' },
 							{ label: __( 'Automatically after a delay', 'featherlite-blocks' ), value: 'auto' },
+							{ label: __( 'Floating corner button (Safe Button)', 'featherlite-blocks' ), value: 'floating' },
 						] }
 						onChange={ ( v ) => setAttributes( { trigger: v } ) }
 						help={ triggerHelp }
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 					/>
+					{ trigger === 'floating' && (
+						<>
+							<SelectControl
+								label={ __( 'Button icon', 'featherlite-blocks' ) }
+								value={ floatIcon }
+								options={ [
+									{ label: __( 'Plus', 'featherlite-blocks' ), value: 'plus' },
+									{ label: __( 'Menu', 'featherlite-blocks' ), value: 'menu' },
+									{ label: __( 'Chat', 'featherlite-blocks' ), value: 'chat' },
+									{ label: __( 'Info', 'featherlite-blocks' ), value: 'info' },
+									{ label: __( 'Mail', 'featherlite-blocks' ), value: 'mail' },
+								] }
+								onChange={ ( v ) => setAttributes( { floatIcon: v } ) }
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+							<SelectControl
+								label={ __( 'Corner', 'featherlite-blocks' ) }
+								value={ floatPosition }
+								options={ [
+									{ label: __( 'Bottom right', 'featherlite-blocks' ), value: 'right' },
+									{ label: __( 'Bottom left', 'featherlite-blocks' ), value: 'left' },
+								] }
+								onChange={ ( v ) => setAttributes( { floatPosition: v } ) }
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+							<TextControl
+								label={ __( 'Button label for screen readers', 'featherlite-blocks' ) }
+								placeholder={ __( 'More information', 'featherlite-blocks' ) }
+								value={ floatLabel }
+								onChange={ ( v ) => setAttributes( { floatLabel: v } ) }
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+							<p className="components-base-control__help">{ __( 'Put this block in the footer template part to show the button on every page.', 'featherlite-blocks' ) }</p>
+						</>
+					) }
 					{ trigger === 'auto' && (
 						<>
 							<RangeControl
@@ -72,6 +111,18 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							/>
 						</>
 					) }
+					<SelectControl
+						label={ __( 'Shows as', 'featherlite-blocks' ) }
+						value={ display }
+						options={ [
+							{ label: __( 'Box in the middle', 'featherlite-blocks' ), value: 'center' },
+							{ label: __( 'Panel from the right', 'featherlite-blocks' ), value: 'right' },
+							{ label: __( 'Panel from the left', 'featherlite-blocks' ), value: 'left' },
+						] }
+						onChange={ ( v ) => setAttributes( { display: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
 					<TextControl
 						label={ __( 'Accessible name', 'featherlite-blocks' ) }
 						help={ __( 'Read by screen readers when the modal opens. Defaults to the first heading.', 'featherlite-blocks' ) }
@@ -81,7 +132,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						__nextHasNoMarginBottom
 					/>
 					<RangeControl
-						label={ __( 'Maximum width (px)', 'featherlite-blocks' ) }
+						label={ display === 'center' ? __( 'Maximum width (px)', 'featherlite-blocks' ) : __( 'Panel width (px)', 'featherlite-blocks' ) }
 						value={ width }
 						min={ 320 }
 						max={ 1200 }

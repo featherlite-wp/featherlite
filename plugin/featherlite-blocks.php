@@ -74,6 +74,8 @@ require FEATHERLITE_BLOCKS_DIR . 'includes/media.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/content-types.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/query.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/templates.php';
+require FEATHERLITE_BLOCKS_DIR . 'includes/header.php';
+require FEATHERLITE_BLOCKS_DIR . 'includes/navigation.php';
 
 register_activation_hook( __FILE__, 'featherlite_blocks_activate' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );

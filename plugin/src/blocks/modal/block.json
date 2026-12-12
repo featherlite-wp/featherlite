@@ -6,23 +6,71 @@
 	"title": "Modal",
 	"category": "featherlite",
 	"icon": "welcome-view-site",
-	"description": "A popup with any content. Opens from its own button, from any link to its anchor, or automatically.",
-	"keywords": [ "popup", "dialog", "lightbox", "overlay" ],
+	"description": "A popup with any content. Opens from its own button, from any link to its anchor, or automatically. Can also slide in from the side, opened by a floating corner button (Safe Button).",
+	"keywords": [
+		"popup",
+		"dialog",
+		"lightbox",
+		"overlay"
+	],
 	"textdomain": "featherlite-blocks",
 	"attributes": {
-		"trigger": { "type": "string", "default": "button" },
-		"buttonText": { "type": "string", "default": "Open" },
-		"delay": { "type": "number", "default": 5 },
-		"once": { "type": "boolean", "default": true },
-		"width": { "type": "number", "default": 640 },
-		"title": { "type": "string", "default": "" }
+		"trigger": {
+			"type": "string",
+			"default": "button"
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Open"
+		},
+		"delay": {
+			"type": "number",
+			"default": 5
+		},
+		"once": {
+			"type": "boolean",
+			"default": true
+		},
+		"width": {
+			"type": "number",
+			"default": 640
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"display": {
+			"type": "string",
+			"default": "center"
+		},
+		"floatPosition": {
+			"type": "string",
+			"default": "right"
+		},
+		"floatIcon": {
+			"type": "string",
+			"default": "plus"
+		},
+		"floatLabel": {
+			"type": "string",
+			"default": ""
+		}
 	},
 	"supports": {
 		"html": false,
 		"anchor": true,
-		"color": { "text": true, "background": true, "link": true },
-		"spacing": { "padding": true, "blockGap": true },
-		"__experimentalBorder": { "radius": true }
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"spacing": {
+			"padding": true,
+			"blockGap": true
+		},
+		"__experimentalBorder": {
+			"radius": true
+		}
 	},
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",

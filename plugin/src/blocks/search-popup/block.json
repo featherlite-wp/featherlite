@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/search-popup",
+	"version": "0.1.0",
+	"title": "Search Popup",
+	"category": "featherlite",
+	"icon": "search",
+	"description": "A search icon that opens a full-screen search field. Made for headers.",
+	"keywords": [ "search", "header", "modal", "overlay" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"placeholder": { "type": "string", "default": "" },
+		"postType": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"color": { "text": true },
+		"spacing": { "margin": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

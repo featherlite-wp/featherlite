@@ -1,0 +1,107 @@
+.wp-block-featherlite-search-popup {
+	display: inline-flex;
+}
+
+.fl-search-popup__toggle {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+
+	&:hover {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+}
+
+.fl-search-popup__dialog {
+	box-sizing: border-box;
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0 1.5rem;
+	border: 0;
+	background: color-mix(in srgb, var(--wp--preset--color--base, #fff) 97%, transparent);
+	color: var(--wp--preset--color--contrast, #14171c);
+
+	&[open] {
+		display: grid;
+		place-items: center;
+		animation: fl-search-in 0.25s ease;
+	}
+
+	&::backdrop {
+		background: transparent;
+	}
+}
+
+.fl-search-popup__form {
+	display: flex;
+	align-items: center;
+	width: min(820px, 100%);
+	border-bottom: 2px solid currentColor;
+}
+
+.fl-search-popup__input {
+	flex: 1;
+	min-width: 0;
+	padding: 0.75rem 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: clamp(1.5rem, 4vw, 2.75rem);
+	font-weight: 600;
+
+	&:focus {
+		outline: none;
+	}
+
+	&::placeholder {
+		color: inherit;
+		opacity: 0.4;
+	}
+}
+
+.fl-search-popup__form:focus-within {
+	border-bottom-color: var(--wp--preset--color--primary, currentColor);
+}
+
+.fl-search-popup__submit,
+.fl-search-popup__close {
+	display: grid;
+	place-items: center;
+	padding: 0.5rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.fl-search-popup__close {
+	position: absolute;
+	top: 1.25rem;
+	inset-inline-end: 1.25rem;
+}
+
+html:has(.fl-search-popup__dialog[open]) {
+	overflow: hidden;
+}
+
+@keyframes fl-search-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-search-popup__dialog[open] {
+		animation: none;
+	}
+}
