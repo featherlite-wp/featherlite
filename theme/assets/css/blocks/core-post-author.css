@@ -1,0 +1,33 @@
+/* Post Author: "Author box" style. */
+.wp-block-post-author.is-style-box {
+	gap: 1.25rem;
+	padding: var(--wp--preset--spacing--40);
+	border-radius: var(--wp--custom--radius--medium, 12px);
+	background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.wp-block-post-author.is-style-box .wp-block-post-author__avatar {
+	margin: 0;
+}
+
+.wp-block-post-author.is-style-box .wp-block-post-author__avatar img {
+	border-radius: 50%;
+}
+
+.wp-block-post-author.is-style-box .wp-block-post-author__byline {
+	margin: 0 0 0.15rem;
+	font-size: 0.8em;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.wp-block-post-author.is-style-box .wp-block-post-author__name {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 700;
+}
+
+.wp-block-post-author.is-style-box .wp-block-post-author__bio {
+	margin: 0.4rem 0 0;
+}

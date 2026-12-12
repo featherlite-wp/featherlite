@@ -66,6 +66,12 @@ function featherlite_block_style_options() {
 		'core/media-text' => array(
 			'overlap' => __( 'Overlapping card', 'featherlite' ),
 		),
+		'core/categories' => array(
+			'pills' => __( 'Pills', 'featherlite' ),
+		),
+		'core/post-author' => array(
+			'box' => __( 'Author box', 'featherlite' ),
+		),
 	);
 }
 

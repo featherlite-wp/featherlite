@@ -121,7 +121,37 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 5: Content types and query blocks
 
-Portfolio and Testimonial post types, Posts Grid (load more, filter), Posts Carousel, List Title, Portfolio Grid, Portfolio Carousel, Testimonials, Testimonial Carousel, blog and portfolio archive/single templates, related posts, post navigation, author box
+**Content types** (in the plugin, so content stays if the theme changes)
+- [x] Portfolio: Category and Field taxonomies; client, date and link in a "Project details" sidebar panel; custom order; addresses can be changed under Settings > Permalinks
+- [x] Testimonials: name, quote, photo, role, company, star rating, categories, custom order; not public pages (shown through blocks); photo and rating columns in the admin list
+
+**Query Loop add-ons** (Posts Grid, Portfolio Grid, Blog; core Query Loop with extra settings)
+- [x] Card styles: card with border, text over image, text over image on hover, list with image beside text. Whole card links to the post
+- [x] Hover effects (zoom, grayscale to colour, lift), columns per device, masonry
+- [x] Category filter (buttons, pills or underline): plain links that work without JavaScript; with it, results change in place and are announced to screen readers
+- [x] Load more button or infinite scroll: built on the Pagination block, which stays as the no-JavaScript fallback; focus moves to the first new post
+- [x] Related posts: items sharing a category with the post being viewed
+- [x] Carousels (Posts / Portfolio / Testimonial) use the Phase 4 slider engine
+
+**New blocks**
+- [x] Testimonials: grid, masonry or carousel; 5 designs (card, large quote mark, speech bubble, centred, minimal); photo, role and star rating optional
+- [x] List Title: large post or project titles; hovering shows the image following the cursor or beside the list; hidden on touch screens
+- [x] Project Details: client, date, link, categories and fields; empty details are left out
+
+**Templates**
+- [x] Blog home and archives: card grid, 3/2/1 columns; archive descriptions
+- [x] Single post: sharing, author box, previous/next with labels, related posts
+- [x] Single project (from the plugin, any block theme can override it): details and sharing in a sticky sidebar, previous/next, "All projects" link, related projects
+- [x] Portfolio archive, category and field pages: category pills and a project grid, 12 per page
+
+**Theme styles**: Categories "Pills", Post Author "Author box", clearer previous/next links.
+
+**Patterns**: Posts grid with filter and load more, Posts list, Posts masonry with infinite scroll, Posts carousel, Portfolio grid with filter, Portfolio masonry, Portfolio carousel, Testimonials grid, Testimonial carousel, Project list with hover images.
+
+**Notes**
+- The filter is for custom queries; archive templates (which follow the page) use category links instead
+- Masonry reads top to bottom in each column
+- Strings inside theme HTML templates ("Blog", "Related posts") are not translatable yet; moving them into patterns comes with the .pot task
 
 ## Phase 6: Header and navigation
 
