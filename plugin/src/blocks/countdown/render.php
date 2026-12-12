@@ -12,61 +12,61 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fl_date = (string) ( $attributes['date'] ?? '' );
-if ( '' === $fl_date ) {
+$featherlite_date = (string) ( $attributes['date'] ?? '' );
+if ( '' === $featherlite_date ) {
 	return;
 }
 
 try {
 	// Ignore any offset the picker added; the date means site-local time.
-	$fl_local = preg_replace( '/(Z|[+-]\d{2}:?\d{2})$/', '', $fl_date );
-	$fl_end   = ( new DateTimeImmutable( $fl_local, wp_timezone() ) )->getTimestamp();
+	$featherlite_local = preg_replace( '/(Z|[+-]\d{2}:?\d{2})$/', '', $featherlite_date );
+	$featherlite_end   = ( new DateTimeImmutable( $featherlite_local, wp_timezone() ) )->getTimestamp();
 } catch ( Exception $e ) {
 	return;
 }
 
-$fl_units = array(
+$featherlite_units = array(
 	'd' => array( 'showDays', 86400, __( 'Days', 'featherlite-blocks' ) ),
 	'h' => array( 'showHours', 3600, __( 'Hours', 'featherlite-blocks' ) ),
 	'm' => array( 'showMinutes', 60, __( 'Minutes', 'featherlite-blocks' ) ),
 	's' => array( 'showSeconds', 1, __( 'Seconds', 'featherlite-blocks' ) ),
 );
 
-$fl_left    = max( 0, $fl_end - time() );
-$fl_message = trim( (string) ( $attributes['expiredMessage'] ?? '' ) );
-$fl_justify = in_array( $attributes['justify'] ?? 'left', array( 'left', 'center', 'right' ), true ) ? $attributes['justify'] : 'left';
-$fl_classes = array( 'is-justify-' . $fl_justify );
+$featherlite_left    = max( 0, $featherlite_end - time() );
+$featherlite_message = trim( (string) ( $attributes['expiredMessage'] ?? '' ) );
+$featherlite_justify = in_array( $attributes['justify'] ?? 'left', array( 'left', 'center', 'right' ), true ) ? $attributes['justify'] : 'left';
+$featherlite_classes = array( 'is-justify-' . $featherlite_justify );
 if ( ! empty( $attributes['boxed'] ) ) {
-	$fl_classes[] = 'is-boxed';
+	$featherlite_classes[] = 'is-boxed';
 }
 
-$fl_html = '';
-$fl_done = $fl_message && $fl_end <= time();
-foreach ( $fl_done ? array() : $fl_units as $fl_unit => $fl_def ) {
-	if ( empty( $attributes[ $fl_def[0] ] ) ) {
+$featherlite_html = '';
+$featherlite_done = $featherlite_message && $featherlite_end <= time();
+foreach ( $featherlite_done ? array() : $featherlite_units as $featherlite_unit => $featherlite_def ) {
+	if ( empty( $attributes[ $featherlite_def[0] ] ) ) {
 		continue;
 	}
-	$fl_num   = (int) floor( $fl_left / $fl_def[1] );
-	$fl_left %= $fl_def[1];
-	$fl_html .= sprintf(
+	$featherlite_num   = (int) floor( $featherlite_left / $featherlite_def[1] );
+	$featherlite_left %= $featherlite_def[1];
+	$featherlite_html .= sprintf(
 		'<div class="wp-block-featherlite-countdown__unit"><span class="wp-block-featherlite-countdown__number" data-unit="%1$s">%2$s</span>%3$s</div>',
-		esc_attr( $fl_unit ),
-		esc_html( str_pad( (string) $fl_num, 2, '0', STR_PAD_LEFT ) ),
-		! empty( $attributes['showLabels'] ) ? '<span class="wp-block-featherlite-countdown__label">' . esc_html( $fl_def[2] ) . '</span>' : ''
+		esc_attr( $featherlite_unit ),
+		esc_html( str_pad( (string) $featherlite_num, 2, '0', STR_PAD_LEFT ) ),
+		! empty( $attributes['showLabels'] ) ? '<span class="wp-block-featherlite-countdown__label">' . esc_html( $featherlite_def[2] ) . '</span>' : ''
 	);
 }
 
-$fl_wrapper = get_block_wrapper_attributes(
+$featherlite_wrapper = get_block_wrapper_attributes(
 	array(
-		'class'    => implode( ' ', $fl_classes ),
+		'class'    => implode( ' ', $featherlite_classes ),
 		'role'     => 'timer',
-		'data-end' => (string) ( $fl_end * 1000 ),
+		'data-end' => (string) ( $featherlite_end * 1000 ),
 	)
 );
 
 printf(
 	'<div %1$s>%2$s%3$s</div>',
-	$fl_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
-	$fl_html, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-	$fl_message ? '<p class="wp-block-featherlite-countdown__message"' . ( $fl_end > time() ? ' hidden' : '' ) . '>' . esc_html( $fl_message ) . '</p>' : ''
+	$featherlite_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
+	$featherlite_html, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+	$featherlite_message ? '<p class="wp-block-featherlite-countdown__message"' . ( $featherlite_end > time() ? ' hidden' : '' ) . '>' . esc_html( $featherlite_message ) . '</p>' : ''
 );

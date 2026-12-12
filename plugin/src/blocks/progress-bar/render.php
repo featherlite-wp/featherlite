@@ -9,46 +9,46 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fl_value  = max( 0, min( 100, (int) ( $attributes['value'] ?? 75 ) ) );
-$fl_height = max( 2, min( 40, (int) ( $attributes['height'] ?? 8 ) ) );
-$fl_label  = wp_strip_all_tags( (string) ( $attributes['label'] ?? '' ) );
-$fl_bar    = featherlite_blocks_ext_color( $attributes['barColor'] ?? '' );
-$fl_track  = featherlite_blocks_ext_color( $attributes['trackColor'] ?? '' );
+$featherlite_value  = max( 0, min( 100, (int) ( $attributes['value'] ?? 75 ) ) );
+$featherlite_height = max( 2, min( 40, (int) ( $attributes['height'] ?? 8 ) ) );
+$featherlite_label  = wp_strip_all_tags( (string) ( $attributes['label'] ?? '' ) );
+$featherlite_bar    = featherlite_blocks_ext_color( $attributes['barColor'] ?? '' );
+$featherlite_track  = featherlite_blocks_ext_color( $attributes['trackColor'] ?? '' );
 
-$fl_style = '--fl-value:' . $fl_value . '%;--fl-height:' . $fl_height . 'px;';
-if ( $fl_bar ) {
-	$fl_style .= '--fl-bar:' . $fl_bar . ';';
+$featherlite_style = '--fl-value:' . $featherlite_value . '%;--fl-height:' . $featherlite_height . 'px;';
+if ( $featherlite_bar ) {
+	$featherlite_style .= '--fl-bar:' . $featherlite_bar . ';';
 }
-if ( $fl_track ) {
-	$fl_style .= '--fl-track:' . $fl_track . ';';
+if ( $featherlite_track ) {
+	$featherlite_style .= '--fl-track:' . $featherlite_track . ';';
 }
 
-$fl_classes = array();
+$featherlite_classes = array();
 if ( ! empty( $attributes['rounded'] ) ) {
-	$fl_classes[] = 'is-rounded';
+	$featherlite_classes[] = 'is-rounded';
 }
 if ( ! empty( $attributes['striped'] ) ) {
-	$fl_classes[] = 'is-striped';
+	$featherlite_classes[] = 'is-striped';
 }
 
 // Bars start empty and fill in view; the flag keeps them full without JS.
 featherlite_blocks_ext_needs_anim( true );
 
-$fl_wrapper = get_block_wrapper_attributes(
+$featherlite_wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => implode( ' ', $fl_classes ),
-		'style' => $fl_style,
+		'class' => implode( ' ', $featherlite_classes ),
+		'style' => $featherlite_style,
 	)
 );
 ?>
-<div <?php echo $fl_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+<div <?php echo $featherlite_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div class="wp-block-featherlite-progress-bar__header">
-		<span class="wp-block-featherlite-progress-bar__label"><?php echo esc_html( $fl_label ); ?></span>
+		<span class="wp-block-featherlite-progress-bar__label"><?php echo esc_html( $featherlite_label ); ?></span>
 		<?php if ( ! empty( $attributes['showValue'] ) ) : ?>
-			<span class="wp-block-featherlite-progress-bar__value" aria-hidden="true"><?php echo esc_html( $fl_value ); ?>%</span>
+			<span class="wp-block-featherlite-progress-bar__value" aria-hidden="true"><?php echo esc_html( $featherlite_value ); ?>%</span>
 		<?php endif; ?>
 	</div>
-	<div class="wp-block-featherlite-progress-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( $fl_value ); ?>"<?php echo $fl_label ? ' aria-label="' . esc_attr( $fl_label ) . '"' : ''; ?>>
+	<div class="wp-block-featherlite-progress-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( $featherlite_value ); ?>"<?php echo $featherlite_label ? ' aria-label="' . esc_attr( $featherlite_label ) . '"' : ''; ?>>
 		<div class="wp-block-featherlite-progress-bar__fill"></div>
 	</div>
 </div>

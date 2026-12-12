@@ -58,6 +58,10 @@
 	transform: translateX(0.25em);
 }
 
+[dir="rtl"] .fl-list-title__link:is(:hover, :focus-visible) .fl-list-title__title {
+	transform: translateX(-0.25em);
+}
+
 /* Hover image. */
 .fl-list-title__img {
 	position: absolute;

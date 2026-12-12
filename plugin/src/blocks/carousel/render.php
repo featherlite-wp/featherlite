@@ -14,19 +14,19 @@ if ( '' === trim( $content ) ) {
 	return;
 }
 
-$fl_s = featherlite_blocks_slider_settings( $attributes, (int) ( $attributes['perView'] ?? 3 ) );
+$featherlite_s = featherlite_blocks_slider_settings( $attributes, (int) ( $attributes['perView'] ?? 3 ) );
 
-$fl_wrapper = get_block_wrapper_attributes(
+$featherlite_wrapper = get_block_wrapper_attributes(
 	array(
-		'class'          => $fl_s['class'],
-		'style'          => $fl_s['style'] . '--fl-gap:' . featherlite_blocks_ext_clamp( $attributes['gap'] ?? 24, 0, 80, 24 ) . 'px;',
-		'data-fl-slider' => $fl_s['data'],
+		'class'          => $featherlite_s['class'],
+		'style'          => $featherlite_s['style'] . '--fl-gap:' . featherlite_blocks_ext_clamp( $attributes['gap'] ?? 24, 0, 80, 24 ) . 'px;',
+		'data-fl-slider' => $featherlite_s['data'],
 		'aria-label'     => trim( (string) ( $attributes['label'] ?? '' ) ) ? $attributes['label'] : __( 'Carousel', 'featherlite-blocks' ),
 	)
 );
 
 printf(
 	'<div %1$s><div class="fl-slider__track">%2$s</div></div>',
-	$fl_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by core.
+	$featherlite_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by core.
 	$content // phpcs:ignore WordPress.Security.EscapeOutput -- rendered blocks.
 );

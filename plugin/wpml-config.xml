@@ -1,0 +1,20 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">fl_portfolio</custom-type>
+		<custom-type translate="1">fl_testimonial</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">fl_portfolio_category</taxonomy>
+		<taxonomy translate="1">fl_portfolio_field</taxonomy>
+		<taxonomy translate="1">fl_testimonial_category</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<custom-field action="translate">fl_client</custom-field>
+		<custom-field action="translate">fl_project_date</custom-field>
+		<custom-field action="copy">fl_project_url</custom-field>
+		<custom-field action="translate">fl_role</custom-field>
+		<custom-field action="translate">fl_company</custom-field>
+		<custom-field action="copy">fl_rating</custom-field>
+		<custom-field action="copy">_fl_page</custom-field>
+	</custom-fields>
+</wpml-config>

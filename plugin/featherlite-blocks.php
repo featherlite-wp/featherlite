@@ -11,6 +11,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       featherlite-blocks
+ * Domain Path:       /languages
  *
  * @package FeatherliteBlocks
  */
@@ -20,6 +21,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'FEATHERLITE_BLOCKS_VERSION', '0.1.0' );
 define( 'FEATHERLITE_BLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FEATHERLITE_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
+
 
 /**
  * Register every block found in build/blocks/.
@@ -82,3 +84,18 @@ require FEATHERLITE_BLOCKS_DIR . 'includes/site-tools.php';
 
 register_activation_hook( __FILE__, 'featherlite_blocks_activate' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
+
+// Updates from GitHub releases (left out of the WordPress.org package).
+if ( is_readable( FEATHERLITE_BLOCKS_DIR . 'includes/updater.php' ) ) {
+	require FEATHERLITE_BLOCKS_DIR . 'includes/updater.php';
+	new Featherlite_GitHub_Updater(
+		array(
+			'type'     => 'plugin',
+			'slug'     => 'featherlite-blocks',
+			'basename' => plugin_basename( __FILE__ ),
+			'version'  => FEATHERLITE_BLOCKS_VERSION,
+			'asset'    => 'featherlite-blocks.zip',
+			'name'     => 'Featherlite Blocks',
+		)
+	);
+}

@@ -1,0 +1,3487 @@
+# Copyright (C) 2026 Featherlite contributors
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Featherlite Blocks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/featherlite-blocks\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T13:18:44+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: featherlite-blocks\n"
+
+#. Plugin Name of the plugin
+#: featherlite-blocks.php
+msgid "Featherlite Blocks"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: featherlite-blocks.php
+msgid "https://github.com/featherlite-wp/featherlite"
+msgstr ""
+
+#. Description of the plugin
+#: featherlite-blocks.php
+msgid "Lightweight custom blocks for the Featherlite theme. Each block loads its CSS and JavaScript only on pages that use it."
+msgstr ""
+
+#. Author of the plugin
+#: featherlite-blocks.php
+msgid "Featherlite contributors"
+msgstr ""
+
+#. Author URI of the plugin
+#: featherlite-blocks.php
+msgid "https://github.com/featherlite-wp"
+msgstr ""
+
+#: build/blocks/back-to-top/render.php:23
+msgid "Back to top"
+msgstr ""
+
+#: build/blocks/carousel/render.php:24
+#: includes/media.php:67
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Carousel"
+msgstr ""
+
+#: build/blocks/countdown/render.php:29
+#: build/blocks/countdown/index.js:1
+msgid "Days"
+msgstr ""
+
+#: build/blocks/countdown/render.php:30
+#: build/blocks/countdown/index.js:1
+msgid "Hours"
+msgstr ""
+
+#: build/blocks/countdown/render.php:31
+#: build/blocks/countdown/index.js:1
+msgid "Minutes"
+msgstr ""
+
+#: build/blocks/countdown/render.php:32
+#: build/blocks/countdown/index.js:1
+msgid "Seconds"
+msgstr ""
+
+#: build/blocks/icon-box/render.php:62
+#: includes/extensions.php:321
+msgid "Read more"
+msgstr ""
+
+#: build/blocks/map/render.php:41
+#: build/blocks/map/index.js:1
+msgid "Map"
+msgstr ""
+
+#. translators: %s: map service name
+#: build/blocks/map/render.php:58
+#, php-format
+msgid "This map is provided by %s. Loading it sends your IP address to them."
+msgstr ""
+
+#: build/blocks/map/render.php:59
+msgid "Load map"
+msgstr ""
+
+#. translators: %s: menu item label
+#: build/blocks/mega-menu/render.php:38
+#, php-format
+msgid "%s submenu"
+msgstr ""
+
+#: build/blocks/modal/render.php:49
+#: build/blocks/modal/index.js:2
+msgid "More information"
+msgstr ""
+
+#: build/blocks/modal/render.php:93
+#: includes/media.php:79
+msgid "Close"
+msgstr ""
+
+#: build/blocks/project-details/render.php:21
+#: build/blocks/project-details/index.js:1
+#: build/extensions/index.js:1
+msgid "Client"
+msgstr ""
+
+#: build/blocks/project-details/render.php:25
+#: build/blocks/list-title/index.js:1
+#: build/blocks/project-details/index.js:1
+#: build/extensions/index.js:1
+msgid "Date"
+msgstr ""
+
+#: build/blocks/project-details/render.php:30
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+#: build/blocks/project-details/index.js:1
+msgid "Link"
+msgstr ""
+
+#: build/blocks/project-details/render.php:35
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: build/blocks/project-details/render.php:40
+#: build/blocks/list-title/index.js:1
+#: build/blocks/project-details/index.js:1
+#: build/blocks/testimonials/index.js:1
+msgid "Category"
+msgstr ""
+
+#: build/blocks/project-details/render.php:41
+#: includes/content-types.php:106
+#: build/blocks/project-details/index.js:1
+msgid "Fields"
+msgstr ""
+
+#: build/blocks/search-popup/render.php:15
+#: build/blocks/search-popup/index.js:1
+msgid "Type and press Enter…"
+msgstr ""
+
+#: build/blocks/search-popup/render.php:21
+#: build/blocks/search-popup/index.js:1
+msgid "Search"
+msgstr ""
+
+#: build/blocks/search-popup/render.php:22
+msgid "Close search"
+msgstr ""
+
+#: build/blocks/section-nav/render.php:113
+#: build/blocks/section-nav/index.js:1
+msgid "On this page"
+msgstr ""
+
+#: build/blocks/social-share/render.php:40
+#: build/blocks/social-share/index.js:1
+msgid "Email"
+msgstr ""
+
+#: build/blocks/social-share/render.php:41
+#: build/blocks/social-share/index.js:1
+msgid "Copy link"
+msgstr ""
+
+#: build/blocks/social-share/render.php:42
+#: build/blocks/social-share/index.js:1
+msgid "More options"
+msgstr ""
+
+#. translators: %s: network name
+#: build/blocks/social-share/render.php:67
+#, php-format
+msgid "Share on %s"
+msgstr ""
+
+#: build/blocks/social-share/render.php:71
+msgid "Link copied"
+msgstr ""
+
+#. translators: %d: tab number
+#: build/blocks/tabs/render.php:57
+#, php-format
+msgid "Tab %d"
+msgstr ""
+
+#: build/blocks/testimonials/render.php:73
+#: includes/content-types.php:128
+#: build/blocks/testimonials/index.js:1
+msgid "Testimonials"
+msgstr ""
+
+#. translators: %d: star rating out of 5
+#: build/blocks/testimonials/render.php:88
+#, php-format
+msgid "Rated %d out of 5"
+msgstr ""
+
+#. translators: used between typed words for screen readers, e.g. "websites, brands, stores".
+#: build/blocks/typed-text/render.php:40
+msgctxt "list separator"
+msgid ", "
+msgstr ""
+
+#. translators: %s: video title
+#: build/blocks/video/render.php:27
+#, php-format
+msgid "Play video: %s"
+msgstr ""
+
+#. translators: %s: video title
+#: build/blocks/video/render.php:27
+msgid "Play video"
+msgstr ""
+
+#: featherlite-blocks.php:64
+#: includes/patterns.php:16
+#: includes/settings.php:91
+#: includes/settings.php:92
+#: includes/settings.php:150
+msgid "Featherlite"
+msgstr ""
+
+#: includes/content-types.php:41
+#: includes/content-types.php:43
+#: includes/content-types.php:54
+#: includes/content-types.php:284
+#: includes/templates.php:155
+msgid "Portfolio"
+msgstr ""
+
+#: includes/content-types.php:42
+msgid "Project"
+msgstr ""
+
+#: includes/content-types.php:44
+#: includes/templates.php:97
+msgid "All projects"
+msgstr ""
+
+#: includes/content-types.php:45
+#: includes/content-types.php:46
+msgid "Add project"
+msgstr ""
+
+#: includes/content-types.php:47
+msgid "Edit project"
+msgstr ""
+
+#: includes/content-types.php:48
+msgid "New project"
+msgstr ""
+
+#: includes/content-types.php:49
+msgid "View project"
+msgstr ""
+
+#: includes/content-types.php:50
+msgid "View projects"
+msgstr ""
+
+#: includes/content-types.php:51
+msgid "Search projects"
+msgstr ""
+
+#: includes/content-types.php:52
+msgid "No projects found."
+msgstr ""
+
+#: includes/content-types.php:53
+msgid "No projects found in the bin."
+msgstr ""
+
+#: includes/content-types.php:55
+msgid "Project image"
+msgstr ""
+
+#: includes/content-types.php:56
+msgid "Set project image"
+msgstr ""
+
+#: includes/content-types.php:57
+msgid "Remove project image"
+msgstr ""
+
+#: includes/content-types.php:58
+msgid "Use as project image"
+msgstr ""
+
+#: includes/content-types.php:59
+msgid "Project published."
+msgstr ""
+
+#: includes/content-types.php:60
+msgid "Project updated."
+msgstr ""
+
+#: includes/content-types.php:80
+msgid "Project categories"
+msgstr ""
+
+#: includes/content-types.php:81
+#: includes/templates.php:161
+msgid "Project category"
+msgstr ""
+
+#: includes/content-types.php:82
+#: includes/content-types.php:165
+#: build/blocks/project-details/index.js:1
+msgid "Categories"
+msgstr ""
+
+#: includes/content-types.php:83
+#: includes/content-types.php:166
+msgid "All categories"
+msgstr ""
+
+#: includes/content-types.php:84
+#: includes/content-types.php:167
+msgid "Edit category"
+msgstr ""
+
+#: includes/content-types.php:85
+#: includes/content-types.php:168
+msgid "Add category"
+msgstr ""
+
+#: includes/content-types.php:86
+msgid "Search categories"
+msgstr ""
+
+#: includes/content-types.php:87
+msgid "No categories found."
+msgstr ""
+
+#: includes/content-types.php:104
+msgid "Project fields"
+msgstr ""
+
+#: includes/content-types.php:105
+#: includes/templates.php:162
+msgid "Project field"
+msgstr ""
+
+#: includes/content-types.php:107
+msgid "All fields"
+msgstr ""
+
+#: includes/content-types.php:108
+msgid "Edit field"
+msgstr ""
+
+#: includes/content-types.php:109
+msgid "Add field"
+msgstr ""
+
+#: includes/content-types.php:110
+msgid "Search fields"
+msgstr ""
+
+#: includes/content-types.php:111
+msgid "Separate fields with commas, for example Branding, Web design."
+msgstr ""
+
+#: includes/content-types.php:112
+msgid "No fields found."
+msgstr ""
+
+#: includes/content-types.php:129
+msgid "Testimonial"
+msgstr ""
+
+#: includes/content-types.php:130
+msgid "All testimonials"
+msgstr ""
+
+#: includes/content-types.php:131
+#: includes/content-types.php:132
+msgid "Add testimonial"
+msgstr ""
+
+#: includes/content-types.php:133
+msgid "Edit testimonial"
+msgstr ""
+
+#: includes/content-types.php:134
+msgid "New testimonial"
+msgstr ""
+
+#: includes/content-types.php:135
+msgid "Search testimonials"
+msgstr ""
+
+#: includes/content-types.php:136
+msgid "No testimonials found."
+msgstr ""
+
+#: includes/content-types.php:137
+msgid "No testimonials found in the bin."
+msgstr ""
+
+#: includes/content-types.php:138
+#: includes/content-types.php:238
+#: build/blocks/testimonials/index.js:1
+msgid "Photo"
+msgstr ""
+
+#: includes/content-types.php:139
+msgid "Set photo"
+msgstr ""
+
+#: includes/content-types.php:140
+msgid "Remove photo"
+msgstr ""
+
+#: includes/content-types.php:141
+msgid "Use as photo"
+msgstr ""
+
+#: includes/content-types.php:142
+msgid "Testimonial published."
+msgstr ""
+
+#: includes/content-types.php:143
+msgid "Testimonial updated."
+msgstr ""
+
+#: includes/content-types.php:154
+msgid "What they said…"
+msgstr ""
+
+#: includes/content-types.php:163
+msgid "Testimonial categories"
+msgstr ""
+
+#: includes/content-types.php:164
+msgid "Testimonial category"
+msgstr ""
+
+#: includes/content-types.php:239
+msgid "Name"
+msgstr ""
+
+#: includes/content-types.php:243
+msgid "Rating"
+msgstr ""
+
+#: includes/content-types.php:274
+msgid "Name of the person"
+msgstr ""
+
+#: includes/content-types.php:286
+msgid "Change the web addresses of portfolio projects and their category and field pages. Leave empty for the default."
+msgstr ""
+
+#: includes/content-types.php:292
+msgid "Portfolio base"
+msgstr ""
+
+#: includes/content-types.php:293
+msgid "Project category base"
+msgstr ""
+
+#: includes/content-types.php:294
+msgid "Project field base"
+msgstr ""
+
+#: includes/media.php:59
+msgid "Previous slide"
+msgstr ""
+
+#: includes/media.php:60
+msgid "Next slide"
+msgstr ""
+
+#. translators: %d: slide number
+#: includes/media.php:62
+#, php-format
+msgid "Go to slide %d"
+msgstr ""
+
+#. translators: 1: slide number, 2: number of slides
+#: includes/media.php:64
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: includes/media.php:65
+msgid "Pause slideshow"
+msgstr ""
+
+#: includes/media.php:66
+msgid "Play slideshow"
+msgstr ""
+
+#: includes/media.php:78
+msgid "Image viewer"
+msgstr ""
+
+#: includes/media.php:80
+msgid "Previous image"
+msgstr ""
+
+#: includes/media.php:81
+msgid "Next image"
+msgstr ""
+
+#. translators: %d: image number
+#: includes/media.php:83
+#, php-format
+msgid "Open image %d"
+msgstr ""
+
+#: includes/patterns.php:22
+msgid "Feature grid with icons"
+msgstr ""
+
+#: includes/patterns.php:30
+msgid "Fast"
+msgstr ""
+
+#: includes/patterns.php:34
+msgid "Pages load only the code they use."
+msgstr ""
+
+#: includes/patterns.php:42
+msgid "Reliable"
+msgstr ""
+
+#: includes/patterns.php:46
+msgid "Built on WordPress core blocks and standards."
+msgstr ""
+
+#: includes/patterns.php:54
+msgid "Easy to edit"
+msgstr ""
+
+#: includes/patterns.php:58
+msgid "Change any text or image right in the editor."
+msgstr ""
+
+#: includes/patterns.php:69
+msgid "Statistics row"
+msgstr ""
+
+#: includes/patterns.php:75
+msgid "Projects delivered"
+msgstr ""
+
+#: includes/patterns.php:79
+msgid "Happy clients"
+msgstr ""
+
+#: includes/patterns.php:83
+msgid "Years of experience"
+msgstr ""
+
+#: includes/patterns.php:87
+msgid "Support"
+msgstr ""
+
+#: includes/patterns.php:171
+msgid "Posts grid with filter and \"load more\""
+msgstr ""
+
+#: includes/patterns.php:173
+msgid "Latest articles"
+msgstr ""
+
+#: includes/patterns.php:180
+msgid "Posts list, image beside text"
+msgstr ""
+
+#: includes/patterns.php:191
+msgid "Posts masonry with infinite scroll"
+msgstr ""
+
+#: includes/patterns.php:200
+msgid "Posts carousel"
+msgstr ""
+
+#: includes/patterns.php:202
+msgid "From the blog"
+msgstr ""
+
+#: includes/patterns.php:210
+msgid "Portfolio grid with filter"
+msgstr ""
+
+#: includes/patterns.php:212
+msgid "Selected work"
+msgstr ""
+
+#: includes/patterns.php:219
+msgid "Portfolio masonry"
+msgstr ""
+
+#: includes/patterns.php:228
+msgid "Portfolio carousel"
+msgstr ""
+
+#: includes/patterns.php:230
+msgid "Recent projects"
+msgstr ""
+
+#: includes/patterns.php:238
+msgid "Testimonials grid"
+msgstr ""
+
+#: includes/patterns.php:240
+msgid "What our clients say"
+msgstr ""
+
+#: includes/patterns.php:243
+msgid "Testimonial carousel"
+msgstr ""
+
+#: includes/patterns.php:246
+msgid "Kind words"
+msgstr ""
+
+#: includes/patterns.php:250
+msgid "Mega menu: link columns"
+msgstr ""
+
+#: includes/patterns.php:255
+msgid "Services"
+msgstr ""
+
+#: includes/patterns.php:259
+#: includes/settings.php:245
+msgid "Branding"
+msgstr ""
+
+#: includes/patterns.php:259
+msgid "Web design"
+msgstr ""
+
+#: includes/patterns.php:259
+msgid "Photography"
+msgstr ""
+
+#: includes/patterns.php:265
+#: build/extensions/index.js:1
+msgid "Company"
+msgstr ""
+
+#: includes/patterns.php:269
+msgid "About us"
+msgstr ""
+
+#: includes/patterns.php:269
+msgid "Team"
+msgstr ""
+
+#: includes/patterns.php:269
+msgid "Careers"
+msgstr ""
+
+#: includes/patterns.php:276
+msgid "Start a project"
+msgstr ""
+
+#: includes/patterns.php:280
+msgid "Tell us about your idea and we will get back within a day."
+msgstr ""
+
+#: includes/patterns.php:285
+msgid "Get in touch"
+msgstr ""
+
+#: includes/patterns.php:293
+msgid "Hero: full-screen slider"
+msgstr ""
+
+#: includes/patterns.php:298
+msgid "Design that works"
+msgstr ""
+
+#: includes/patterns.php:302
+msgid "Swap the colour for an image in each slide’s Cover settings."
+msgstr ""
+
+#: includes/patterns.php:307
+#: includes/patterns.php:323
+#: includes/patterns.php:339
+msgid "Learn more"
+msgstr ""
+
+#: includes/patterns.php:314
+msgid "Built to be fast"
+msgstr ""
+
+#: includes/patterns.php:318
+msgid "Every page loads only the code it uses."
+msgstr ""
+
+#: includes/patterns.php:330
+msgid "Made to last"
+msgstr ""
+
+#: includes/patterns.php:334
+msgid "Clean blocks that are easy to update for years."
+msgstr ""
+
+#: includes/patterns.php:346
+msgid "Hero: heading with a video popup"
+msgstr ""
+
+#: includes/patterns.php:350
+msgid "See how we work"
+msgstr ""
+
+#: includes/patterns.php:354
+msgid "A two-minute look behind the scenes of a project."
+msgstr ""
+
+#: includes/patterns.php:363
+msgid "Widget: latest projects"
+msgstr ""
+
+#: includes/patterns.php:367
+msgid "Latest projects"
+msgstr ""
+
+#: includes/patterns.php:378
+msgid "Project list with hover images"
+msgstr ""
+
+#: includes/patterns.php:388
+msgid "Sidebar and footer widgets"
+msgstr ""
+
+#: includes/query.php:177
+#: build/blocks/list-title/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "All"
+msgstr ""
+
+#: includes/query.php:198
+msgid "Filter"
+msgstr ""
+
+#: includes/query.php:307
+#: build/extensions/index.js:1
+msgid "Load more"
+msgstr ""
+
+#: includes/query.php:308
+msgid "Loading…"
+msgstr ""
+
+#. translators: %d: number of items
+#: includes/query.php:310
+#, php-format
+msgid "%d more items loaded"
+msgstr ""
+
+#. translators: %d: number of items
+#: includes/query.php:312
+#, php-format
+msgid "%d items shown"
+msgstr ""
+
+#: includes/settings.php:107
+#: build/blocks/project-details/index.js:1
+msgid "Settings"
+msgstr ""
+
+#: includes/settings.php:151
+msgid "Site-wide settings. Most of them can be changed for a single page in the editor’s “Page settings” panel."
+msgstr ""
+
+#: includes/settings.php:155
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/project-details/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: includes/settings.php:158
+msgid "Layout mode"
+msgstr ""
+
+#: includes/settings.php:162
+msgid "Stretched (full width)"
+msgstr ""
+
+#: includes/settings.php:163
+msgid "Boxed (the site sits in a centred box)"
+msgstr ""
+
+#: includes/settings.php:164
+msgid "Framed (a border around the screen)"
+msgstr ""
+
+#: includes/settings.php:172
+msgid "Box width (px)"
+msgstr ""
+
+#: includes/settings.php:173
+msgid "Boxed mode only."
+msgstr ""
+
+#: includes/settings.php:176
+msgid "Frame colour"
+msgstr ""
+
+#: includes/settings.php:185
+msgid "Framed mode only."
+msgstr ""
+
+#: includes/settings.php:188
+msgid "Bottom bar"
+msgstr ""
+
+#: includes/settings.php:189
+msgid "— None —"
+msgstr ""
+
+#: includes/settings.php:190
+msgid "A synced pattern shown above the footer on every page, for example a call to action or a newsletter sign-up."
+msgstr ""
+
+#: includes/settings.php:194
+msgid "Coming soon / maintenance"
+msgstr ""
+
+#: includes/settings.php:197
+msgid "Mode"
+msgstr ""
+
+#: includes/settings.php:201
+msgid "Off: the site is public"
+msgstr ""
+
+#: includes/settings.php:202
+msgid "Coming soon: visitors see one page; search engines may index it"
+msgstr ""
+
+#: includes/settings.php:203
+msgid "Maintenance: visitors see one page with a “503 Service Unavailable” status, so search engines come back later"
+msgstr ""
+
+#: includes/settings.php:208
+msgid "Logged-in editors and administrators still see the whole site."
+msgstr ""
+
+#: includes/settings.php:212
+msgid "Page to show"
+msgstr ""
+
+#: includes/settings.php:213
+msgid "— A simple built-in message —"
+msgstr ""
+
+#: includes/settings.php:214
+msgid "Shown without header and footer. Start from the “Coming soon” pattern."
+msgstr ""
+
+#: includes/settings.php:218
+msgid "Code"
+msgstr ""
+
+#: includes/settings.php:220
+msgid "For analytics, verification tags and similar. The code is added to every page exactly as written. For CSS, use Appearance › Editor › Styles › Additional CSS."
+msgstr ""
+
+#: includes/settings.php:224
+msgid "Before </head>"
+msgstr ""
+
+#: includes/settings.php:225
+msgid "After <body>"
+msgstr ""
+
+#: includes/settings.php:226
+msgid "Before </body>"
+msgstr ""
+
+#: includes/settings.php:239
+msgid "Only administrators who may add unfiltered HTML can change the code fields."
+msgstr ""
+
+#: includes/settings.php:242
+msgid "Login page"
+msgstr ""
+
+#: includes/settings.php:246
+msgid "Show the site logo (or site icon) and the theme’s colours on the login page, linking to this site"
+msgstr ""
+
+#: includes/site-tools.php:65
+msgid "Back soon"
+msgstr ""
+
+#: includes/site-tools.php:65
+msgid "Coming soon"
+msgstr ""
+
+#: includes/site-tools.php:66
+msgid "We are doing some maintenance. Please check back shortly."
+msgstr ""
+
+#: includes/site-tools.php:66
+msgid "Something new is on its way. Please check back soon."
+msgstr ""
+
+#: includes/site-tools.php:88
+msgid "Maintenance mode is on"
+msgstr ""
+
+#: includes/site-tools.php:88
+msgid "Coming soon mode is on"
+msgstr ""
+
+#: includes/templates.php:85
+msgid "Share"
+msgstr ""
+
+#: includes/templates.php:94
+msgid "Previous project"
+msgstr ""
+
+#: includes/templates.php:100
+msgid "Next project"
+msgstr ""
+
+#: includes/templates.php:104
+msgid "More projects"
+msgstr ""
+
+#: includes/templates.php:136
+msgid "No projects yet."
+msgstr ""
+
+#: includes/templates.php:147
+msgid "Single project"
+msgstr ""
+
+#: includes/templates.php:148
+msgid "A portfolio project: details, sharing, previous/next and related projects."
+msgstr ""
+
+#: includes/templates.php:156
+msgid "All portfolio projects."
+msgstr ""
+
+#: includes/templates.php:168
+msgid "Projects in one category or field."
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+#: build/blocks/social-share/index.js:1
+#: build/blocks/video/index.js:1
+msgid "Shape"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/social-share/index.js:1
+msgid "Circle"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Rounded square"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+#: build/blocks/modal/index.js:2
+msgid "Corner"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+#: build/blocks/modal/index.js:2
+msgid "Bottom right"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+#: build/blocks/modal/index.js:2
+msgid "Bottom left"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+msgid "Appears after scrolling (px)"
+msgstr ""
+
+#: build/blocks/back-to-top/index.js:1
+msgid "Back to top button (shown in the corner on the site)"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slide content…"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slide one"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slide two"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slide three"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slide four"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slides"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Slides visible on desktop"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "On tablet"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "On mobile"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Space between slides (px)"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/extensions/index.js:1
+msgid "Transition"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/extensions/index.js:1
+msgid "Slide"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/extensions/index.js:1
+msgid "Fade"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Each block inside is one slide. Add a Group to put several blocks on one slide."
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+msgid "Navigation"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Arrows"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/extensions/index.js:1
+msgid "Arrows outside the slides"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Dots"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Loop back to the start"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Autoplay"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Pauses on hover and focus, adds a pause button, and stays off for visitors who prefer reduced motion."
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Seconds per slide"
+msgstr ""
+
+#: build/blocks/carousel/index.js:1
+#: build/blocks/section-nav/index.js:1
+msgid "Name for screen readers"
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Countdown to"
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Uses the site time zone from Settings → General."
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+#: build/blocks/list-title/index.js:1
+#: build/blocks/map/index.js:1
+msgid "Display"
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Show unit labels"
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Boxes"
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Message when finished"
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Leave empty to keep showing zeros."
+msgstr ""
+
+#: build/blocks/countdown/index.js:1
+msgid "Choose a date in the block settings."
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Number"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Start at"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Count to"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Decimal places"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+#: build/extensions/index.js:1
+msgid "Duration (ms)"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Format"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Prefix"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Suffix"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Thousands separator"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Leave empty for none."
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Decimal point"
+msgstr ""
+
+#: build/blocks/counter/index.js:1
+msgid "Add a label…"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:1
+#: build/blocks/icon/index.js:2
+#: build/extensions/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+#: build/blocks/social-share/index.js:1
+msgid "Square"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "No icons found."
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Icons"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Brands"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Custom SVG"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Choose an icon"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Paste SVG code"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Use fill=\"currentColor\" or stroke=\"currentColor\" so the icon takes the block colour. Unsafe code is removed when the page is shown."
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "Use this SVG"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:1
+#: build/blocks/icon/index.js:1
+msgid "The icon library could not be loaded. Run the plugin build."
+msgstr ""
+
+#. translators: %d: number of icons
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+#, js-format
+msgid "Search %d icons"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+msgid "Change icon"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+msgid "Choose icon"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+#: build/blocks/section-nav/index.js:1
+#: build/blocks/video/index.js:1
+#: build/extensions/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Feature title"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Describe the feature in a sentence or two."
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+msgid "Icon"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+msgid "Size (px)"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+msgid "Background shape"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Icon colour"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Shape colour"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Icon position"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Above the text"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Before the text"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "After the text"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Centre the icon vertically"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+#: build/extensions/index.js:1
+msgid "Hover effect"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/blocks/icon/index.js:2
+#: build/extensions/index.js:1
+msgid "Lift"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Shadow"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Icon fills with colour"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Link the whole box to"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/extensions/index.js:1
+msgid "Link text for screen readers"
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+msgid "Defaults to the box heading."
+msgstr ""
+
+#: build/blocks/icon-box/index.js:2
+#: build/extensions/index.js:1
+msgid "Open in a new tab"
+msgstr ""
+
+#: build/blocks/icon/index.js:2
+msgid "Grow"
+msgstr ""
+
+#: build/blocks/icon/index.js:2
+msgid "Spin"
+msgstr ""
+
+#: build/blocks/icon/index.js:2
+msgid "Set the background colour under Styles."
+msgstr ""
+
+#: build/blocks/icon/index.js:2
+msgid "Label for screen readers"
+msgstr ""
+
+#: build/blocks/icon/index.js:2
+msgid "Leave empty if the icon is decorative. Needed when the icon is a link."
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Items"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Show"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+#: build/blocks/testimonials/index.js:1
+msgid "How many"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+#: build/blocks/testimonials/index.js:1
+msgid "Order"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+#: build/blocks/testimonials/index.js:1
+msgid "Newest first"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+#: build/blocks/testimonials/index.js:1
+msgid "Custom order (Order field)"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Title A–Z"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+#: build/blocks/testimonials/index.js:1
+msgid "Random"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Numbers"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Beside the title"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Nothing"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Image on hover"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Follows the cursor"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Beside the list"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "No image"
+msgstr ""
+
+#: build/blocks/list-title/index.js:1
+msgid "Uses the featured image. Not shown on touch screens."
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Location"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Map service"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Address or place"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Google finds the address itself."
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Press “Find” to place the marker."
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Address not found. Try a simpler form, or enter coordinates."
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "The address lookup failed."
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Find"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Latitude"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Longitude"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+#: build/extensions/index.js:1
+msgid "Zoom"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+#: build/extensions/index.js:1
+msgid "Height (px)"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Grayscale"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Load the map only after a click"
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Nothing is requested from the map service until the visitor agrees. Useful for privacy rules."
+msgstr ""
+
+#: build/blocks/map/index.js:1
+msgid "Enter an address in the block settings."
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Mega menu"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Panel content (synced pattern)"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "— Choose —"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Edit the panel content"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Create a synced pattern"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Tip: start the pattern from \"Mega menu: link columns\" in the Featherlite pattern category."
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Link (optional)"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "With a link, the label goes to that page and the arrow opens the panel."
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Panel width"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Site width"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Full screen width"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Width (px)"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Opens on"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Hover or click"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Click only"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Mega menu label"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Add text…"
+msgstr ""
+
+#: build/blocks/mega-menu/index.js:1
+msgid "Choose the panel content in the block settings."
+msgstr ""
+
+#: build/blocks/modal/index.js:1
+msgid "Modal heading"
+msgstr ""
+
+#: build/blocks/modal/index.js:1
+msgid "Modal content…"
+msgstr ""
+
+#. translators: %s: link like #modal-abc123
+#: build/blocks/modal/index.js:2
+#, js-format
+msgid "Any link to %s also opens this modal. Change the anchor under Advanced."
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Opening"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Opens from"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Its own button"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Links only"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Automatically after a delay"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Floating corner button (Safe Button)"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Button icon"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Plus"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+#: build/extensions/index.js:1
+msgid "Menu"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Chat"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Info"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Mail"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Button label for screen readers"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Put this block in the footer template part to show the button on every page."
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Delay (seconds)"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Show once per visitor"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Remembered in the browser (no cookie)."
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+#: build/blocks/section-nav/index.js:1
+msgid "Shows as"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Box in the middle"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+#: build/extensions/index.js:1
+msgid "Panel from the right"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+#: build/extensions/index.js:1
+msgid "Panel from the left"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Accessible name"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Read by screen readers when the modal opens. Defaults to the first heading."
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Maximum width (px)"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+#: build/extensions/index.js:1
+msgid "Panel width (px)"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+#: build/blocks/video/index.js:1
+#: build/extensions/index.js:1
+msgid "Button text"
+msgstr ""
+
+#: build/blocks/modal/index.js:2
+msgid "Modal content"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Progress"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Value (%)"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Show percentage"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Bar height (px)"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Rounded ends"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Striped"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Bar colour"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+msgid "Track colour"
+msgstr ""
+
+#: build/blocks/progress-bar/index.js:1
+#: build/blocks/section-nav/index.js:1
+msgid "Label"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "Client name"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "Spring 2026"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "(project categories)"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "(project fields)"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "List"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "In a row"
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "Client, date and link are set in the project’s sidebar under Project details."
+msgstr ""
+
+#: build/blocks/project-details/index.js:1
+msgid "Add client, date or link in the Project details panel."
+msgstr ""
+
+#: build/blocks/search-popup/index.js:1
+msgid "Placeholder"
+msgstr ""
+
+#: build/blocks/search-popup/index.js:1
+msgid "Search in"
+msgstr ""
+
+#: build/blocks/search-popup/index.js:1
+msgid "Everything"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Section navigation"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Sticky bar of links"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Dots at the side (one-page sites)"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Side"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Links"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Automatic: sections with an anchor"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Chosen by hand"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Lists every Group, Cover or Columns section of this page that has an HTML anchor (block settings › Advanced). The label is the block’s name in List View, or its first heading. Save the page to update the preview."
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Anchor"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Add link"
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Section navigation: give your sections an HTML anchor (Advanced) and save to see the links here."
+msgstr ""
+
+#: build/blocks/section-nav/index.js:1
+msgid "Section navigation: add links in the block settings."
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Networks"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "“More options” opens the phone’s own share menu, and is hidden where that is not available."
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Appearance"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Label before the buttons"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Share:"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Show network names"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Rounded"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Icon only, no background"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Brand colours"
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Uses the text colour instead."
+msgstr ""
+
+#: build/blocks/social-share/index.js:1
+msgid "Button size (px)"
+msgstr ""
+
+#: build/blocks/tab/index.js:1
+msgid "Tab content…"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "First tab"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Second tab"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Tabs"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Tab position"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Above the content"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Beside the content"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+#: build/extensions/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+#: build/extensions/index.js:1
+msgid "Pills"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+#: build/extensions/index.js:1
+msgid "Boxed"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Tab title"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "Add tab"
+msgstr ""
+
+#: build/blocks/tabs/index.js:1
+msgid "New tab"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Grid"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Masonry"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Visible on desktop"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Columns on desktop"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Design"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Card"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Large quote mark"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Speech bubble"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Centred"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Minimal"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Role and company"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+#: build/extensions/index.js:1
+msgid "Star rating"
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "The editor shows a grid; the carousel appears on the site."
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "No testimonials yet. Add them under Testimonials in the admin menu."
+msgstr ""
+
+#: build/blocks/testimonials/index.js:1
+msgid "Add a testimonial"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Typed words"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Words, one per line"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "HTML element"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Typing speed (ms per letter)"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Pause on each word (ms)"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Keep cycling"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Stops on the last word."
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Show blinking cursor"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Typed words colour"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Text before"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "(add words in the sidebar)"
+msgstr ""
+
+#: build/blocks/typed-text/index.js:1
+msgid "Text after"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Replace cover image"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Choose cover image"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Video"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Video link"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "YouTube, Vimeo, or a video file. Add ?t=30 to start at 30 seconds."
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Video title"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Used for the play button label and the player title."
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Plays"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "In the page"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "In a popup"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Popup opens from"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Cover image with play button"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Play button with text"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "9:16 (vertical)"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Cover image"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Use YouTube’s thumbnail"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "The thumbnail image loads from YouTube’s image server. Choose your own cover image to avoid any request to Google before play."
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Video (privacy-friendly)"
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Paste a YouTube or Vimeo link, or the address of a video file."
+msgstr ""
+
+#: build/blocks/video/index.js:1
+msgid "Embed"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Project details"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Any text, for example \"Spring 2026\"."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Project link"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Shown by the Project Details block. Empty fields are left out."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Testimonial details"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "The title is the person’s name, the content is the quote and the featured image is their photo."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Role"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Marketing lead"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "0 hides the stars."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Site default"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Page settings"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Header"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "No header"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Header over the first section"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "For pages that start with a full-width image or colour."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "No (header above the content)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Yes, light text"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Yes, dark text"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide the top bar"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Title"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide the title"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide breadcrumbs"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Sidebar content"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "For templates with a sidebar."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "No sidebar content"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Bottom bar (above the footer)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "None on this page"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Footer"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "No footer"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Stretched"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Framed"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Text width"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Narrow (easier reading)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Wide"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Fade in"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Fade in up"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Fade in down"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Fade in from right"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Fade in from left"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Zoom in"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Zoom out"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Reveal word by word"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Wave"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Curve"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Curve (inward)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Curve (asymmetric)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Tilt"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Triangle"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Arrow"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Round split"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Torn edge"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Visibility"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide on mobile"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide on tablet"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide on desktop"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Mobile is below 768px, tablet 768–1023px. Blocks stay visible in the editor."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Animation"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Animate on scroll"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Longer distance"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Delay (ms)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Colour (usually the next section’s background)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Flip horizontally"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Header over this section"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Sticky header text"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "While this section is under a sticky header, the header turns transparent with this text colour. Use it on dark or full-image sections."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "No change"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Light text (dark section)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Dark text (light section)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Shape dividers"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Parallax"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Background movement on scroll"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Vertical"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Horizontal, to the left"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Horizontal, to the right"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Turn off the block’s “Fixed background” option when using this."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Strength (px)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Video background"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "YouTube, Vimeo or video file link"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Plays muted and looped behind the content. Loads after the page, never for visitors who prefer reduced motion. YouTube and Vimeo are contacted when it loads."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Also play on phones"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Off saves mobile data; the block’s background image or colour shows instead."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Animated background"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Shift between two colours"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "First colour"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Second colour"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Cycle length (seconds)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Column options"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Sticky while scrolling"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Desktop and tablet only."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Distance from top (px)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Link the whole column to"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Order on mobile"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Lower numbers come first when columns stack. Leave empty to keep the normal order."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Extend background to screen edge"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "No"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Towards the start (left)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Towards the end (right)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Mobile"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Reverse order when stacked"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Original shape"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Layout and lightbox"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Grid, columns per device"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Slider (one image at a time)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Desktop columns use the Columns setting above."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Columns on tablet"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Columns on mobile"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Image shape"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Grayscale to colour"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Show captions on hover"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Open images in a lightbox"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Full-size images with previous/next. Images linked to another page keep their link."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "The editor shows the images as a grid; the carousel appears on the site."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Show the posts as a carousel"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Set how many posts to load under the query settings. Pagination is best turned off."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Posts visible on desktop"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Automatic"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Card style and columns"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Card style"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "None (as designed)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Card with border"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Text over image"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Text over image on hover"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "List, image beside text"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Works with the Featured Image, Title, Date, Excerpt and Terms blocks inside Post Template. With a card style the whole card links to the post."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Zoom image"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "For a grid, choose the Grid layout on Post Template; its column count is used on desktop."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Items keep their own height and stack in columns (read top to bottom)."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Filter and load more"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "The filter is for custom queries. This one follows the page (archive, search), so visitors use category links instead."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Category filter"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Links above the posts; results change without reloading the page."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Filter by"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Filter style"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Buttons"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "\"All\" label"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "More posts"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Pagination links"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Load more button"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Load on scroll (infinite)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Keep a Pagination block inside the query: it supplies the next page and stays as the fallback."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Related posts"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Show related posts"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "On a single post or project: shows items that share a category with it, and leaves it out."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Replace"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Choose image"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Header behaviour"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "While scrolling"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Scrolls away"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Sticky"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Sticky and smaller"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Hide on scroll down, show on scroll up"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Pages using the \"Transparent header\" template show the header over their first section:"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Text on transparent pages"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Light (for dark images)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Dark (for light images)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Logo on transparent pages"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Same logo"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Make it white"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "A different image"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Light logo"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Logo once scrolled (optional)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Logo on phones (optional)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Logo link (optional)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Defaults to the home page."
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Mobile menu panel"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Opens as"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Full screen (default)"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Drop down from the top"
+msgstr ""
+
+#: build/extensions/index.js:1
+msgid "Colours come from the Navigation block’s Submenu & overlay colours."
+msgstr ""
+
+#: build/blocks/back-to-top/block.json
+msgctxt "block title"
+msgid "Back to Top"
+msgstr ""
+
+#: build/blocks/back-to-top/block.json
+msgctxt "block description"
+msgid "A button in the corner that appears after scrolling down and takes visitors back to the top. Put it in the footer to show it on every page."
+msgstr ""
+
+#: build/blocks/back-to-top/block.json
+msgctxt "block keyword"
+msgid "scroll"
+msgstr ""
+
+#: build/blocks/back-to-top/block.json
+msgctxt "block keyword"
+msgid "top"
+msgstr ""
+
+#: build/blocks/back-to-top/block.json
+msgctxt "block keyword"
+msgid "up"
+msgstr ""
+
+#: build/blocks/back-to-top/block.json
+msgctxt "block keyword"
+msgid "arrow"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block title"
+msgid "Carousel"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block description"
+msgid "A carousel where every slide can hold any blocks: cards, testimonials, images, logos. Swipeable even before JavaScript loads."
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "slider"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+#: build/blocks/testimonials/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "slideshow"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "slides"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "testimonials"
+msgstr ""
+
+#: build/blocks/carousel/block.json
+msgctxt "block keyword"
+msgid "logos"
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block title"
+msgid "Countdown"
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block description"
+msgid "Counts down to a date and time, then shows a message."
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "timer"
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "launch"
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "event"
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "sale"
+msgstr ""
+
+#: build/blocks/countdown/block.json
+msgctxt "block keyword"
+msgid "clock"
+msgstr ""
+
+#: build/blocks/counter/block.json
+msgctxt "block title"
+msgid "Counter"
+msgstr ""
+
+#: build/blocks/counter/block.json
+msgctxt "block description"
+msgid "A number that counts up when it scrolls into view, with an optional prefix, suffix and label."
+msgstr ""
+
+#: build/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "number"
+msgstr ""
+
+#: build/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "stat"
+msgstr ""
+
+#: build/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "statistic"
+msgstr ""
+
+#: build/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "count up"
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+msgctxt "block title"
+msgid "Icon Box"
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+msgctxt "block description"
+msgid "An icon with a heading and text beside or above it. Optionally links the whole box."
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "feature"
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "service"
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "icon"
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "box"
+msgstr ""
+
+#: build/blocks/icon-box/block.json
+msgctxt "block keyword"
+msgid "card"
+msgstr ""
+
+#: build/blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr ""
+
+#: build/blocks/icon/block.json
+msgctxt "block description"
+msgid "A single icon from a library of over 3,000, or your own SVG. Can link anywhere."
+msgstr ""
+
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "svg"
+msgstr ""
+
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "symbol"
+msgstr ""
+
+#: build/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "brand"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block title"
+msgid "List Title"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block description"
+msgid "A list of large post or project titles; hovering one shows its image beside it or following the cursor."
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block keyword"
+msgid "posts"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+#: build/blocks/project-details/block.json
+msgctxt "block keyword"
+msgid "portfolio"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block keyword"
+msgid "projects"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block keyword"
+msgid "hover"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block keyword"
+msgid "titles"
+msgstr ""
+
+#: build/blocks/list-title/block.json
+msgctxt "block keyword"
+msgid "list"
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block title"
+msgid "Map"
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block description"
+msgid "An OpenStreetMap or Google map with a marker. No API key needed. Can wait for a click before loading."
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "map"
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "location"
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "address"
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "openstreetmap"
+msgstr ""
+
+#: build/blocks/map/block.json
+msgctxt "block keyword"
+msgid "google maps"
+msgstr ""
+
+#: build/blocks/mega-menu/block.json
+msgctxt "block title"
+msgid "Mega Menu"
+msgstr ""
+
+#: build/blocks/mega-menu/block.json
+msgctxt "block description"
+msgid "A menu item that opens a large panel. The panel shows a synced pattern, so it can hold columns of links, images, buttons or anything else."
+msgstr ""
+
+#: build/blocks/mega-menu/block.json
+#: build/blocks/section-nav/block.json
+msgctxt "block keyword"
+msgid "menu"
+msgstr ""
+
+#: build/blocks/mega-menu/block.json
+msgctxt "block keyword"
+msgid "mega"
+msgstr ""
+
+#: build/blocks/mega-menu/block.json
+msgctxt "block keyword"
+msgid "dropdown"
+msgstr ""
+
+#: build/blocks/mega-menu/block.json
+msgctxt "block keyword"
+msgid "navigation"
+msgstr ""
+
+#: build/blocks/modal/block.json
+msgctxt "block title"
+msgid "Modal"
+msgstr ""
+
+#: build/blocks/modal/block.json
+msgctxt "block description"
+msgid "A popup with any content. Opens from its own button, from any link to its anchor, or automatically. Can also slide in from the side, opened by a floating corner button (Safe Button)."
+msgstr ""
+
+#: build/blocks/modal/block.json
+#: build/blocks/video/block.json
+msgctxt "block keyword"
+msgid "popup"
+msgstr ""
+
+#: build/blocks/modal/block.json
+msgctxt "block keyword"
+msgid "dialog"
+msgstr ""
+
+#: build/blocks/modal/block.json
+msgctxt "block keyword"
+msgid "lightbox"
+msgstr ""
+
+#: build/blocks/modal/block.json
+#: build/blocks/search-popup/block.json
+msgctxt "block keyword"
+msgid "overlay"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block title"
+msgid "Progress Bar"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block description"
+msgid "A labelled bar that fills to a percentage when it scrolls into view."
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "skill"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "bar"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "percentage"
+msgstr ""
+
+#: build/blocks/progress-bar/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr ""
+
+#: build/blocks/project-details/block.json
+msgctxt "block title"
+msgid "Project Details"
+msgstr ""
+
+#: build/blocks/project-details/block.json
+msgctxt "block description"
+msgid "Client, date, link, categories and fields of a portfolio project. Empty details are left out."
+msgstr ""
+
+#: build/blocks/project-details/block.json
+msgctxt "block keyword"
+msgid "project"
+msgstr ""
+
+#: build/blocks/project-details/block.json
+msgctxt "block keyword"
+msgid "client"
+msgstr ""
+
+#: build/blocks/project-details/block.json
+msgctxt "block keyword"
+msgid "details"
+msgstr ""
+
+#: build/blocks/project-details/block.json
+msgctxt "block keyword"
+msgid "meta"
+msgstr ""
+
+#: build/blocks/search-popup/block.json
+msgctxt "block title"
+msgid "Search Popup"
+msgstr ""
+
+#: build/blocks/search-popup/block.json
+msgctxt "block description"
+msgid "A search icon that opens a full-screen search field. Made for headers."
+msgstr ""
+
+#: build/blocks/search-popup/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: build/blocks/search-popup/block.json
+msgctxt "block keyword"
+msgid "header"
+msgstr ""
+
+#: build/blocks/search-popup/block.json
+msgctxt "block keyword"
+msgid "modal"
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block title"
+msgid "Section Navigation"
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block description"
+msgid "Links to the sections of this page: a sticky bar, or dots at the side for one-page sites. The section in view is highlighted."
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block keyword"
+msgid "anchor"
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block keyword"
+msgid "one page"
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block keyword"
+msgid "dots"
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block keyword"
+msgid "table of contents"
+msgstr ""
+
+#: build/blocks/section-nav/block.json
+msgctxt "block keyword"
+msgid "scrollspy"
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block title"
+msgid "Social Share"
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block description"
+msgid "Share buttons for the current page. Plain links: no tracking scripts from the networks."
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block keyword"
+msgid "share"
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block keyword"
+msgid "social"
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block keyword"
+msgid "facebook"
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block keyword"
+msgid "linkedin"
+msgstr ""
+
+#: build/blocks/social-share/block.json
+msgctxt "block keyword"
+msgid "whatsapp"
+msgstr ""
+
+#: build/blocks/tab/block.json
+msgctxt "block title"
+msgid "Tab"
+msgstr ""
+
+#: build/blocks/tab/block.json
+msgctxt "block description"
+msgid "One tab and its content."
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block title"
+msgid "Tabs"
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block description"
+msgid "Content split into tabs. Keyboard accessible, and the browser's find-in-page opens the right tab."
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "tabs"
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "tabbed"
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "panels"
+msgstr ""
+
+#: build/blocks/tabs/block.json
+msgctxt "block keyword"
+msgid "toggle"
+msgstr ""
+
+#: build/blocks/testimonials/block.json
+msgctxt "block title"
+msgid "Testimonials"
+msgstr ""
+
+#: build/blocks/testimonials/block.json
+msgctxt "block description"
+msgid "Testimonials from the Testimonials menu, as a grid, masonry or carousel, with photo, role and star rating."
+msgstr ""
+
+#: build/blocks/testimonials/block.json
+msgctxt "block keyword"
+msgid "testimonial"
+msgstr ""
+
+#: build/blocks/testimonials/block.json
+msgctxt "block keyword"
+msgid "reviews"
+msgstr ""
+
+#: build/blocks/testimonials/block.json
+msgctxt "block keyword"
+msgid "quotes"
+msgstr ""
+
+#: build/blocks/testimonials/block.json
+msgctxt "block keyword"
+msgid "clients"
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block title"
+msgid "Typed Text"
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block description"
+msgid "A heading or sentence where one part types itself out, cycling through several words."
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block keyword"
+msgid "typing"
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block keyword"
+msgid "typewriter"
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block keyword"
+msgid "animated"
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block keyword"
+msgid "rotating words"
+msgstr ""
+
+#: build/blocks/typed-text/block.json
+msgctxt "block keyword"
+msgid "heading"
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block title"
+msgid "Video (privacy-friendly)"
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block description"
+msgid "YouTube, Vimeo or a video file. Nothing loads from the video site until the visitor presses play. Can open in a popup."
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block keyword"
+msgid "youtube"
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block keyword"
+msgid "vimeo"
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block keyword"
+msgid "video"
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block keyword"
+msgid "play button"
+msgstr ""
+
+#: build/blocks/video/block.json
+msgctxt "block keyword"
+msgid "embed"
+msgstr ""

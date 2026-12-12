@@ -122,7 +122,7 @@ function featherlite_blocks_ext_editor_assets() {
 		$asset['version'],
 		true
 	);
-	wp_set_script_translations( 'featherlite-extensions', 'featherlite-blocks' );
+	wp_set_script_translations( 'featherlite-extensions', 'featherlite-blocks', FEATHERLITE_BLOCKS_DIR . 'languages' );
 
 	if ( file_exists( FEATHERLITE_BLOCKS_DIR . 'build/extensions/index.css' ) ) {
 		wp_enqueue_style(

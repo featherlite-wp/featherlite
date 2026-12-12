@@ -133,7 +133,7 @@ function featherlite_blocks_text_shortcodes( $html ) {
 	$pattern = get_shortcode_regex( array( 'year', 'email', 'tel' ) );
 	return preg_replace_callback( "/$pattern/", 'do_shortcode_tag', $html );
 }
-foreach ( array( 'core/paragraph', 'core/heading', 'core/list-item', 'core/button', 'core/verse', 'core/site-tagline' ) as $fl_block ) {
-	add_filter( 'render_block_' . $fl_block, 'featherlite_blocks_text_shortcodes' );
+foreach ( array( 'core/paragraph', 'core/heading', 'core/list-item', 'core/button', 'core/verse', 'core/site-tagline' ) as $featherlite_block_name ) {
+	add_filter( 'render_block_' . $featherlite_block_name, 'featherlite_blocks_text_shortcodes' );
 }
-unset( $fl_block );
+unset( $featherlite_block_name );

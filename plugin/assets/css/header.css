@@ -51,6 +51,11 @@
 	margin: 0 !important;
 }
 
+/* The header is out of the flow, so the content starts at the very top. */
+.wp-block-template-part.fl-header-overlay + * {
+	margin-block-start: 0 !important;
+}
+
 .fl-header-overlay > .fl-header--sticky {
 	position: fixed;
 	top: var(--wp-admin--admin-bar--height, 0px);

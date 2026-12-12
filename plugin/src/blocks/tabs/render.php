@@ -15,62 +15,62 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fl_titles = array();
-foreach ( $block->inner_blocks as $fl_inner ) {
-	if ( 'featherlite/tab' === $fl_inner->name ) {
-		$fl_titles[] = wp_strip_all_tags( (string) ( $fl_inner->attributes['title'] ?? '' ) );
+$featherlite_titles = array();
+foreach ( $block->inner_blocks as $featherlite_inner ) {
+	if ( 'featherlite/tab' === $featherlite_inner->name ) {
+		$featherlite_titles[] = wp_strip_all_tags( (string) ( $featherlite_inner->attributes['title'] ?? '' ) );
 	}
 }
-if ( ! $fl_titles ) {
+if ( ! $featherlite_titles ) {
 	return;
 }
 
-$fl_id       = wp_unique_id( 'fl-tabs-' );
-$fl_vertical = 'vertical' === ( $attributes['orientation'] ?? '' );
+$featherlite_id       = wp_unique_id( 'fl-tabs-' );
+$featherlite_vertical = 'vertical' === ( $attributes['orientation'] ?? '' );
 
 // Connect panels. Only unprocessed panels (data-fl-tab) belong to this block.
-$fl_p = new WP_HTML_Tag_Processor( $content );
-$fl_i = 0;
-while ( $fl_p->next_tag( array( 'class_name' => 'wp-block-featherlite-tab' ) ) ) {
-	if ( null === $fl_p->get_attribute( 'data-fl-tab' ) ) {
+$featherlite_p = new WP_HTML_Tag_Processor( $content );
+$featherlite_i = 0;
+while ( $featherlite_p->next_tag( array( 'class_name' => 'wp-block-featherlite-tab' ) ) ) {
+	if ( null === $featherlite_p->get_attribute( 'data-fl-tab' ) ) {
 		continue;
 	}
-	$fl_p->remove_attribute( 'data-fl-tab' );
-	$fl_p->set_attribute( 'id', $fl_id . '-panel-' . $fl_i );
-	$fl_p->set_attribute( 'aria-labelledby', $fl_id . '-tab-' . $fl_i );
-	$fl_p->set_attribute( 'tabindex', '0' );
-	if ( $fl_i > 0 ) {
-		$fl_p->set_attribute( 'hidden', 'until-found' );
+	$featherlite_p->remove_attribute( 'data-fl-tab' );
+	$featherlite_p->set_attribute( 'id', $featherlite_id . '-panel-' . $featherlite_i );
+	$featherlite_p->set_attribute( 'aria-labelledby', $featherlite_id . '-tab-' . $featherlite_i );
+	$featherlite_p->set_attribute( 'tabindex', '0' );
+	if ( $featherlite_i > 0 ) {
+		$featherlite_p->set_attribute( 'hidden', 'until-found' );
 	}
-	++$fl_i;
+	++$featherlite_i;
 }
-$content = $fl_p->get_updated_html();
+$featherlite_panels = $featherlite_p->get_updated_html();
 
-$fl_buttons = '';
-foreach ( $fl_titles as $fl_n => $fl_title ) {
-	$fl_buttons .= sprintf(
+$featherlite_buttons = '';
+foreach ( $featherlite_titles as $featherlite_n => $featherlite_title ) {
+	$featherlite_buttons .= sprintf(
 		'<button type="button" role="tab" class="wp-block-featherlite-tabs__tab" id="%1$s-tab-%2$d" aria-controls="%1$s-panel-%2$d" aria-selected="%3$s"%4$s>%5$s</button>',
-		esc_attr( $fl_id ),
-		$fl_n,
-		0 === $fl_n ? 'true' : 'false',
-		0 === $fl_n ? '' : ' tabindex="-1"',
-		esc_html( '' !== $fl_title ? $fl_title : sprintf( /* translators: %d: tab number */ __( 'Tab %d', 'featherlite-blocks' ), $fl_n + 1 ) )
+		esc_attr( $featherlite_id ),
+		$featherlite_n,
+		0 === $featherlite_n ? 'true' : 'false',
+		0 === $featherlite_n ? '' : ' tabindex="-1"',
+		esc_html( '' !== $featherlite_title ? $featherlite_title : sprintf( /* translators: %d: tab number */ __( 'Tab %d', 'featherlite-blocks' ), $featherlite_n + 1 ) )
 	);
 }
 
-$fl_style   = in_array( $attributes['tabStyle'] ?? '', array( 'underline', 'pills', 'boxed' ), true ) ? $attributes['tabStyle'] : 'underline';
-$fl_justify = in_array( $attributes['justify'] ?? '', array( 'left', 'center', 'right', 'space-between' ), true ) ? $attributes['justify'] : 'left';
+$featherlite_style   = in_array( $attributes['tabStyle'] ?? '', array( 'underline', 'pills', 'boxed' ), true ) ? $attributes['tabStyle'] : 'underline';
+$featherlite_justify = in_array( $attributes['justify'] ?? '', array( 'left', 'center', 'right', 'space-between' ), true ) ? $attributes['justify'] : 'left';
 
-$fl_wrapper = get_block_wrapper_attributes(
+$featherlite_wrapper = get_block_wrapper_attributes(
 	array(
-		'class' => ( $fl_vertical ? 'is-vertical' : 'is-horizontal' ) . ' is-style-tabs-' . $fl_style . ' is-justify-' . $fl_justify,
+		'class' => ( $featherlite_vertical ? 'is-vertical' : 'is-horizontal' ) . ' is-style-tabs-' . $featherlite_style . ' is-justify-' . $featherlite_justify,
 	)
 );
 
 printf(
 	'<div %1$s><div class="wp-block-featherlite-tabs__list" role="tablist"%2$s>%3$s</div><div class="wp-block-featherlite-tabs__panels">%4$s</div></div>',
-	$fl_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
-	$fl_vertical ? ' aria-orientation="vertical"' : '',
-	$fl_buttons, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
-	$content // phpcs:ignore WordPress.Security.EscapeOutput -- rendered blocks.
+	$featherlite_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput
+	$featherlite_vertical ? ' aria-orientation="vertical"' : '',
+	$featherlite_buttons, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+	$featherlite_panels // phpcs:ignore WordPress.Security.EscapeOutput -- rendered blocks.
 );
