@@ -1,0 +1,68 @@
+/* Featherlite: Contact Form 7 styling. Loaded only with a form. */
+.wpcf7-form :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="file"]), select, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.7em 0.9em;
+	border: 1px solid var(--wp--preset--color--border, #dfe2e7);
+	border-radius: 6px;
+	background: var(--wp--preset--color--base, #fff);
+	color: inherit;
+	font: inherit;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wpcf7-form :is(input, select, textarea):focus {
+	border-color: var(--wp--preset--color--primary, #2f55e4);
+	outline: none;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--primary, #2f55e4) 20%, transparent);
+}
+
+.wpcf7-form label {
+	display: block;
+	font-weight: 600;
+}
+
+.wpcf7-form label > .wpcf7-form-control-wrap {
+	display: block;
+	margin-top: 0.35em;
+	font-weight: 400;
+}
+
+.wpcf7-form p {
+	margin: 0 0 1.1em;
+}
+
+.wpcf7-form .wpcf7-list-item {
+	margin: 0 1em 0 0;
+}
+
+.wpcf7-form input[type="submit"] {
+	padding: 0.8em 1.6em;
+	border: 0;
+	border-radius: 6px;
+	background: var(--wp--preset--color--primary, #2f55e4);
+	color: var(--wp--preset--color--base, #fff);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wpcf7-form input[type="submit"]:hover {
+	background: var(--wp--preset--color--primary-dark, #1d3bb0);
+}
+
+.wpcf7-form .wpcf7-not-valid {
+	border-color: #d63638;
+}
+
+.wpcf7-form .wpcf7-not-valid-tip {
+	margin-top: 0.3em;
+	font-size: 0.875em;
+}
+
+.wpcf7 form .wpcf7-response-output {
+	margin: 1.5em 0 0;
+	padding: 0.8em 1em;
+	border-width: 1px;
+	border-radius: 6px;
+}

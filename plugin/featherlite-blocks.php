@@ -68,3 +68,4 @@ add_filter( 'block_categories_all', 'featherlite_blocks_category' );
 
 require FEATHERLITE_BLOCKS_DIR . 'includes/helpers.php';
 require FEATHERLITE_BLOCKS_DIR . 'includes/extensions.php';
+require FEATHERLITE_BLOCKS_DIR . 'includes/integrations.php';

@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/social-share",
+	"version": "0.1.0",
+	"title": "Social Share",
+	"category": "featherlite",
+	"icon": "share",
+	"description": "Share buttons for the current page. Plain links: no tracking scripts from the networks.",
+	"keywords": [ "share", "social", "facebook", "linkedin", "whatsapp" ],
+	"textdomain": "featherlite-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"networks": {
+			"type": "array",
+			"items": { "type": "string" },
+			"default": [ "facebook", "x", "linkedin", "whatsapp", "email", "copy" ]
+		},
+		"label": { "type": "string", "default": "" },
+		"showNames": { "type": "boolean", "default": false },
+		"shape": { "type": "string", "default": "circle" },
+		"brandColors": { "type": "boolean", "default": true },
+		"size": { "type": "number", "default": 40 },
+		"justify": { "type": "string", "default": "left" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "text": true },
+		"spacing": { "margin": true, "blockGap": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
