@@ -1,0 +1,30 @@
+/* Featherlite: animate on scroll. Loaded only when used.
+   Elements are hidden only once JS is confirmed (html.fl-js), so content
+   stays visible if scripts fail. */
+.fl-anim {
+	--fl-dist: 32px;
+	transition:
+		opacity var(--fl-dur, 700ms) ease var(--fl-delay, 0ms),
+		transform var(--fl-dur, 700ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--fl-delay, 0ms);
+}
+
+.fl-anim--far { --fl-dist: 120px; }
+.fl-anim--fade { --fl-from: none; }
+.fl-anim--fade-up { --fl-from: translate3d(0, var(--fl-dist), 0); }
+.fl-anim--fade-down { --fl-from: translate3d(0, calc(var(--fl-dist) * -1), 0); }
+.fl-anim--fade-left { --fl-from: translate3d(var(--fl-dist), 0, 0); }
+.fl-anim--fade-right { --fl-from: translate3d(calc(var(--fl-dist) * -1), 0, 0); }
+.fl-anim--zoom-in { --fl-from: scale(0.9); }
+.fl-anim--zoom-out { --fl-from: scale(1.1); }
+
+.fl-js .fl-anim:not(.is-in) {
+	opacity: 0;
+	transform: var(--fl-from);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-js .fl-anim:not(.is-in) {
+		opacity: 1;
+		transform: none;
+	}
+}

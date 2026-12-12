@@ -1,0 +1,16 @@
+/* core/media-text: text card overlapping the image (desktop only). */
+@media (min-width: 782px) {
+	.wp-block-media-text.is-style-overlap .wp-block-media-text__content {
+		position: relative;
+		z-index: 1;
+		margin-inline-start: -12%;
+		padding: var(--wp--preset--spacing--50);
+		background: var(--wp--preset--color--base);
+		border-radius: 10px;
+		box-shadow: var(--wp--preset--shadow--large);
+	}
+
+	.wp-block-media-text.is-style-overlap.has-media-on-the-right .wp-block-media-text__content {
+		margin-inline: 0 -12%;
+	}
+}

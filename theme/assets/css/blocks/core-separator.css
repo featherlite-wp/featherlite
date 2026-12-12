@@ -1,0 +1,23 @@
+/* core/separator styles. */
+.wp-block-separator.is-style-double {
+	border: 0;
+	border-top: 1px solid currentColor;
+	border-bottom: 1px solid currentColor;
+	height: 5px;
+	background: none !important;
+}
+
+.wp-block-separator.is-style-dashed {
+	border: 0;
+	border-top: 2px dashed currentColor;
+	background: none !important;
+}
+
+.wp-block-separator.is-style-accent {
+	width: 3.5rem;
+	border: 0;
+	border-top: 3px solid var(--wp--preset--color--primary);
+	margin-inline: 0;
+}
+
+.wp-block-separator.is-style-accent.aligncenter { margin-inline: auto; }

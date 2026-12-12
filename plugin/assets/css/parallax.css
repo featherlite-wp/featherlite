@@ -1,0 +1,41 @@
+/* Featherlite: scroll parallax for Cover backgrounds.
+   Uses CSS scroll-driven animations: no JavaScript. Browsers without support
+   simply show a static background. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.fl-parallax {
+			overflow: hidden;
+		}
+
+		.fl-parallax > :is(.wp-block-cover__image-background, .wp-block-cover__video-background) {
+			animation: fl-parallax-y linear both;
+			animation-timeline: view();
+		}
+
+		.fl-parallax--vertical > :is(.wp-block-cover__image-background, .wp-block-cover__video-background) {
+			top: calc(var(--fl-px) * -1);
+			height: calc(100% + var(--fl-px) * 2);
+		}
+
+		.fl-parallax:is(.fl-parallax--left, .fl-parallax--right) > :is(.wp-block-cover__image-background, .wp-block-cover__video-background) {
+			left: calc(var(--fl-px) * -1);
+			width: calc(100% + var(--fl-px) * 2);
+			max-width: none;
+			animation-name: fl-parallax-x;
+		}
+
+		.fl-parallax--right > :is(.wp-block-cover__image-background, .wp-block-cover__video-background) {
+			animation-direction: reverse;
+		}
+	}
+}
+
+@keyframes fl-parallax-y {
+	from { transform: translateY(calc(var(--fl-px) * -1)); }
+	to { transform: translateY(var(--fl-px)); }
+}
+
+@keyframes fl-parallax-x {
+	from { transform: translateX(calc(var(--fl-px) * -1)); }
+	to { transform: translateX(var(--fl-px)); }
+}

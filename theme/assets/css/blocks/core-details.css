@@ -1,0 +1,58 @@
+/* core/details styles: accordion and card. Use the block's "Name" setting
+   on several Details blocks to make only one open at a time. */
+.wp-block-details.is-style-accordion,
+.wp-block-details.is-style-card {
+	margin-block-start: 0;
+}
+
+.wp-block-details.is-style-accordion {
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.wp-block-details.is-style-card {
+	margin-bottom: 0.75rem;
+	padding: 0 var(--wp--preset--spacing--30);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base);
+}
+
+.wp-block-details:is(.is-style-accordion, .is-style-card) > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 0;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-details:is(.is-style-accordion, .is-style-card) > summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Plus that turns into a minus. */
+.wp-block-details:is(.is-style-accordion, .is-style-card) > summary::after {
+	content: "";
+	flex: none;
+	width: 0.75rem;
+	height: 0.75rem;
+	background:
+		linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+		linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+	transition: transform 0.2s ease;
+}
+
+.wp-block-details:is(.is-style-accordion, .is-style-card)[open] > summary::after {
+	background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+	transform: rotate(180deg);
+}
+
+.wp-block-details:is(.is-style-accordion, .is-style-card)[open] > summary {
+	color: var(--wp--preset--color--primary);
+}
+
+.wp-block-details:is(.is-style-accordion, .is-style-card) > :not(summary):last-child {
+	margin-bottom: 1rem;
+}

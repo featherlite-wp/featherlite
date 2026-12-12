@@ -1,0 +1,22 @@
+/* core/quote styles. */
+.wp-block-quote.is-style-large {
+	border: 0;
+	padding: 0;
+	font-size: var(--wp--preset--font-size--x-large);
+	line-height: 1.35;
+	font-weight: 500;
+}
+
+.wp-block-quote.is-style-large::before {
+	content: "\201C";
+	display: block;
+	font-size: 4em;
+	line-height: 0.6;
+	color: var(--wp--preset--color--primary);
+}
+
+.wp-block-quote.is-style-large cite {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 400;
+	font-style: normal;
+}

@@ -65,3 +65,5 @@ function featherlite_blocks_category( $categories ) {
 	return $categories;
 }
 add_filter( 'block_categories_all', 'featherlite_blocks_category' );
+
+require FEATHERLITE_BLOCKS_DIR . 'includes/extensions.php';

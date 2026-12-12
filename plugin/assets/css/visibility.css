@@ -1,0 +1,4 @@
+/* Featherlite: hide blocks per device. Loaded only when used. */
+@media (max-width: 767px) { .fl-hide-mobile { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { .fl-hide-tablet { display: none !important; } }
+@media (min-width: 1024px) { .fl-hide-desktop { display: none !important; } }

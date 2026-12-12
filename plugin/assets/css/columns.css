@@ -1,0 +1,79 @@
+/* Featherlite: column options. Loaded only when used. */
+
+/* Sticky column. */
+@media (min-width: 782px) {
+	.wp-block-column.fl-sticky {
+		position: sticky;
+		top: calc(var(--fl-sticky-top, 24px) + var(--wp-admin--admin-bar--height, 0px));
+		align-self: flex-start;
+	}
+}
+
+/* Whole column is a link (stretched link keeps inner links usable). */
+.fl-has-link {
+	position: relative;
+}
+
+.fl-column-link {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.fl-has-link :is(a, button):not(.fl-column-link) {
+	position: relative;
+	z-index: 2;
+}
+
+.fl-column-link:focus-visible {
+	outline-offset: -2px;
+}
+
+/* Order when stacked on mobile. */
+@media (max-width: 781px) {
+	.wp-block-columns.is-not-stacked-on-mobile > .fl-order-mobile,
+	.wp-block-columns > .fl-order-mobile {
+		order: var(--fl-order-mobile, 0);
+	}
+
+	.wp-block-columns.fl-reverse-mobile:not(.is-not-stacked-on-mobile) {
+		flex-direction: column-reverse;
+	}
+}
+
+/* Column background extends to the screen edge. */
+.fl-bleed-start,
+.fl-bleed-end {
+	position: relative;
+	isolation: isolate;
+}
+
+.fl-bleed-start::before,
+.fl-bleed-end::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 100vw;
+	background: inherit;
+	z-index: -1;
+}
+
+.fl-bleed-start::before { inset-inline-end: 100%; }
+.fl-bleed-end::before { inset-inline-start: 100%; }
+
+.wp-site-blocks:has(.fl-bleed-start, .fl-bleed-end) {
+	overflow-x: clip;
+}
+
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}

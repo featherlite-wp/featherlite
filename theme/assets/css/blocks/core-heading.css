@@ -1,0 +1,25 @@
+/* core/heading styles. */
+.wp-block-heading.is-style-line-before {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+}
+
+.wp-block-heading.is-style-line-before::before {
+	content: "";
+	flex: 0 0 2.5rem;
+	height: 2px;
+	background: var(--wp--preset--color--primary);
+}
+
+.wp-block-heading.is-style-line-under::after {
+	content: "";
+	display: block;
+	width: 3rem;
+	height: 3px;
+	margin-top: 0.4em;
+	background: var(--wp--preset--color--primary);
+}
+
+.wp-block-heading.is-style-line-under.has-text-align-center::after { margin-inline: auto; }
+.wp-block-heading.is-style-line-under.has-text-align-right::after { margin-inline-start: auto; }

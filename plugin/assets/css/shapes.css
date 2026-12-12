@@ -1,0 +1,30 @@
+/* Featherlite: shape dividers. Loaded only when used. */
+.fl-has-shape {
+	position: relative;
+}
+
+.fl-shape {
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: 2;
+	height: var(--fl-shape-h, 80px);
+	line-height: 0;
+	pointer-events: none;
+	color: var(--wp--preset--color--base, #fff);
+}
+
+.fl-shape svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.fl-shape--bottom { bottom: -1px; }
+.fl-shape--top { top: -1px; transform: rotate(180deg); }
+.fl-shape--bottom.fl-shape--flip { transform: scaleX(-1); }
+.fl-shape--top.fl-shape--flip { transform: rotate(180deg) scaleX(-1); }
+
+@media (max-width: 767px) {
+	.fl-shape { height: calc(var(--fl-shape-h, 80px) * 0.5); }
+}

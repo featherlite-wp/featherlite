@@ -33,10 +33,33 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 2: Core block styles and extensions
 
-- Block styles: callout, dropcap, quote, text styles (leader, subtitle, small, link-text), button styles (outline, line, text, video-play, sizes), divider styles, accordion styles, social icons, image hover/overlay, media & text variants
-- Extensions on every block: responsive visibility, entrance animations
-- Section extensions (Group/Cover/Columns): height, backgrounds (gradient, image, overlay, video), animated colour, parallax and fixed backgrounds, shape separators, section colour scheme, header skin per section, anchor IDs
-- Column extensions: content position, equal height, expand background, column link, sticky column, per-breakpoint spacing, alignment and order
+**Theme block styles** (CSS per block, loaded only where that block is used)
+- [x] Paragraph: lead, subtitle, small print, boxed drop cap (core already has a plain drop cap)
+- [x] Heading: line before, line under
+- [x] Group: callout, card
+- [x] Quote: large
+- [x] Button: outline (refined), underline, text with arrow. Size, radius and shadow use core controls
+- [x] Separator: double, dashed, short accent
+- [x] Details: accordion and card styles. One-open-at-a-time uses the block's own "Name" setting (no JS)
+- [x] Image: zoom on hover, grayscale to colour, caption on image. Lightbox uses core "Expand on click"
+- [x] Media & Text: overlapping card
+- [x] Section colour styles for Group, Columns, Column and Cover: Dark, Soft, Primary (theme.json section styles)
+
+**Plugin extensions** (settings stored in the block comment, applied at render time)
+- [x] Every block: hide on mobile / tablet / desktop (with an editor hint), animate on scroll (fade, fade up/down/left/right, zoom in/out, longer distance, delay, duration)
+- [x] Group and Cover: shape dividers top and bottom (wave, curve, curve inward, asymmetric curve, tilt, triangle, arrow, round split, torn edge; colour, height, flip), animated two-colour background
+- [x] Cover: scroll parallax, vertical or horizontal, with CSS scroll-driven animation (no JavaScript)
+- [x] Column: sticky with offset, whole-column link, order on mobile, background extended to the screen edge
+- [x] Columns: reverse order when stacked on mobile
+- [x] Page templates: post content is full-width aware, so full-width blocks reach the screen edge
+
+**Already covered by WordPress core** (no extra code): section width (wide/full alignment), min-height, Group background image and gradient, Cover overlay and self-hosted background video, section colours for text/links/headings, anchors, shadows and radius, button spacing, spacer, social icon styles.
+
+**Moved to later phases**
+- YouTube/Vimeo background video → Phase 3, with the privacy-friendly Video block
+- Video-play button style → Phase 3 (Video Popup)
+- Header colour switching per section → Phase 6 (header)
+- Per-device text alignment and spacing: fluid spacing presets cover most cases; revisit if needed
 
 ## Phase 3: Content blocks
 
