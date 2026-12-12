@@ -24,7 +24,7 @@ Featherlite is two pieces that live in this repo:
 - [x] Plugin skeleton with `@wordpress/scripts` build
 - [x] First block, **Counter**, proving per-page loading of CSS and a JS module (411 B CSS + 989 B JS, only on pages that use it)
 - [x] Emoji script and styles removed
-- [ ] Translation-ready (`.pot`), RTL check
+- [x] Translation-ready (`.pot`), RTL check (done in Phase 8)
 
 ## Notes from Phase 1
 
@@ -151,7 +151,7 @@ Featherlite is two pieces that live in this repo:
 **Notes**
 - The filter is for custom queries; archive templates (which follow the page) use category links instead
 - Masonry reads top to bottom in each column
-- Strings inside theme HTML templates ("Blog", "Related posts") are not translatable yet; moving them into patterns comes with the .pot task
+- Strings inside theme HTML templates ("Blog", "Related posts") moved into patterns in Phase 8, so they are translatable
 
 ## Phase 6: Header and navigation
 
@@ -216,7 +216,27 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 8: Release
 
-GitHub release builds with auto-updates for client sites, WordPress.org packaging (theme and plugin submitted separately), Theme Check / Plugin Check passes
+**Updates and releases**
+- [x] Updates from GitHub releases: the theme and plugin show new versions in Dashboard › Updates, with "View details" (release notes) and the auto-update toggle. One cached API call every six hours; off with the `featherlite_github_updates` filter
+- [x] Release workflow: pushing a tag `vX.Y.Z` builds the blocks, checks every version matches the tag and publishes the zips
+- [x] `bin/bump-version.sh` (sets all versions), `bin/package.sh` (builds the zips locally), CI that lints PHP on 7.4 and builds on every push
+
+**WordPress.org**
+- [x] Separate `-wporg` zips without the updater (WordPress.org does not allow self-updaters)
+- [x] Plugin readme, theme readme with features and credits, 1200×900 theme screenshot
+- [x] Theme Check: no errors or warnings
+- [x] Plugin Check: no errors; block template variables prefixed, wrapper output escaped, Tested up to 7.2
+- [ ] Submit the theme and plugin (manual step on wordpress.org)
+
+**Translation and RTL**
+- [x] Strings in templates and parts moved into hidden patterns so they can be translated
+- [x] `.pot` files for the theme (260 strings) and the plugin (790 strings); editor script translations
+- [x] `wpml-config.xml`: portfolio and testimonial types, taxonomies and fields
+- [x] RTL check: layouts mirror; list-title hover and widget list fixed
+
+**Notes**
+- Plugin Check still warns about `post__not_in` in the related-posts query; it is limited to a few IDs and is fine
+- Outline buttons now turn light on dark Cover blocks, and content starts at the very top under a transparent header
 
 ## Not planned (for now)
 

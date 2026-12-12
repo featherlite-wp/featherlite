@@ -1,0 +1,37 @@
+# Lint PHP and build the blocks on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          tools: none
+
+      - name: PHP syntax (PHP 7.4, the minimum)
+        shell: bash
+        run: |
+          find theme plugin -name '*.php' -not -path '*/node_modules/*' -print0 \
+            | xargs -0 -n1 php -l | grep -v '^No syntax errors detected' || true
+          test "$(find theme plugin -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 php -l 2>&1 | grep -c -v '^No syntax errors detected')" -eq 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+
+      - name: Build blocks
+        working-directory: plugin
+        run: |
+          npm ci
+          npm run build

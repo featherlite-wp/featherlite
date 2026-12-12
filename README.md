@@ -39,6 +39,25 @@ docker compose run --rm cli wp theme activate featherlite
 docker compose run --rm cli wp plugin activate featherlite-blocks
 ```
 
+## Installing on a site
+
+Download `featherlite.zip` and `featherlite-blocks.zip` from the [latest release](https://github.com/featherlite-wp/featherlite/releases/latest) and upload them in Appearance › Themes and Plugins › Add New. Use a child theme for client work.
+
+Sites installed from these zips get new releases in Dashboard › Updates like any other theme or plugin, and the auto-update toggle works. To switch this off:
+
+```php
+add_filter( 'featherlite_github_updates', '__return_false' );
+```
+
+## Releasing
+
+```sh
+bin/bump-version.sh 0.2.0      # sets the version in every header and readme
+git commit -am "Release 0.2.0" && git tag v0.2.0 && git push --follow-tags
+```
+
+The tag starts the Release workflow, which builds the blocks, checks the versions match the tag and publishes four zips: the theme and plugin with GitHub updates, and `-wporg` versions without the updater for WordPress.org. `bin/package.sh` builds the same zips locally into `dist/`.
+
 ## Credits
 
 - Icons: [Lucide](https://lucide.dev) (ISC licence) and [Font Awesome Free](https://fontawesome.com) brand icons (CC BY 4.0). They are bundled into the editor's icon picker at build time; chosen icons are saved as inline SVG.
