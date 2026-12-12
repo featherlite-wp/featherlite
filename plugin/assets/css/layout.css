@@ -1,0 +1,65 @@
+/* Featherlite layout modes, content width and bottom bar. Loaded only on
+   pages that use one of them. */
+
+/* Boxed: the site sits in a centred box on a tinted background. */
+body.fl-layout-boxed {
+	background: var(--wp--preset--color--base-2, #f3f4f6);
+}
+
+.fl-layout-boxed .wp-site-blocks {
+	max-width: var(--fl-box-width, 1320px);
+	margin-inline: auto;
+	background: var(--wp--preset--color--base, #fff);
+	box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+}
+
+/* A fixed transparent header stays inside the box. */
+.fl-layout-boxed .fl-header-overlay > .fl-header--sticky {
+	left: 50%;
+	right: auto;
+	width: min(var(--fl-box-width, 1320px), 100%);
+	transform: translateX(-50%);
+}
+
+/* Framed: a border around the screen. */
+body.fl-layout-framed {
+	--fl-frame: clamp(8px, 1.6vw, 20px);
+	padding: var(--fl-frame);
+}
+
+body.fl-layout-framed::before {
+	content: "";
+	position: fixed;
+	inset: var(--wp-admin--admin-bar--height, 0px) 0 0 0;
+	z-index: 150;
+	border: var(--fl-frame) solid var(--fl-frame-color, #fff);
+	pointer-events: none;
+}
+
+.fl-layout-framed .fl-header--sticky {
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--fl-frame));
+}
+
+.fl-layout-framed .fl-header-overlay {
+	inset-inline: var(--fl-frame);
+	top: var(--fl-frame);
+}
+
+/* Content width for reading. */
+body.fl-content-narrow {
+	--wp--style--global--content-size: 640px;
+}
+
+body.fl-content-wide {
+	--wp--style--global--content-size: 960px;
+}
+
+/* Bottom bar above the footer. */
+.fl-bottom-bar > :first-child {
+	margin-block-start: 0;
+}
+
+.fl-bottom-bar + .wp-block-template-part > .site-footer,
+.fl-bottom-bar + footer > .site-footer {
+	margin-block-start: 0 !important;
+}

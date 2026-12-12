@@ -23,6 +23,7 @@ import {
 } from '@wordpress/components';
 
 import './content-types';
+import './page-settings';
 import './editor.scss';
 import '../shared/icon-picker.scss';
 
@@ -32,12 +33,14 @@ const EXTRA_ATTRIBUTES = {
 	'*': { flHide: { type: 'object' }, flAnim: { type: 'object' } },
 	'core/group': {
 		flHeader: { type: 'object' },
+		flHeaderSkin: { type: 'string' },
 		flShapeTop: { type: 'object' },
 		flShapeBottom: { type: 'object' },
 		flAnimatedBg: { type: 'object' },
 		flVideoBg: { type: 'object' },
 	},
 	'core/cover': {
+		flHeaderSkin: { type: 'string' },
 		flShapeTop: { type: 'object' },
 		flShapeBottom: { type: 'object' },
 		flAnimatedBg: { type: 'object' },
@@ -246,6 +249,24 @@ const SectionPanels = ( { name, attributes, setAttributes } ) => {
 
 	return (
 		<>
+			{ attributes.tagName !== 'header' && (
+				<PanelBody title={ __( 'Header over this section', 'featherlite-blocks' ) } initialOpen={ false }>
+					<SelectControl
+						label={ __( 'Sticky header text', 'featherlite-blocks' ) }
+						help={ __( 'While this section is under a sticky header, the header turns transparent with this text colour. Use it on dark or full-image sections.', 'featherlite-blocks' ) }
+						value={ attributes.flHeaderSkin || '' }
+						options={ [
+							{ label: __( 'No change', 'featherlite-blocks' ), value: '' },
+							{ label: __( 'Light text (dark section)', 'featherlite-blocks' ), value: 'light' },
+							{ label: __( 'Dark text (light section)', 'featherlite-blocks' ), value: 'dark' },
+						] }
+						onChange={ ( v ) => setAttributes( { flHeaderSkin: v || undefined } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+			) }
+
 			<PanelBody title={ __( 'Shape dividers', 'featherlite-blocks' ) } initialOpen={ false }>
 				<ShapeFields label={ __( 'Top', 'featherlite-blocks' ) } value={ top } onChange={ updateTop } />
 				<hr />
@@ -792,9 +813,36 @@ const QueryPanel = ( { attributes, setAttributes } ) => {
 };
 
 
+const LogoPicker = ( { id, onChange, label, dark } ) => {
+	const logo = useSelect( ( select ) => ( id ? select( 'core' ).getMedia( id ) : null ), [ id ] );
+	return (
+		<BaseControl label={ label } __nextHasNoMarginBottom>
+			<MediaUploadCheck>
+				<MediaUpload
+					allowedTypes={ [ 'image' ] }
+					value={ id }
+					onSelect={ ( m ) => onChange( m.id ) }
+					render={ ( { open } ) => (
+						<div className="fl-light-logo">
+							{ logo?.source_url && <img src={ logo.source_url } alt="" style={ { maxWidth: '100%', maxHeight: 60, background: dark ? '#333' : '#f3f4f6', padding: 8 } } /> }
+							<Button variant="secondary" onClick={ open }>
+								{ id ? __( 'Replace', 'featherlite-blocks' ) : __( 'Choose image', 'featherlite-blocks' ) }
+							</Button>
+							{ id && (
+								<Button variant="link" isDestructive onClick={ () => onChange( undefined ) }>
+									{ __( 'Remove', 'featherlite-blocks' ) }
+								</Button>
+							) }
+						</div>
+					) }
+				/>
+			</MediaUploadCheck>
+		</BaseControl>
+	);
+};
+
 const HeaderPanel = ( { attributes, setAttributes } ) => {
 	const [ h, update ] = useUpdater( attributes, setAttributes, 'flHeader' );
-	const logo = useSelect( ( select ) => ( h.lightLogo ? select( 'core' ).getMedia( h.lightLogo ) : null ), [ h.lightLogo ] );
 	return (
 		<PanelBody title={ __( 'Header behaviour', 'featherlite-blocks' ) } initialOpen>
 			<SelectControl
@@ -837,26 +885,20 @@ const HeaderPanel = ( { attributes, setAttributes } ) => {
 				__nextHasNoMarginBottom
 			/>
 			{ h.overlayLogo === 'custom' && (
-				<MediaUploadCheck>
-					<MediaUpload
-						allowedTypes={ [ 'image' ] }
-						value={ h.lightLogo }
-						onSelect={ ( m ) => update( { lightLogo: m.id } ) }
-						render={ ( { open } ) => (
-							<div className="fl-light-logo">
-								{ logo?.source_url && <img src={ logo.source_url } alt="" style={ { maxWidth: '100%', maxHeight: 60, background: '#333', padding: 8 } } /> }
-								<Button variant="secondary" onClick={ open }>
-									{ h.lightLogo ? __( 'Replace light logo', 'featherlite-blocks' ) : __( 'Choose light logo', 'featherlite-blocks' ) }
-								</Button>
-								{ h.lightLogo && (
-									<Button variant="link" isDestructive onClick={ () => update( { lightLogo: undefined } ) }>
-										{ __( 'Remove', 'featherlite-blocks' ) }
-									</Button>
-								) }
-							</div>
-						) }
-					/>
-				</MediaUploadCheck>
+				<LogoPicker id={ h.lightLogo } onChange={ ( v ) => update( { lightLogo: v } ) } label={ __( 'Light logo', 'featherlite-blocks' ) } dark />
+			) }
+			<hr />
+			<LogoPicker id={ h.stickyLogo } onChange={ ( v ) => update( { stickyLogo: v } ) } label={ __( 'Logo once scrolled (optional)', 'featherlite-blocks' ) } />
+			<LogoPicker id={ h.mobileLogo } onChange={ ( v ) => update( { mobileLogo: v } ) } label={ __( 'Logo on phones (optional)', 'featherlite-blocks' ) } />
+			<TextControl
+				label={ __( 'Logo link (optional)', 'featherlite-blocks' ) }
+				help={ __( 'Defaults to the home page.', 'featherlite-blocks' ) }
+				type="url"
+				value={ h.logoLink || '' }
+				onChange={ ( v ) => update( { logoLink: v } ) }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
 			) }
 		</PanelBody>
 	);

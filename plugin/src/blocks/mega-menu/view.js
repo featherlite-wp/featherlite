@@ -42,9 +42,12 @@ const place = ( item ) => {
 const setOpen = ( item, open ) => {
 	if ( open ) {
 		items.forEach( ( other ) => other !== item && setOpen( other, false ) );
-		place( item );
 	}
 	item.classList.toggle( 'is-open', open );
+	// Measure once the panel is displayed.
+	if ( open ) {
+		place( item );
+	}
 	item.querySelector( '.fl-mega-menu__toggle' )?.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 };
 

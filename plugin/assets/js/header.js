@@ -24,6 +24,19 @@ if ( header ) {
 	measure();
 	new ResizeObserver( measure ).observe( header );
 
+	// Sections marked "header over this section: light / dark text".
+	const skins = [ ...document.querySelectorAll( '[data-fl-header-skin]' ) ];
+	const skin = () => {
+		const line = header.getBoundingClientRect().bottom - 1;
+		const under = skins.find( ( s ) => {
+			const r = s.getBoundingClientRect();
+			return r.top <= line && r.bottom > line;
+		} );
+		const value = under ? under.dataset.flHeaderSkin : '';
+		header.classList.toggle( 'is-skin-light', value === 'light' );
+		header.classList.toggle( 'is-skin-dark', value === 'dark' );
+	};
+
 	let last = window.scrollY;
 	let ticking = false;
 	const update = () => {
@@ -44,6 +57,9 @@ if ( header ) {
 			}
 		}
 		last = y;
+		if ( skins.length && sticky ) {
+			skin();
+		}
 	};
 	window.addEventListener(
 		'scroll',

@@ -93,11 +93,83 @@
 	display: block !important;
 }
 
-.fl-header-overlay > .site-header:not(.is-scrolled) .fl-logo-default {
+.fl-header-overlay > .site-header:not(.is-scrolled) .has-fl-logo-light .fl-logo-default {
 	display: none !important;
 }
 
 .fl-header-overlay > .site-header.has-white-logo:not(.is-scrolled) .wp-block-site-logo img {
+	filter: brightness(0) invert(1);
+}
+
+/* Page setting: text colour over this page's first section. */
+.fl-header-overlay--light > .site-header:not(.is-scrolled) {
+	--fl-header-fg: #fff !important;
+}
+
+.fl-header-overlay--dark > .site-header:not(.is-scrolled) {
+	--fl-header-fg: var(--wp--preset--color--contrast, #14171c) !important;
+}
+
+/* Sticky and mobile logos. */
+.fl-logo-sticky,
+.fl-logo-mobile {
+	display: none !important;
+}
+
+.site-header.is-scrolled .has-fl-logo-sticky .fl-logo-default {
+	display: none !important;
+}
+
+.site-header.is-scrolled .fl-logo-sticky {
+	display: block !important;
+}
+
+@media (max-width: 767px) {
+	.has-fl-logo-mobile :is(.fl-logo-default, .fl-logo-sticky) {
+		display: none !important;
+	}
+
+	.has-fl-logo-mobile .fl-logo-mobile {
+		display: block !important;
+	}
+
+	.fl-header-overlay > .site-header:not(.is-scrolled) .has-fl-logo-light .fl-logo-mobile {
+		display: none !important;
+	}
+}
+
+/* Header colour switching: while a marked section is under a sticky
+   header, the header turns transparent with light or dark text. */
+.site-header:is(.is-skin-light, .is-skin-dark) {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.site-header.is-skin-light {
+	--fl-header-fg: #fff;
+}
+
+.site-header.is-skin-dark {
+	--fl-header-fg: var(--wp--preset--color--contrast, #14171c);
+}
+
+.site-header:is(.is-skin-light, .is-skin-dark) :is(.wp-block-site-title a, .wp-block-site-title, .wp-block-navigation-item__content, .wp-block-navigation__responsive-container-open, .wp-block-navigation-submenu__toggle, .fl-search-popup__toggle, .wp-block-social-link a, .fl-mega-menu__toggle) {
+	color: var(--fl-header-fg);
+}
+
+.site-header:is(.is-skin-light, .is-skin-dark) :is(.wp-block-navigation__submenu-container, .fl-mega-menu__panel, .wp-block-navigation__responsive-container.is-menu-open) .wp-block-navigation-item__content {
+	color: inherit;
+}
+
+.site-header.is-skin-light .has-fl-logo-light :is(.fl-logo-default, .fl-logo-sticky) {
+	display: none !important;
+}
+
+.site-header.is-skin-light .has-fl-logo-light .fl-logo-light {
+	display: block !important;
+}
+
+.site-header.is-skin-light.has-white-logo .wp-block-site-logo:not(.has-fl-logo-light) img {
 	filter: brightness(0) invert(1);
 }
 

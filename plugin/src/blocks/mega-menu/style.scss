@@ -41,10 +41,12 @@
 	box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
 	text-align: start;
 	white-space: normal;
+	/* Closed panels take no space (no sideways scrolling); the fade uses
+	   discrete transitions where supported and is instant elsewhere. */
+	display: none;
 	opacity: 0;
-	visibility: hidden;
 	transform: translateY(6px);
-	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+	transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
 
 	.is-width-full > & {
 		border-radius: 0;
@@ -64,9 +66,14 @@
 }
 
 .fl-mega-menu.is-open > .fl-mega-menu__panel {
+	display: block;
 	opacity: 1;
-	visibility: visible;
 	transform: none;
+
+	@starting-style {
+		opacity: 0;
+		transform: translateY(6px);
+	}
 }
 
 /* Inside the open mobile menu: an accordion. */
@@ -85,7 +92,6 @@
 		color: inherit;
 		box-shadow: none;
 		opacity: 1;
-		visibility: visible;
 		transform: none;
 		transition: none;
 	}

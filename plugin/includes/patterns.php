@@ -289,6 +289,91 @@ function featherlite_blocks_content_patterns() {
 <!-- /wp:column --></div>
 <!-- /wp:columns -->',
 		),
+		'hero-slider'         => array(
+			__( 'Hero: full-screen slider', 'featherlite-blocks' ),
+			array( 'banner' ),
+			'<!-- wp:featherlite/carousel {"perView":1,"perViewTablet":1,"perViewMobile":1,"gap":0,"effect":"fade","loop":true,"autoplay":true,"interval":6,"label":"Highlights","align":"full"} -->
+<!-- wp:cover {"dimRatio":100,"overlayColor":"contrast","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","flHeaderSkin":"light","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div class="wp-block-cover" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50);min-height:80vh"><span aria-hidden="true" class="wp-block-cover__background has-contrast-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"textAlign":"center","fontSize":"huge"} -->
+<h2 class="wp-block-heading has-text-align-center has-huge-font-size">' . esc_html__( 'Design that works', 'featherlite-blocks' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","className":"is-style-lead"} -->
+<p class="has-text-align-center is-style-lead">' . esc_html__( 'Swap the colour for an image in each slide’s Cover settings.', 'featherlite-blocks' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">' . esc_html__( 'Learn more', 'featherlite-blocks' ) . '</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:cover {"dimRatio":100,"overlayColor":"primary-dark","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","flHeaderSkin":"light","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div class="wp-block-cover" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50);min-height:80vh"><span aria-hidden="true" class="wp-block-cover__background has-primary-dark-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"textAlign":"center","fontSize":"huge"} -->
+<h2 class="wp-block-heading has-text-align-center has-huge-font-size">' . esc_html__( 'Built to be fast', 'featherlite-blocks' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","className":"is-style-lead"} -->
+<p class="has-text-align-center is-style-lead">' . esc_html__( 'Every page loads only the code it uses.', 'featherlite-blocks' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">' . esc_html__( 'Learn more', 'featherlite-blocks' ) . '</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:cover {"dimRatio":100,"overlayColor":"contrast","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","flHeaderSkin":"light","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div class="wp-block-cover" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--50);min-height:80vh"><span aria-hidden="true" class="wp-block-cover__background has-contrast-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"textAlign":"center","fontSize":"huge"} -->
+<h2 class="wp-block-heading has-text-align-center has-huge-font-size">' . esc_html__( 'Made to last', 'featherlite-blocks' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","className":"is-style-lead"} -->
+<p class="has-text-align-center is-style-lead">' . esc_html__( 'Clean blocks that are easy to update for years.', 'featherlite-blocks' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#">' . esc_html__( 'Learn more', 'featherlite-blocks' ) . '</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div></div>
+<!-- /wp:cover -->
+<!-- /wp:featherlite/carousel -->',
+		),
+		'hero-video'          => array(
+			__( 'Hero: heading with a video popup', 'featherlite-blocks' ),
+			array( 'banner', 'video' ),
+			'<!-- wp:cover {"dimRatio":100,"overlayColor":"contrast","isUserOverlayColor":true,"minHeight":75,"minHeightUnit":"vh","align":"full","flHeaderSkin":"light","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div class="wp-block-cover alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--70);padding-left:var(--wp--preset--spacing--40);min-height:75vh"><span aria-hidden="true" class="wp-block-cover__background has-contrast-background-color has-background-dim-100 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"textAlign":"center","level":1,"fontSize":"huge"} -->
+<h1 class="wp-block-heading has-text-align-center has-huge-font-size">' . esc_html__( 'See how we work', 'featherlite-blocks' ) . '</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center","className":"is-style-lead"} -->
+<p class="has-text-align-center is-style-lead">' . esc_html__( 'A two-minute look behind the scenes of a project.', 'featherlite-blocks' ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-group"><!-- wp:featherlite/video {"url":"https://www.youtube.com/watch?v=aqz-KE-bpKQ","mode":"popup","trigger":"button","buttonText":"Play the video"} /--></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->',
+		),
+		'widget-projects'     => array(
+			__( 'Widget: latest projects', 'featherlite-blocks' ),
+			array( 'featherlite-widgets', 'portfolio' ),
+			'<!-- wp:group {"className":"fl-widget","layout":{"type":"default"}} -->
+<div class="wp-block-group fl-widget"><!-- wp:heading {"level":2,"className":"fl-widget-title","fontSize":"small"} -->
+<h2 class="wp-block-heading fl-widget-title has-small-font-size">' . esc_html__( 'Latest projects', 'featherlite-blocks' ) . '</h2>
+<!-- /wp:heading -->
+
+<!-- wp:query {"queryId":41,"query":{"perPage":4,"pages":0,"offset":0,"postType":"fl_portfolio","order":"desc","orderBy":"date","inherit":false}} -->
+<div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"grid","columnCount":2},"style":{"spacing":{"blockGap":"0.5rem"}}} -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1","style":{"border":{"radius":"6px"}}} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->',
+		),
 		'list-title'          => array(
 			__( 'Project list with hover images', 'featherlite-blocks' ),
 			array( 'portfolio' ),
@@ -300,7 +385,7 @@ function featherlite_blocks_content_patterns() {
 		$categories = array_merge( array( 'featherlite' ), $pattern[1] );
 		foreach ( $pattern[1] as $cat ) {
 			if ( ! WP_Block_Pattern_Categories_Registry::get_instance()->is_registered( $cat ) ) {
-				register_block_pattern_category( $cat, array( 'label' => ucfirst( $cat ) ) );
+				register_block_pattern_category( $cat, array( 'label' => 'featherlite-widgets' === $cat ? __( 'Sidebar and footer widgets', 'featherlite-blocks' ) : ucfirst( $cat ) ) );
 			}
 		}
 		register_block_pattern(

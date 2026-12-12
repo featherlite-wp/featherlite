@@ -35,14 +35,19 @@ function featherlite_blocks_header_attribute( $args, $name ) {
 	if ( 'core/group' === $name ) {
 		$args['attributes']['flHeader'] = array( 'type' => 'object' );
 	}
+	// Header colour while this section is under a sticky header.
+	if ( in_array( $name, array( 'core/group', 'core/cover' ), true ) ) {
+		$args['attributes']['flHeaderSkin'] = array( 'type' => 'string' );
+	}
 	return $args;
 }
 add_filter( 'register_block_type_args', 'featherlite_blocks_header_attribute', 10, 2 );
 
 /**
- * Light logo for the transparent header, remembered while the header renders.
+ * Extra logos and the logo link, remembered while the header renders:
+ * light (transparent header), sticky (once scrolled), mobile, link.
  *
- * @param array|null $set Logo attachment to remember, or null to read.
+ * @param array|null $set Logos to remember, or null to read.
  * @return array
  */
 function featherlite_blocks_header_light_logo( $set = null ) {
@@ -63,43 +68,75 @@ function featherlite_blocks_header_light_logo( $set = null ) {
  */
 function featherlite_blocks_header_pre_render( $pre, $block ) {
 	if ( 'core/group' === $block['blockName'] && 'header' === ( $block['attrs']['tagName'] ?? '' ) ) {
-		$h = $block['attrs']['flHeader'] ?? array();
-		featherlite_blocks_header_light_logo( 'custom' === ( $h['overlayLogo'] ?? '' ) && ! empty( $h['lightLogo'] ) ? array( 'id' => (int) $h['lightLogo'] ) : array() );
+		$h     = is_array( $block['attrs']['flHeader'] ?? null ) ? $block['attrs']['flHeader'] : array();
+		$logos = array();
+		if ( 'custom' === ( $h['overlayLogo'] ?? '' ) && ! empty( $h['lightLogo'] ) ) {
+			$logos['light'] = (int) $h['lightLogo'];
+		}
+		foreach ( array( 'sticky', 'mobile' ) as $kind ) {
+			if ( ! empty( $h[ $kind . 'Logo' ] ) ) {
+				$logos[ $kind ] = (int) $h[ $kind . 'Logo' ];
+			}
+		}
+		if ( ! empty( $h['logoLink'] ) ) {
+			$logos['link'] = (string) $h['logoLink'];
+		}
+		featherlite_blocks_header_light_logo( $logos );
 	}
 	return $pre;
 }
 add_filter( 'pre_render_block', 'featherlite_blocks_header_pre_render', 10, 2 );
 
 /**
- * Site Logo in the header: add the light version, shown on transparent pages.
+ * Site Logo in the header: add the light, sticky and mobile versions, and
+ * the custom link.
  *
  * @param string $html  Rendered block.
  * @return string
  */
 function featherlite_blocks_header_site_logo( $html ) {
-	$logo = featherlite_blocks_header_light_logo();
-	if ( empty( $logo['id'] ) || false === strpos( $html, '<img' ) ) {
+	$logos = featherlite_blocks_header_light_logo();
+	if ( ! $logos || false === strpos( $html, '<img' ) ) {
 		return $html;
 	}
 	$p = new WP_HTML_Tag_Processor( $html );
+	if ( ! empty( $logos['link'] ) && $p->next_tag( 'a' ) ) {
+		$p->set_attribute( 'href', esc_url( $logos['link'] ) );
+	}
 	if ( ! $p->next_tag( 'img' ) ) {
-		return $html;
+		return $p->get_updated_html();
 	}
 	$width = $p->get_attribute( 'width' );
 	$p->add_class( 'fl-logo-default' );
-	$html  = $p->get_updated_html();
-	$light = wp_get_attachment_image(
-		$logo['id'],
-		'medium',
-		false,
-		array(
-			'class'   => 'fl-logo-light',
-			'alt'     => '',
-			'loading' => 'eager',
-			'style'   => $width ? 'width:' . (int) $width . 'px;height:auto' : '',
-		)
-	);
-	return $light ? preg_replace( '#(<img[^>]*fl-logo-default[^>]*>)#', '$1' . $light, $html, 1 ) : $html;
+	$extra = '';
+	foreach ( array( 'light', 'sticky', 'mobile' ) as $kind ) {
+		if ( empty( $logos[ $kind ] ) ) {
+			continue;
+		}
+		$extra .= wp_get_attachment_image(
+			$logos[ $kind ],
+			'medium',
+			false,
+			array(
+				'class'   => 'fl-logo-' . $kind,
+				'alt'     => '',
+				'loading' => 'eager',
+				'style'   => $width ? 'width:' . (int) $width . 'px;height:auto' : '',
+			)
+		);
+	}
+	$classes = array_map( static fn( $k ) => 'has-fl-logo-' . $k, array_intersect( array( 'light', 'sticky', 'mobile' ), array_keys( $logos ) ) );
+	$html    = $p->get_updated_html();
+	if ( $classes ) {
+		$q = new WP_HTML_Tag_Processor( $html );
+		if ( $q->next_tag() ) {
+			foreach ( $classes as $c ) {
+				$q->add_class( $c );
+			}
+		}
+		$html = $q->get_updated_html();
+	}
+	return $extra ? preg_replace( '#(<img[^>]*fl-logo-default[^>]*>)#', '$1' . $extra, $html, 1 ) : $html;
 }
 add_filter( 'render_block_core/site-logo', 'featherlite_blocks_header_site_logo' );
 
@@ -112,7 +149,7 @@ add_filter( 'render_block_core/site-logo', 'featherlite_blocks_header_site_logo'
  */
 function featherlite_blocks_header_render( $html, $block ) {
 	if ( 'header' !== ( $block['attrs']['tagName'] ?? '' ) ) {
-		return $html;
+		return featherlite_blocks_header_skin( $html, $block );
 	}
 	featherlite_blocks_header_light_logo( array() );
 
@@ -167,3 +204,23 @@ function featherlite_blocks_header_template_part( $html, $block ) {
 	return $html;
 }
 add_filter( 'render_block_core/template-part', 'featherlite_blocks_header_template_part', 10, 2 );
+
+/**
+ * Sections that set the header colour: a data attribute read by header.js.
+ *
+ * @param string $html  Rendered block.
+ * @param array  $block Parsed block.
+ * @return string
+ */
+function featherlite_blocks_header_skin( $html, $block ) {
+	$skin = $block['attrs']['flHeaderSkin'] ?? '';
+	if ( ! in_array( $skin, array( 'light', 'dark' ), true ) ) {
+		return $html;
+	}
+	$p = new WP_HTML_Tag_Processor( $html );
+	if ( $p->next_tag() ) {
+		$p->set_attribute( 'data-fl-header-skin', $skin );
+	}
+	return $p->get_updated_html();
+}
+add_filter( 'render_block_core/cover', 'featherlite_blocks_header_skin', 10, 2 );
