@@ -1,0 +1,44 @@
+/* List styles. Loaded only on pages with a List block. */
+.wp-block-list:is(.is-style-checks, .is-style-arrows, .is-style-plain) {
+	padding-inline-start: 0;
+	list-style: none;
+}
+
+.wp-block-list:is(.is-style-checks, .is-style-arrows) > li {
+	position: relative;
+	padding-inline-start: 1.75em;
+}
+
+.wp-block-list:is(.is-style-checks, .is-style-arrows) > li + li {
+	margin-top: 0.5em;
+}
+
+.wp-block-list:is(.is-style-checks, .is-style-arrows) > li::before {
+	content: "";
+	position: absolute;
+	top: 0.2em;
+	inset-inline-start: 0;
+	width: 1.1em;
+	height: 1.1em;
+	background: currentColor;
+	-webkit-mask: var(--fl-list-icon) center / contain no-repeat;
+	mask: var(--fl-list-icon) center / contain no-repeat;
+	color: var(--wp--preset--color--primary, #2f55e4);
+}
+
+.is-style-section-primary .wp-block-list:is(.is-style-checks, .is-style-arrows) > li::before,
+.is-style-section-dark .wp-block-list:is(.is-style-checks, .is-style-arrows) > li::before {
+	color: inherit;
+}
+
+.wp-block-list.is-style-checks {
+	--fl-list-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.wp-block-list.is-style-arrows {
+	--fl-list-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+
+[dir="rtl"] .wp-block-list.is-style-arrows > li::before {
+	transform: scaleX(-1);
+}

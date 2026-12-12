@@ -18,6 +18,19 @@ function featherlite_blocks_kses_svg( $svg ) {
 		return '';
 	}
 
+	// Drop script and style blocks with their contents, not just the tags.
+	$svg  = preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $svg );
+	$safe = wp_kses( $svg, featherlite_blocks_svg_allowed_html() );
+	return false === stripos( $safe, '<svg' ) ? '' : trim( $safe );
+}
+
+/**
+ * SVG drawing elements and attributes that are safe to allow.
+ *
+ * @return array
+ */
+function featherlite_blocks_svg_allowed_html() {
+
 	$shape = array(
 		'd'                 => true,
 		'fill'              => true,
@@ -77,11 +90,29 @@ function featherlite_blocks_kses_svg( $svg ) {
 		'title'    => array(),
 	);
 
-	// Drop script and style blocks with their contents, not just the tags.
-	$svg  = preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $svg );
-	$safe = wp_kses( $svg, $allowed );
-	return false === stripos( $safe, '<svg' ) ? '' : trim( $safe );
+	return $allowed;
 }
+
+/**
+ * Let users without the unfiltered_html capability (e.g. Authors) save icon
+ * blocks: WordPress filters block attributes with the post's allowed HTML,
+ * which would otherwise strip the SVG. Only drawing elements are added; no
+ * scripts, styles, links or event attributes.
+ *
+ * @param array        $tags    Allowed tags.
+ * @param string|array $context Context.
+ * @return array
+ */
+function featherlite_blocks_allow_svg_in_posts( $tags, $context ) {
+	if ( 'post' !== $context ) {
+		return $tags;
+	}
+	foreach ( featherlite_blocks_svg_allowed_html() as $tag => $attrs ) {
+		$tags[ $tag ] = isset( $tags[ $tag ] ) ? array_merge( $tags[ $tag ], $attrs ) : $attrs;
+	}
+	return $tags;
+}
+add_filter( 'wp_kses_allowed_html', 'featherlite_blocks_allow_svg_in_posts', 10, 2 );
 
 /**
  * Settings the editor scripts need, available as window.featherliteBlocks.

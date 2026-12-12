@@ -34,3 +34,13 @@
 	float: right;
 	margin: 0.1em 0 0 0.5rem;
 }
+
+/* On dark and primary sections, take the section's text colour. */
+:is(.is-style-section-dark, .is-style-section-primary) :is(.is-style-lead, .is-style-small) {
+	color: inherit;
+	opacity: 0.85;
+}
+
+:is(.is-style-section-dark, .is-style-section-primary) .is-style-subtitle {
+	color: inherit;
+}

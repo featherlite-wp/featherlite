@@ -39,6 +39,10 @@ docker compose run --rm cli wp theme activate featherlite
 docker compose run --rm cli wp plugin activate featherlite-blocks
 ```
 
+## Credits
+
+- Icons: [Lucide](https://lucide.dev) (ISC licence) and [Font Awesome Free](https://fontawesome.com) brand icons (CC BY 4.0). They are bundled into the editor's icon picker at build time; chosen icons are saved as inline SVG.
+
 ## License
 
 Featherlite is free software, licensed under the [GNU General Public License v2.0 or later](LICENSE).

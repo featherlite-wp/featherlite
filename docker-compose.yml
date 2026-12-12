@@ -33,6 +33,7 @@ services:
       WORDPRESS_CONFIG_EXTRA: |
         define( 'WP_ENVIRONMENT_TYPE', 'local' );
         define( 'SCRIPT_DEBUG', true );
+        define( 'WP_DEVELOPMENT_MODE', 'all' );
     volumes:
       - wp:/var/www/html
       - ./theme:/var/www/html/wp-content/themes/featherlite

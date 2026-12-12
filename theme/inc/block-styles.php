@@ -37,6 +37,11 @@ function featherlite_block_style_options() {
 			'callout' => __( 'Callout', 'featherlite' ),
 			'card'    => __( 'Card', 'featherlite' ),
 		),
+		'core/list'      => array(
+			'checks' => __( 'Check marks', 'featherlite' ),
+			'arrows' => __( 'Arrows', 'featherlite' ),
+			'plain'  => __( 'No bullets', 'featherlite' ),
+		),
 		'core/quote'     => array(
 			'large' => __( 'Large', 'featherlite' ),
 		),

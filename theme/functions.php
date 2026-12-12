@@ -32,12 +32,15 @@ add_action( 'after_setup_theme', 'featherlite_setup' );
  * Front-end stylesheet: only the tiny global rules in style.css.
  */
 function featherlite_enqueue_styles() {
+	// The parent theme's own style.css, even when a child theme is active
+	// (the child theme enqueues its own stylesheet).
 	wp_enqueue_style(
 		'featherlite',
-		get_stylesheet_uri(),
+		FEATHERLITE_URI . '/style.css',
 		array(),
 		FEATHERLITE_VERSION
 	);
+	wp_style_add_data( 'featherlite', 'path', FEATHERLITE_DIR . '/style.css' );
 }
 add_action( 'wp_enqueue_scripts', 'featherlite_enqueue_styles' );
 
@@ -57,5 +60,19 @@ function featherlite_disable_emoji() {
 	remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 }
 add_action( 'init', 'featherlite_disable_emoji' );
+
+/**
+ * Pattern category for the theme's patterns (in patterns/).
+ */
+function featherlite_pattern_categories() {
+	register_block_pattern_category(
+		'featherlite',
+		array(
+			'label'       => __( 'Featherlite', 'featherlite' ),
+			'description' => __( 'Ready-made sections from the Featherlite theme.', 'featherlite' ),
+		)
+	);
+}
+add_action( 'init', 'featherlite_pattern_categories' );
 
 require FEATHERLITE_DIR . '/inc/block-styles.php';

@@ -63,7 +63,41 @@ Featherlite is two pieces that live in this repo:
 
 ## Phase 3: Content blocks
 
-Heading/Title, Slogan, Animated Text, Typed Text, Icon, Icon Box, Fancy Box, ~~Counter~~ (done), Progress Bar, Countdown, Pricing Table, Team Member, Video (privacy facade), Video Popup, Media Box, Split Content, Map (OpenStreetMap), Tabs, Modal/Popup, Menu, Social Share, Contact Form 7 styling, `[year]` / `[email]` / `[tel]` helpers, consent-aware embeds
+**New blocks** (each loads its own CSS/JS only where used)
+- [x] Icon: 2,506 Lucide icons + 609 brand icons, or custom SVG; shape, hover, link. Icons are saved as inline SVG, so no icon font loads
+- [x] Icon Box: icon above/beside the text, icon colours and shape, whole-box link, hover effects
+- [x] Typed Text: types through a list of words; full sentence for screen readers
+- [x] Progress Bar: fills in view; striped/rounded; ARIA progressbar
+- [x] Countdown: site time zone, live, message when finished
+- [x] Tabs: keyboard support, hash links, find-in-page opens hidden tabs, nesting, three styles, vertical layout
+- [x] Modal: native `<dialog>`; opens from its button, any link to its anchor, or automatically (optionally once per visitor)
+- [x] Video (privacy-friendly): YouTube no-cookie / Vimeo dnt / file; nothing loads before play; in page or popup (covers Video Popup)
+- [x] Map: OpenStreetMap or Google, no API key, editor address search, grayscale, click-to-load consent
+- [x] Social Share: plain links for 9 networks + email, copy link and the device share menu
+- [x] (Counter was done in Phase 1)
+
+**Options added to existing blocks**
+- [x] Animation: "Reveal word by word" for headings and paragraphs (covers Animated Text)
+- [x] Cover/Group: YouTube, Vimeo or file background video (loads after the page; off on phones by default; never with reduced motion)
+- [x] List styles: check marks, arrows, no bullets
+
+**Patterns** (core blocks + theme styles, so they cost nothing extra)
+- [x] Section title (covers Heading/Title), Slogan with buttons, Pricing table, Team members, Fancy boxes, Media boxes, Split content
+- [x] Plugin patterns: Feature grid with icon boxes, Statistics row
+
+**Integrations**
+- [x] Contact Form 7: its CSS/JS load only on pages with a form; Featherlite form styling
+- [x] `[year]`, `[email]` (spam-protected), `[tel]` shortcodes, also in template parts such as the footer
+
+**Fixes found along the way**
+- [x] Parent `style.css` now loads correctly when a child theme is active
+- [x] Authors (without full HTML rights) can save icons: safe SVG drawing tags are allowed in post content
+
+**Covered by core instead**: Menu element (core Navigation block, vertical layout).
+
+**Notes**
+- Video thumbnails: without a custom cover image, YouTube's thumbnail loads from YouTube's image server (setting per block)
+- Background videos contact YouTube/Vimeo when they load; a consent integration can come with Phase 7 (cookie notice)
 
 ## Phase 4: Media, sliders and lightbox
 
