@@ -186,7 +186,7 @@ function featherlite_blocks_render_gallery( $html, $block ) {
 		foreach ( $styles as $k => $v ) {
 			$css .= $k . ':' . $v . ';';
 		}
-		$p->set_attribute( 'style', rtrim( (string) $p->get_attribute( 'style' ), ';' ) . ';' . $css );
+		featherlite_blocks_append_style( $p, $css );
 	}
 
 	$lightbox = ! empty( $g['lightbox'] );
@@ -270,7 +270,7 @@ function featherlite_blocks_render_query_carousel( $html, $block ) {
 	foreach ( explode( ' ', $s['class'] . ' fl-query-carousel' ) as $class ) {
 		$p->add_class( $class );
 	}
-	$p->set_attribute( 'style', rtrim( (string) $p->get_attribute( 'style' ), ';' ) . ';' . $s['style'] );
+	featherlite_blocks_append_style( $p, $s['style'] );
 	$p->set_attribute( 'data-fl-slider', $s['data'] );
 
 	if ( $p->next_tag( array( 'class_name' => 'wp-block-post-template' ) ) ) {

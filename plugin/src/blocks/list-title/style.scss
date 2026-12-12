@@ -1,0 +1,112 @@
+.wp-block-featherlite-list-title {
+	font-size: var(--wp--preset--font-size--xx-large, clamp(1.75rem, 4vw, 3rem));
+}
+
+.fl-list-title__list {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fl-list-title__item {
+	border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+	transition: opacity 0.3s ease;
+}
+
+.fl-list-title__link {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: baseline;
+	gap: 0.6em;
+	padding-block: 0.45em;
+	color: inherit;
+	text-decoration: none;
+}
+
+.fl-list-title__num {
+	flex: none;
+	min-width: 2.2em;
+	font-size: 0.4em;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.55;
+}
+
+.fl-list-title__title {
+	flex: 1;
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	font-weight: 700;
+	line-height: 1.15;
+	transition: transform 0.35s ease;
+}
+
+.fl-list-title__meta {
+	flex: none;
+	font-size: 0.35em;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	opacity: 0.65;
+}
+
+/* Dim the others while one is hovered or focused. */
+.fl-list-title__list:has(.fl-list-title__link:is(:hover, :focus-visible)) .fl-list-title__item:not(:has(.fl-list-title__link:is(:hover, :focus-visible))) {
+	opacity: 0.35;
+}
+
+.fl-list-title__link:is(:hover, :focus-visible) .fl-list-title__title {
+	transform: translateX(0.25em);
+}
+
+/* Hover image. */
+.fl-list-title__img {
+	position: absolute;
+	z-index: 1;
+	width: clamp(12rem, 22vw, 20rem);
+	height: auto;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--wp--custom--radius--medium, 12px);
+	object-fit: cover;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.is-image-side .fl-list-title__item {
+	position: relative;
+}
+
+.is-image-side .fl-list-title__img {
+	top: 50%;
+	right: 12%;
+	transform: translateY(-50%) scale(0.92) rotate(-3deg);
+}
+
+.is-image-follow .fl-list-title__img {
+	top: var(--fl-y, 50%);
+	left: var(--fl-x, 60%);
+	transform: translate(-50%, -50%) scale(0.85);
+	transition: opacity 0.3s ease, transform 0.35s ease, top 0.15s linear, left 0.15s linear;
+}
+
+.fl-list-title__item:has(.fl-list-title__link:is(:hover, :focus-visible)) .fl-list-title__img {
+	opacity: 1;
+}
+
+.is-image-side .fl-list-title__item:has(.fl-list-title__link:is(:hover, :focus-visible)) .fl-list-title__img {
+	transform: translateY(-50%) scale(1) rotate(-3deg);
+}
+
+.is-image-follow .fl-list-title__item:has(.fl-list-title__link:is(:hover, :focus-visible)) .fl-list-title__img {
+	transform: translate(-50%, -50%) scale(1);
+}
+
+@media (hover: none), (max-width: 767px) {
+	.fl-list-title__img { display: none; }
+	.fl-list-title__meta { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fl-list-title__title,
+	.fl-list-title__img { transition: opacity 0.2s ease; }
+}

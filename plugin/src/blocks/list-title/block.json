@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/list-title",
+	"version": "0.1.0",
+	"title": "List Title",
+	"category": "featherlite",
+	"icon": "editor-ol",
+	"description": "A list of large post or project titles; hovering one shows its image beside it or following the cursor.",
+	"keywords": [ "posts", "portfolio", "projects", "hover", "titles", "list" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"postType": { "type": "string", "default": "post" },
+		"category": { "type": "number", "default": 0 },
+		"count": { "type": "number", "default": 6 },
+		"orderBy": { "type": "string", "default": "date" },
+		"showNumber": { "type": "boolean", "default": true },
+		"meta": { "type": "string", "default": "category" },
+		"image": { "type": "string", "default": "follow" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

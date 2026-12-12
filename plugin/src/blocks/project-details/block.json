@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/project-details",
+	"version": "0.1.0",
+	"title": "Project Details",
+	"category": "featherlite",
+	"icon": "index-card",
+	"description": "Client, date, link, categories and fields of a portfolio project. Empty details are left out.",
+	"keywords": [ "portfolio", "project", "client", "details", "meta" ],
+	"textdomain": "featherlite-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showCategories": { "type": "boolean", "default": true },
+		"showFields": { "type": "boolean", "default": true },
+		"layout": { "type": "string", "default": "list" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

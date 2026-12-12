@@ -1,0 +1,35 @@
+.wp-block-featherlite-project-details {
+	margin-block: 0;
+	padding: 0;
+
+	dt {
+		font-size: 0.8em;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		opacity: 0.6;
+	}
+
+	dd {
+		margin: 0.15rem 0 0;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	&.is-layout-list .fl-project-details__row {
+		padding-block: 0.85rem;
+		border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+
+		&:first-child {
+			padding-top: 0;
+		}
+	}
+
+	&.is-layout-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem 3rem;
+	}
+}

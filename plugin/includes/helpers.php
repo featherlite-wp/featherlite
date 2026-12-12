@@ -185,3 +185,14 @@ function featherlite_blocks_parse_video( $url, $params = array() ) {
 
 	return null;
 }
+
+/**
+ * Add declarations to the current tag's style attribute.
+ *
+ * @param WP_HTML_Tag_Processor $p   Processor positioned on a tag.
+ * @param string                $css Declarations, for example "--x:1;".
+ */
+function featherlite_blocks_append_style( $p, $css ) {
+	$existing = rtrim( trim( (string) $p->get_attribute( 'style' ) ), ';' );
+	$p->set_attribute( 'style', ( '' !== $existing ? $existing . ';' : '' ) . $css );
+}

@@ -6,6 +6,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { addFilter } from '@wordpress/hooks';
+import { useSelect } from '@wordpress/data';
 import { getBlockType } from '@wordpress/blocks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { InspectorControls, useSettings } from '@wordpress/block-editor';
@@ -20,6 +21,7 @@ import {
 	__experimentalNumberControl as NumberControl,
 } from '@wordpress/components';
 
+import './content-types';
 import './editor.scss';
 import '../shared/icon-picker.scss';
 
@@ -43,7 +45,7 @@ const EXTRA_ATTRIBUTES = {
 	'core/column': { flColumn: { type: 'object' } },
 	'core/columns': { flReverseMobile: { type: 'boolean' } },
 	'core/gallery': { flGallery: { type: 'object' } },
-	'core/query': { flCarousel: { type: 'object' } },
+	'core/query': { flCarousel: { type: 'object' }, flQuery: { type: 'object' } },
 };
 
 const supportsExtensions = ( settings ) =>
@@ -611,6 +613,173 @@ const QueryCarouselPanel = ( { attributes, setAttributes } ) => {
 	);
 };
 
+
+const QueryPanel = ( { attributes, setAttributes } ) => {
+	const [ q, update ] = useUpdater( attributes, setAttributes, 'flQuery' );
+	const postType = attributes.query?.postType || 'post';
+	const inherit = !! attributes.query?.inherit;
+	const carousel = !! attributes.flCarousel?.enabled;
+	const taxonomies = useSelect(
+		( select ) => ( select( 'core' ).getTaxonomies( { type: postType, per_page: -1 } ) || [] ).filter( ( t ) => t.visibility?.publicly_queryable !== false || t.slug.startsWith( 'fl_' ) ),
+		[ postType ]
+	);
+	const taxOptions = [
+		{ label: __( 'Automatic', 'featherlite-blocks' ), value: '' },
+		...taxonomies.map( ( t ) => ( { label: t.name, value: t.slug } ) ),
+	];
+	return (
+		<>
+			<PanelBody title={ __( 'Card style and columns', 'featherlite-blocks' ) } initialOpen={ false }>
+				<SelectControl
+					label={ __( 'Card style', 'featherlite-blocks' ) }
+					value={ q.card || '' }
+					options={ [
+						{ label: __( 'None (as designed)', 'featherlite-blocks' ), value: '' },
+						{ label: __( 'Card with border', 'featherlite-blocks' ), value: 'card' },
+						{ label: __( 'Text over image', 'featherlite-blocks' ), value: 'overlay' },
+						{ label: __( 'Text over image on hover', 'featherlite-blocks' ), value: 'overlay-hover' },
+						{ label: __( 'List, image beside text', 'featherlite-blocks' ), value: 'list' },
+					] }
+					help={ __( 'Works with the Featured Image, Title, Date, Excerpt and Terms blocks inside Post Template. With a card style the whole card links to the post.', 'featherlite-blocks' ) }
+					onChange={ ( v ) => update( { card: v } ) }
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+				/>
+				<SelectControl
+					label={ __( 'Hover effect', 'featherlite-blocks' ) }
+					value={ q.hover || '' }
+					options={ [
+						{ label: __( 'None', 'featherlite-blocks' ), value: '' },
+						{ label: __( 'Zoom image', 'featherlite-blocks' ), value: 'zoom' },
+						{ label: __( 'Grayscale to colour', 'featherlite-blocks' ), value: 'grayscale' },
+						{ label: __( 'Lift', 'featherlite-blocks' ), value: 'lift' },
+					] }
+					onChange={ ( v ) => update( { hover: v } ) }
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+				/>
+				{ ! carousel && (
+					<>
+						<p className="components-base-control__help">
+							{ __( 'For a grid, choose the Grid layout on Post Template; its column count is used on desktop.', 'featherlite-blocks' ) }
+						</p>
+						<RangeControl
+							label={ __( 'Columns on tablet', 'featherlite-blocks' ) }
+							value={ q.colsTablet }
+							allowReset
+							min={ 1 }
+							max={ 6 }
+							onChange={ ( v ) => update( { colsTablet: v } ) }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						<RangeControl
+							label={ __( 'Columns on mobile', 'featherlite-blocks' ) }
+							value={ q.colsMobile }
+							allowReset
+							min={ 1 }
+							max={ 4 }
+							onChange={ ( v ) => update( { colsMobile: v } ) }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						<ToggleControl
+							label={ __( 'Masonry', 'featherlite-blocks' ) }
+							help={ __( 'Items keep their own height and stack in columns (read top to bottom).', 'featherlite-blocks' ) }
+							checked={ !! q.masonry }
+							onChange={ ( v ) => update( { masonry: v } ) }
+							__nextHasNoMarginBottom
+						/>
+					</>
+				) }
+			</PanelBody>
+			{ ! carousel && (
+				<PanelBody title={ __( 'Filter and load more', 'featherlite-blocks' ) } initialOpen={ false }>
+					{ ! inherit ? (
+						<>
+							<ToggleControl
+								label={ __( 'Category filter', 'featherlite-blocks' ) }
+								help={ __( 'Links above the posts; results change without reloading the page.', 'featherlite-blocks' ) }
+								checked={ !! q.filter }
+								onChange={ ( v ) => update( { filter: v } ) }
+								__nextHasNoMarginBottom
+							/>
+							{ q.filter && (
+								<>
+									<SelectControl
+										label={ __( 'Filter by', 'featherlite-blocks' ) }
+										value={ q.filterTax || '' }
+										options={ taxOptions }
+										onChange={ ( v ) => update( { filterTax: v } ) }
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+									<SelectControl
+										label={ __( 'Filter style', 'featherlite-blocks' ) }
+										value={ q.filterStyle || 'buttons' }
+										options={ [
+											{ label: __( 'Buttons', 'featherlite-blocks' ), value: 'buttons' },
+											{ label: __( 'Pills', 'featherlite-blocks' ), value: 'pills' },
+											{ label: __( 'Underline', 'featherlite-blocks' ), value: 'underline' },
+										] }
+										onChange={ ( v ) => update( { filterStyle: v } ) }
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+									<TextControl
+										label={ __( '"All" label', 'featherlite-blocks' ) }
+										placeholder={ __( 'All', 'featherlite-blocks' ) }
+										value={ q.filterAll || '' }
+										onChange={ ( v ) => update( { filterAll: v } ) }
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+								</>
+							) }
+						</>
+					) : (
+						<p className="components-base-control__help">
+							{ __( 'The filter is for custom queries. This one follows the page (archive, search), so visitors use category links instead.', 'featherlite-blocks' ) }
+						</p>
+					) }
+					<SelectControl
+						label={ __( 'More posts', 'featherlite-blocks' ) }
+						value={ q.loadMore || '' }
+						options={ [
+							{ label: __( 'Pagination links', 'featherlite-blocks' ), value: '' },
+							{ label: __( 'Load more button', 'featherlite-blocks' ), value: 'button' },
+							{ label: __( 'Load on scroll (infinite)', 'featherlite-blocks' ), value: 'scroll' },
+						] }
+						help={ q.loadMore ? __( 'Keep a Pagination block inside the query: it supplies the next page and stays as the fallback.', 'featherlite-blocks' ) : undefined }
+						onChange={ ( v ) => update( { loadMore: v } ) }
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+					{ q.loadMore && (
+						<TextControl
+							label={ __( 'Button text', 'featherlite-blocks' ) }
+							placeholder={ __( 'Load more', 'featherlite-blocks' ) }
+							value={ q.loadMoreLabel || '' }
+							onChange={ ( v ) => update( { loadMoreLabel: v } ) }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+					) }
+				</PanelBody>
+			) }
+			<PanelBody title={ __( 'Related posts', 'featherlite-blocks' ) } initialOpen={ !! q.related }>
+				<ToggleControl
+					label={ __( 'Show related posts', 'featherlite-blocks' ) }
+					help={ __( 'On a single post or project: shows items that share a category with it, and leaves it out.', 'featherlite-blocks' ) }
+					checked={ !! q.related }
+					onChange={ ( v ) => update( { related: v } ) }
+					__nextHasNoMarginBottom
+				/>
+			</PanelBody>
+		</>
+	);
+};
+
 /* 2. Controls */
 const withControls = createHigherOrderComponent(
 	( BlockEdit ) => ( props ) => {
@@ -627,6 +796,7 @@ const withControls = createHigherOrderComponent(
 					{ name === 'core/columns' && <ColumnsPanel { ...props } /> }
 					{ name === 'core/gallery' && <GalleryPanel { ...props } /> }
 					{ name === 'core/query' && <QueryCarouselPanel { ...props } /> }
+					{ name === 'core/query' && <QueryPanel { ...props } /> }
 					<AnimationPanel { ...props } />
 					<VisibilityPanel { ...props } />
 				</InspectorControls>
@@ -640,6 +810,13 @@ addFilter( 'editor.BlockEdit', 'featherlite/extensions/controls', withControls )
 /* 3. Editor hints: outline blocks that are hidden on some device. */
 const withHints = createHigherOrderComponent(
 	( BlockListBlock ) => ( props ) => {
+		const fq = props.name === 'core/query' ? props.attributes?.flQuery : null;
+		if ( fq && ( fq.card || fq.hover ) ) {
+			props = {
+				...props,
+				className: [ props.className, 'fl-query', fq.card && `fl-cards--${ fq.card }`, fq.hover && `fl-query-hover-${ fq.hover }` ].filter( Boolean ).join( ' ' ),
+			};
+		}
 		const hide = props.attributes?.flHide;
 		if ( ! hide ) {
 			return <BlockListBlock { ...props } />;
