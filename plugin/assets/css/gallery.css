@@ -44,7 +44,6 @@
 
 .wp-block-gallery.fl-gallery--masonry > figure.wp-block-image img {
 	height: auto !important;
-	aspect-ratio: auto !important;
 }
 
 /* Carousel and slider: images share one shape. */
@@ -66,6 +65,15 @@
 	height: auto !important;
 	aspect-ratio: var(--fl-ratio, 4/3);
 	object-fit: cover;
+}
+
+/* "Auto" shape: each image keeps its own ratio, set inline. */
+.fl-gallery-slider--natural .wp-block-gallery > figure.wp-block-image img {
+	object-fit: contain;
+}
+
+.fl-gallery-slider--natural .fl-slider__track {
+	align-items: center;
 }
 
 .fl-gallery-slider--slider .wp-block-gallery > figure.wp-block-image figcaption {

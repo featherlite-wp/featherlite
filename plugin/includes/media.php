@@ -198,7 +198,8 @@ function featherlite_blocks_render_gallery( $html, $block ) {
 		if ( $lightbox ) {
 			$p->set_attribute( 'data-fl-lightbox', wp_json_encode( featherlite_blocks_lightbox_l10n() ) );
 		}
-		return $p->get_updated_html();
+		$html = $p->get_updated_html();
+		return 'masonry' === $layout ? featherlite_blocks_natural_ratios( $html ) : $html;
 	}
 
 	// Carousel / slider: the gallery becomes the slider track inside a wrapper
@@ -234,13 +235,16 @@ function featherlite_blocks_render_gallery( $html, $block ) {
 	$s     = featherlite_blocks_slider_settings( $opts, $is_slider ? 1 : $columns );
 	$ratio = $g['ratio'] ?? ( $is_slider ? '16/9' : '4/3' );
 	$ratio = 'auto' === $ratio ? 'auto' : ( in_array( $ratio, $ratios, true ) ? $ratio : '4/3' );
+	if ( 'auto' === $ratio ) {
+		$html = featherlite_blocks_natural_ratios( $html );
+	}
 
 	return sprintf(
 		'<div class="%1$s fl-gallery-slider fl-gallery-slider--%2$s%3$s" style="%4$s" data-fl-slider="%5$s"%6$s>%7$s%8$s</div>',
 		esc_attr( $s['class'] ),
 		esc_attr( $layout ),
-		esc_attr( $align ),
-		esc_attr( $s['style'] . '--fl-ratio:' . $ratio . ';' ),
+		esc_attr( $align . ( 'auto' === $ratio ? ' fl-gallery-slider--natural' : '' ) ),
+		esc_attr( $s['style'] . ( 'auto' === $ratio ? '' : '--fl-ratio:' . $ratio . ';' ) ),
 		esc_attr( $s['data'] ),
 		$lightbox ? ' data-fl-lightbox="' . esc_attr( wp_json_encode( featherlite_blocks_lightbox_l10n() ) ) . '"' : '',
 		$html,
@@ -248,6 +252,39 @@ function featherlite_blocks_render_gallery( $html, $block ) {
 	);
 }
 add_filter( 'render_block_core/gallery', 'featherlite_blocks_render_gallery', 10, 2 );
+
+/**
+ * Give each gallery image its own shape as an inline aspect-ratio.
+ *
+ * Images that keep their natural shape (masonry, carousels set to "auto")
+ * cannot rely on CSS `aspect-ratio: auto`: lazy images with sizes="auto"
+ * get size containment from the browser, so without a ratio they fall back
+ * to WordPress's 3000x1500 placeholder size. The width and height
+ * attributes are only added later (the_content), so read the shape from
+ * the attachment instead.
+ *
+ * @param string $html Gallery markup.
+ * @return string
+ */
+function featherlite_blocks_natural_ratios( $html ) {
+	$p = new WP_HTML_Tag_Processor( $html );
+	while ( $p->next_tag( 'img' ) ) {
+		$w = (int) $p->get_attribute( 'width' );
+		$h = (int) $p->get_attribute( 'height' );
+		if ( ( ! $w || ! $h ) && preg_match( '/\bwp-image-(\d+)\b/', (string) $p->get_attribute( 'class' ), $m ) ) {
+			$size = wp_image_src_get_dimensions( (string) $p->get_attribute( 'src' ), wp_get_attachment_metadata( (int) $m[1] ), (int) $m[1] );
+			if ( $size ) {
+				list( $w, $h ) = $size;
+			}
+		}
+		if ( $w > 0 && $h > 0 ) {
+			$style = preg_replace( '/(^|;)\s*aspect-ratio\s*:[^;]*/i', '$1', (string) $p->get_attribute( 'style' ) );
+			$style = trim( (string) $style, "; \t" );
+			$p->set_attribute( 'style', ( $style ? $style . ';' : '' ) . 'aspect-ratio:' . $w . '/' . $h );
+		}
+	}
+	return $p->get_updated_html();
+}
 
 /**
  * Query Loop: show the posts as a carousel.
