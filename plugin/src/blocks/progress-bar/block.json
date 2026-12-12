@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/progress-bar",
+	"version": "0.1.0",
+	"title": "Progress Bar",
+	"category": "featherlite",
+	"icon": "chart-bar",
+	"description": "A labelled bar that fills to a percentage when it scrolls into view.",
+	"keywords": [ "skill", "bar", "percentage", "progress" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"value": { "type": "number", "default": 75 },
+		"showValue": { "type": "boolean", "default": true },
+		"height": { "type": "number", "default": 8 },
+		"barColor": { "type": "string", "default": "" },
+		"trackColor": { "type": "string", "default": "" },
+		"rounded": { "type": "boolean", "default": true },
+		"striped": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "text": true },
+		"spacing": { "margin": true },
+		"typography": { "fontSize": true }
+	},
+	"example": { "attributes": { "label": "Design", "value": 85 } },
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

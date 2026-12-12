@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/tabs",
+	"version": "0.1.0",
+	"title": "Tabs",
+	"category": "featherlite",
+	"icon": "index-card",
+	"description": "Content split into tabs. Keyboard accessible, and the browser's find-in-page opens the right tab.",
+	"keywords": [ "tabs", "tabbed", "panels", "toggle" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"orientation": { "type": "string", "default": "horizontal" },
+		"tabStyle": { "type": "string", "default": "underline" },
+		"justify": { "type": "string", "default": "left" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "margin": true, "padding": true, "blockGap": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

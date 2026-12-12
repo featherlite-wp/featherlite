@@ -1,0 +1,134 @@
+.wp-block-featherlite-tabs {
+	--fl-tab-accent: var(--wp--preset--color--primary, #2f55e4);
+	--fl-tab-line: var(--wp--preset--color--border, #dfe2e7);
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		margin-bottom: var(--wp--style--block-gap, 1.5rem);
+	}
+
+	&.is-justify-center &__list {
+		justify-content: center;
+	}
+
+	&.is-justify-right &__list {
+		justify-content: flex-end;
+	}
+
+	&.is-justify-space-between &__list > [role="tab"] {
+		flex: 1;
+	}
+
+	&__tab {
+		padding: 0.6em 1.1em;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+		opacity: 0.7;
+		transition: opacity 0.2s, color 0.2s, background-color 0.2s, border-color 0.2s;
+
+		&:hover,
+		&[aria-selected="true"] {
+			opacity: 1;
+		}
+	}
+
+	// Underline.
+	&.is-style-tabs-underline &__list {
+		gap: 0;
+		border-bottom: 1px solid var(--fl-tab-line);
+	}
+
+	&.is-style-tabs-underline &__tab {
+		margin-bottom: -1px;
+		border-bottom: 2px solid transparent;
+
+		&[aria-selected="true"] {
+			border-color: var(--fl-tab-accent);
+			color: var(--fl-tab-accent);
+		}
+	}
+
+	// Pills.
+	&.is-style-tabs-pills &__tab {
+		border-radius: 999px;
+
+		&[aria-selected="true"] {
+			background: var(--fl-tab-accent);
+			color: var(--wp--preset--color--base, #fff);
+		}
+	}
+
+	// Boxed.
+	&.is-style-tabs-boxed &__list {
+		gap: 0;
+		margin-bottom: 0;
+		border-bottom: 1px solid var(--fl-tab-line);
+	}
+
+	&.is-style-tabs-boxed &__tab {
+		margin-bottom: -1px;
+		border: 1px solid transparent;
+		border-radius: 6px 6px 0 0;
+
+		&[aria-selected="true"] {
+			border-color: var(--fl-tab-line);
+			border-bottom-color: var(--wp--preset--color--base, #fff);
+			background: var(--wp--preset--color--base, #fff);
+		}
+	}
+
+	&.is-style-tabs-boxed &__panels {
+		padding: var(--wp--preset--spacing--40, 1.5rem);
+		border: 1px solid var(--fl-tab-line);
+		border-top: 0;
+	}
+
+	// Vertical: tabs beside the panels from tablet width up.
+	@media (min-width: 768px) {
+		&.is-vertical {
+			display: grid;
+			grid-template-columns: minmax(10rem, max-content) 1fr;
+			gap: var(--wp--style--block-gap, 2rem);
+		}
+
+		&.is-vertical &__list {
+			flex-direction: column;
+			flex-wrap: nowrap;
+			margin-bottom: 0;
+			border-bottom: 0;
+		}
+
+		&.is-vertical &__tab {
+			text-align: start;
+		}
+
+		&.is-vertical.is-style-tabs-underline &__list {
+			border-inline-end: 1px solid var(--fl-tab-line);
+		}
+
+		&.is-vertical.is-style-tabs-underline &__tab {
+			margin: 0 -1px 0 0;
+			border-bottom: 0;
+			border-inline-end: 2px solid transparent;
+
+			&[aria-selected="true"] {
+				border-inline-end-color: var(--fl-tab-accent);
+			}
+		}
+	}
+
+	[role="tabpanel"]:focus-visible {
+		outline: 2px solid var(--fl-tab-accent);
+		outline-offset: 4px;
+	}
+
+	[role="tabpanel"] > :first-child {
+		margin-top: 0;
+	}
+}

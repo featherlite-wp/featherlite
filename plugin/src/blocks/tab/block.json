@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/tab",
+	"version": "0.1.0",
+	"title": "Tab",
+	"category": "featherlite",
+	"icon": "index-card",
+	"description": "One tab and its content.",
+	"parent": [ "featherlite/tabs" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"title": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"spacing": { "padding": true, "blockGap": true },
+		"color": { "text": true, "background": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

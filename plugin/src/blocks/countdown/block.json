@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/countdown",
+	"version": "0.1.0",
+	"title": "Countdown",
+	"category": "featherlite",
+	"icon": "clock",
+	"description": "Counts down to a date and time, then shows a message.",
+	"keywords": [ "timer", "launch", "event", "sale", "clock" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"date": { "type": "string", "default": "" },
+		"showDays": { "type": "boolean", "default": true },
+		"showHours": { "type": "boolean", "default": true },
+		"showMinutes": { "type": "boolean", "default": true },
+		"showSeconds": { "type": "boolean", "default": true },
+		"showLabels": { "type": "boolean", "default": true },
+		"boxed": { "type": "boolean", "default": true },
+		"justify": { "type": "string", "default": "left" },
+		"expiredMessage": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true, "padding": true, "blockGap": true },
+		"typography": { "fontSize": true, "__experimentalFontFamily": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
