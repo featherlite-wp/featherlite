@@ -239,6 +239,14 @@ Featherlite is two pieces that live in this repo:
 - Plugin Check still warns about `post__not_in` in the related-posts query; it is limited to a few IDs and is fine
 - Outline buttons now turn light on dark Cover blocks, and content starts at the very top under a transparent header
 
+## After 0.1.0
+
+**Child theme starter** (`child/`)
+- [x] Starter child theme: brand colours, body and heading fonts and content widths in `theme.json`; empty templates, parts and patterns folders that override the parent's files
+- [x] Per-block CSS in the child (`assets/css/blocks/core-button.css`) loads only with that block, after the parent's; child `style.css` loads only when it has rules
+- [x] `bin/new-child.sh "Client Name"` makes a renamed copy (name, slug, text domain, PHP prefix) and a zip
+- [x] Starter included in releases as `featherlite-child.zip` (from the next release)
+
 ## Not planned (for now)
 
 WooCommerce support (future), Revolution Slider, Elementor/WPBakery support, page transitions and splash intro, cookie-consent system (use a dedicated plugin; our embeds respect it)

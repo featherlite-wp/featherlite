@@ -23,6 +23,7 @@ A lightweight WordPress block theme. Each page loads only the CSS and JavaScript
 |---|---|
 | `theme/` | `wp-content/themes/featherlite` |
 | `plugin/` | `wp-content/plugins/featherlite-blocks` (Featherlite Blocks) |
+| `child/` | Child theme starter for client sites |
 
 See [ROADMAP.md](ROADMAP.md) for what is built and what is next.
 
@@ -41,7 +42,15 @@ docker compose run --rm cli wp plugin activate featherlite-blocks
 
 ## Installing on a site
 
-Download `featherlite.zip` and `featherlite-blocks.zip` from the [latest release](https://github.com/featherlite-wp/featherlite/releases/latest) and upload them in Appearance › Themes and Plugins › Add New. Use a child theme for client work.
+Download `featherlite.zip` and `featherlite-blocks.zip` from the [latest release](https://github.com/featherlite-wp/featherlite/releases/latest) and upload them in Appearance › Themes and Plugins › Add New.
+
+For client work, install a child theme too and activate that:
+
+```sh
+bin/new-child.sh "Acme Studio"     # dist/acme-studio/ and dist/acme-studio.zip
+```
+
+The script sets the theme name, slug, text domain and PHP prefix. Brand colours and fonts go in the child's `theme.json`; its [README](child/README.md) explains where everything else goes. Parent updates never touch the child.
 
 Sites installed from these zips get new releases in Dashboard › Updates like any other theme or plugin, and the auto-update toggle works. To switch this off:
 

@@ -20,9 +20,9 @@ jobs:
       - name: PHP syntax (PHP 7.4, the minimum)
         shell: bash
         run: |
-          find theme plugin -name '*.php' -not -path '*/node_modules/*' -print0 \
+          find theme plugin child -name '*.php' -not -path '*/node_modules/*' -print0 \
             | xargs -0 -n1 php -l | grep -v '^No syntax errors detected' || true
-          test "$(find theme plugin -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 php -l 2>&1 | grep -c -v '^No syntax errors detected')" -eq 0
+          test "$(find theme plugin child -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 php -l 2>&1 | grep -c -v '^No syntax errors detected')" -eq 0
 
       - uses: actions/setup-node@v4
         with:

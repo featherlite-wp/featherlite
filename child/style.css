@@ -1,0 +1,17 @@
+/*
+Theme Name:   Featherlite Child
+Description:  Client theme built on Featherlite.
+Template:     featherlite
+Version:      1.0.0
+Requires at least: 6.6
+Requires PHP: 7.4
+License:      GNU General Public License v2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:  featherlite-child
+*/
+
+/*
+ * Site-wide rules that theme.json cannot express. Keep this short: CSS for
+ * one block goes in assets/css/blocks/<namespace>-<block>.css instead, so it
+ * loads only on pages that use that block.
+ */

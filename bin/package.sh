@@ -3,6 +3,7 @@
 #
 #   dist/featherlite.zip              theme, with GitHub updates
 #   dist/featherlite-blocks.zip       plugin, with GitHub updates
+#   dist/featherlite-child.zip        child theme starter
 #   dist/wporg/featherlite.zip        theme for WordPress.org (no updater)
 #   dist/wporg/featherlite-blocks.zip plugin for WordPress.org (no updater)
 #
@@ -31,12 +32,18 @@ rsync -a --delete \
 	--exclude='.gitignore' --exclude='.DS_Store' --exclude='*.map' \
 	"$root/plugin/" "$dist/stage/featherlite-blocks/"
 
+# Child theme starter (bin/new-child.sh makes a renamed copy per client).
+rsync -a --delete --exclude='.gitkeep' --exclude='.DS_Store' \
+	"$root/child/" "$dist/stage/featherlite-child/"
+cp "$root/theme/screenshot.png" "$dist/stage/featherlite-child/screenshot.png"
+
 cp "$root/LICENSE" "$dist/stage/featherlite/LICENSE"
 cp "$root/LICENSE" "$dist/stage/featherlite-blocks/LICENSE"
 
 cd "$dist/stage"
 zip -qr -X "$dist/featherlite.zip" featherlite
 zip -qr -X "$dist/featherlite-blocks.zip" featherlite-blocks
+zip -qr -X "$dist/featherlite-child.zip" featherlite-child
 
 # WordPress.org: no self-updater (themes and plugins there update from WordPress.org).
 rm featherlite/inc/updater.php featherlite-blocks/includes/updater.php

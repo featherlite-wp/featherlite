@@ -1,0 +1,87 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1240px"
+		},
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base 2",
+					"color": "#f4f5f7"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#14171c"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast 2",
+					"color": "#4b5361"
+				},
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#2f55e4"
+				},
+				{
+					"slug": "primary-dark",
+					"name": "Primary dark",
+					"color": "#1d3bb0"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#ff6f59"
+				},
+				{
+					"slug": "border",
+					"name": "Border",
+					"color": "#dfe2e7"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "System sans-serif",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+				},
+				{
+					"slug": "heading",
+					"name": "Headings",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+				},
+				{
+					"slug": "serif",
+					"name": "System serif",
+					"fontFamily": "Georgia, \"Times New Roman\", serif"
+				},
+				{
+					"slug": "mono",
+					"name": "Monospace",
+					"fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading)"
+				}
+			}
+		}
+	}
+}

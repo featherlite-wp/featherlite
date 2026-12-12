@@ -44,5 +44,5 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             --title "Featherlite ${GITHUB_REF_NAME#v}" \
             --generate-notes \
-            dist/featherlite.zip dist/featherlite-blocks.zip \
+            dist/featherlite.zip dist/featherlite-blocks.zip dist/featherlite-child.zip \
             dist/featherlite-wporg.zip dist/featherlite-blocks-wporg.zip
