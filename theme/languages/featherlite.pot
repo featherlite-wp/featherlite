@@ -1,0 +1,1200 @@
+# Copyright (C) 2026 Featherlite contributors
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Featherlite 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/featherlite\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T13:18:43+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: featherlite\n"
+
+#. Theme Name of the theme
+#: style.css
+#: functions.php:77
+msgid "Featherlite"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/featherlite-wp/featherlite"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A lightweight block theme. Each page loads only the CSS and JavaScript its blocks use. Pair it with the Featherlite Blocks plugin for sliders, galleries, counters, portfolios and more."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Featherlite contributors"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://github.com/featherlite-wp"
+msgstr ""
+
+#: functions.php:78
+msgid "Ready-made sections from the Featherlite theme."
+msgstr ""
+
+#: functions.php:84
+msgid "Sidebar and footer widgets"
+msgstr ""
+
+#: functions.php:85
+msgid "Small blocks for sidebars and footer columns."
+msgstr ""
+
+#: functions.php:101
+msgid "Landscape (3:2)"
+msgstr ""
+
+#: functions.php:102
+msgid "Portrait (4:5)"
+msgstr ""
+
+#: functions.php:103
+msgid "Square"
+msgstr ""
+
+#: functions.php:104
+msgid "Wide (16:9)"
+msgstr ""
+
+#: inc/block-styles.php:27
+msgid "Lead"
+msgstr ""
+
+#: inc/block-styles.php:28
+msgid "Subtitle"
+msgstr ""
+
+#: inc/block-styles.php:29
+msgid "Small print"
+msgstr ""
+
+#: inc/block-styles.php:30
+msgid "Boxed drop cap"
+msgstr ""
+
+#: inc/block-styles.php:33
+msgid "Line before"
+msgstr ""
+
+#: inc/block-styles.php:34
+msgid "Line under"
+msgstr ""
+
+#: inc/block-styles.php:37
+msgid "Callout"
+msgstr ""
+
+#: inc/block-styles.php:38
+#: inc/block-styles.php:61
+msgid "Card"
+msgstr ""
+
+#: inc/block-styles.php:39
+msgid "Reveal footer"
+msgstr ""
+
+#: inc/block-styles.php:42
+msgid "Check marks"
+msgstr ""
+
+#: inc/block-styles.php:43
+msgid "Arrows"
+msgstr ""
+
+#: inc/block-styles.php:44
+msgid "No bullets"
+msgstr ""
+
+#: inc/block-styles.php:47
+msgid "Large"
+msgstr ""
+
+#: inc/block-styles.php:50
+msgid "Underline"
+msgstr ""
+
+#: inc/block-styles.php:51
+msgid "Text with arrow"
+msgstr ""
+
+#: inc/block-styles.php:52
+msgid "Scroll-down arrow"
+msgstr ""
+
+#: inc/block-styles.php:55
+msgid "Double"
+msgstr ""
+
+#: inc/block-styles.php:56
+msgid "Dashed"
+msgstr ""
+
+#: inc/block-styles.php:57
+msgid "Short accent"
+msgstr ""
+
+#: inc/block-styles.php:60
+msgid "Accordion"
+msgstr ""
+
+#: inc/block-styles.php:64
+msgid "Zoom on hover"
+msgstr ""
+
+#: inc/block-styles.php:65
+msgid "Grayscale to colour"
+msgstr ""
+
+#: inc/block-styles.php:66
+msgid "Caption on image"
+msgstr ""
+
+#: inc/block-styles.php:69
+msgid "Overlapping card"
+msgstr ""
+
+#: inc/block-styles.php:72
+msgid "Pills"
+msgstr ""
+
+#: inc/block-styles.php:75
+msgid "Underline on hover"
+msgstr ""
+
+#: inc/block-styles.php:76
+msgid "Line through on hover"
+msgstr ""
+
+#: inc/block-styles.php:77
+msgid "Pill on hover"
+msgstr ""
+
+#: inc/block-styles.php:80
+msgid "Author box"
+msgstr ""
+
+#: patterns/404.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr ""
+
+#: patterns/404.php
+msgctxt "Pattern description"
+msgid "A large 404 message with a search field and a link home."
+msgstr ""
+
+#: patterns/404.php:20
+msgid "Page not found"
+msgstr ""
+
+#: patterns/404.php:24
+msgid "The page you are looking for does not exist or has moved. Try a search, or start again from the home page."
+msgstr ""
+
+#: patterns/404.php:27
+#: patterns/part-sidebar.php:12
+#: patterns/search-form.php:12
+msgid "Search"
+msgstr ""
+
+#: patterns/404.php:31
+msgid "Back to home"
+msgstr ""
+
+#: patterns/coming-soon.php
+msgctxt "Pattern title"
+msgid "Coming soon page"
+msgstr ""
+
+#: patterns/coming-soon.php
+msgctxt "Pattern description"
+msgid "A full-screen page for coming soon or maintenance mode (Settings › Featherlite)."
+msgstr ""
+
+#: patterns/coming-soon.php:18
+msgid "Coming soon"
+msgstr ""
+
+#: patterns/coming-soon.php:22
+msgid "We are working on something new. Follow us to hear when it is ready."
+msgstr ""
+
+#: patterns/contact.php
+msgctxt "Pattern title"
+msgid "Contact details with map link"
+msgstr ""
+
+#: patterns/contact.php
+msgctxt "Pattern description"
+msgid "Address, email, phone and opening hours in columns, with a call to action."
+msgstr ""
+
+#: patterns/contact.php:18
+#: patterns/part-footer-centered.php:17
+#: patterns/widget-contact-info.php:16
+#: patterns/widget-links.php:33
+msgid "Contact"
+msgstr ""
+
+#: patterns/contact.php:22
+msgid "Let’s talk about your project"
+msgstr ""
+
+#: patterns/contact.php:26
+msgid "Send us a few lines about what you need. We reply within one working day."
+msgstr ""
+
+#: patterns/contact.php:31
+msgid "Email us"
+msgstr ""
+
+#: patterns/contact.php:40
+msgid "Visit"
+msgstr ""
+
+#: patterns/contact.php:44
+msgid "Example Street 12"
+msgstr ""
+
+#: patterns/contact.php:44
+msgid "00100 Helsinki"
+msgstr ""
+
+#: patterns/contact.php:48
+msgid "Opening hours"
+msgstr ""
+
+#: patterns/contact.php:52
+msgid "Mon–Fri 9–17"
+msgstr ""
+
+#: patterns/contact.php:58
+msgid "Email"
+msgstr ""
+
+#: patterns/contact.php:66
+msgid "Phone"
+msgstr ""
+
+#: patterns/fancy-boxes.php
+msgctxt "Pattern title"
+msgid "Fancy boxes"
+msgstr ""
+
+#: patterns/fancy-boxes.php
+msgctxt "Pattern description"
+msgid "Three cards with an image, heading, text and link."
+msgstr ""
+
+#: patterns/fancy-boxes.php:23
+msgid "Strategy"
+msgstr ""
+
+#: patterns/fancy-boxes.php:27
+#: patterns/fancy-boxes.php:51
+#: patterns/fancy-boxes.php:75
+msgid "A sentence or two about this item, written for the people you want to reach."
+msgstr ""
+
+#: patterns/fancy-boxes.php:32
+#: patterns/fancy-boxes.php:56
+#: patterns/fancy-boxes.php:80
+msgid "Learn more"
+msgstr ""
+
+#: patterns/fancy-boxes.php:47
+msgid "Design"
+msgstr ""
+
+#: patterns/fancy-boxes.php:71
+msgid "Development"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern title"
+msgid "Questions and answers"
+msgstr ""
+
+#: patterns/faq.php
+msgctxt "Pattern description"
+msgid "Frequently asked questions as an accordion, one open at a time."
+msgstr ""
+
+#: patterns/faq.php:16
+msgid "Questions and answers"
+msgstr ""
+
+#: patterns/faq.php:20
+msgid "How long does a project take?"
+msgstr ""
+
+#: patterns/faq.php:21
+msgid "Most websites take four to eight weeks from the first meeting to launch."
+msgstr ""
+
+#: patterns/faq.php:26
+msgid "Can I update the site myself?"
+msgstr ""
+
+#: patterns/faq.php:27
+msgid "Yes. Everything is built with the WordPress block editor, so you can change text, images and pages without help."
+msgstr ""
+
+#: patterns/faq.php:32
+msgid "Do you offer hosting?"
+msgstr ""
+
+#: patterns/faq.php:33
+msgid "We recommend and set up hosting for you, and can look after updates and backups."
+msgstr ""
+
+#: patterns/faq.php:38
+msgid "What does it cost?"
+msgstr ""
+
+#: patterns/faq.php:39
+msgid "Every project is different. Tell us what you need and we will send a fixed quote."
+msgstr ""
+
+#: patterns/hero-image.php
+msgctxt "Pattern title"
+msgid "Hero: image with centred text"
+msgstr ""
+
+#: patterns/hero-image.php
+msgctxt "Pattern description"
+msgid "A full-screen image with a dark overlay, a large heading and two buttons."
+msgstr ""
+
+#: patterns/hero-image.php:16
+msgid "Design studio"
+msgstr ""
+
+#: patterns/hero-image.php:20
+msgid "We make brands people remember"
+msgstr ""
+
+#: patterns/hero-image.php:24
+msgid "Strategy, identity and websites for companies that want to stand out."
+msgstr ""
+
+#: patterns/hero-image.php:29
+#: patterns/slogan.php:29
+msgid "See our work"
+msgstr ""
+
+#: patterns/hero-image.php:33
+#: patterns/slogan.php:25
+msgid "Get in touch"
+msgstr ""
+
+#: patterns/hero-minimal.php
+msgctxt "Pattern title"
+msgid "Hero: large statement"
+msgstr ""
+
+#: patterns/hero-minimal.php
+msgctxt "Pattern description"
+msgid "A large statement with a short line and a link, without an image."
+msgstr ""
+
+#: patterns/hero-minimal.php:16
+msgid "Independent studio for brands, products and the web."
+msgstr ""
+
+#: patterns/hero-minimal.php:21
+msgid "Based in Helsinki, working with teams everywhere since 2014."
+msgstr ""
+
+#: patterns/hero-minimal.php:26
+msgid "Selected work"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "Pattern title"
+msgid "Hero: text beside an image"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "Pattern description"
+msgid "A heading, text and buttons next to a large image."
+msgstr ""
+
+#: patterns/hero-split.php:18
+msgid "Welcome"
+msgstr ""
+
+#: patterns/hero-split.php:22
+msgid "Websites that load fast and sell well"
+msgstr ""
+
+#: patterns/hero-split.php:26
+msgid "We design and build sites that are easy to update and quick on every device."
+msgstr ""
+
+#: patterns/hero-split.php:31
+msgid "Start a project"
+msgstr ""
+
+#: patterns/hero-split.php:35
+msgid "How we work"
+msgstr ""
+
+#: patterns/media-boxes.php
+msgctxt "Pattern title"
+msgid "Media boxes"
+msgstr ""
+
+#: patterns/media-boxes.php
+msgctxt "Pattern description"
+msgid "Three tall images with their captions on top."
+msgstr ""
+
+#: patterns/media-boxes.php:17
+msgid "Brand identity"
+msgstr ""
+
+#: patterns/media-boxes.php:23
+msgid "Campaign"
+msgstr ""
+
+#: patterns/media-boxes.php:29
+msgid "Product launch"
+msgstr ""
+
+#: patterns/no-results.php
+msgctxt "Pattern title"
+msgid "No search results"
+msgstr ""
+
+#: patterns/no-results.php
+msgctxt "Pattern description"
+msgid "Message shown when a search finds nothing."
+msgstr ""
+
+#: patterns/no-results.php:17
+msgid "Nothing found"
+msgstr ""
+
+#: patterns/no-results.php:21
+msgid "Try fewer or different words, check the spelling, or browse the latest posts instead."
+msgstr ""
+
+#: patterns/no-results.php:26
+msgid "Go to the home page"
+msgstr ""
+
+#: patterns/nothing-found.php
+msgctxt "Pattern title"
+msgid "Nothing found"
+msgstr ""
+
+#: patterns/nothing-found.php
+msgctxt "Pattern description"
+msgid "Message for empty archives."
+msgstr ""
+
+#: patterns/nothing-found.php:13
+#: patterns/template-index.php:36
+msgid "Nothing found."
+msgstr ""
+
+#: patterns/part-footer-centered.php
+msgctxt "Pattern title"
+msgid "Footer: centred"
+msgstr ""
+
+#: patterns/part-footer-centered.php
+msgctxt "Pattern description"
+msgid "Content of the \"Footer: centred\" template part."
+msgstr ""
+
+#: patterns/part-footer-centered.php:17
+#: patterns/widget-about.php:16
+msgid "About"
+msgstr ""
+
+#: patterns/part-footer-centered.php:17
+#: patterns/widget-links.php:29
+msgid "Work"
+msgstr ""
+
+#: patterns/part-footer-centered.php:17
+#: patterns/template-index.php:15
+msgid "Blog"
+msgstr ""
+
+#: patterns/part-footer-centered.php:23
+#: patterns/part-footer-columns.php:40
+msgid "All rights reserved."
+msgstr ""
+
+#: patterns/part-footer-columns.php
+msgctxt "Pattern title"
+msgid "Footer: columns on dark"
+msgstr ""
+
+#: patterns/part-footer-columns.php
+msgctxt "Pattern description"
+msgid "Content of the \"Footer: columns on dark\" template part."
+msgstr ""
+
+#: patterns/part-footer-columns.php:43
+msgid "Privacy policy"
+msgstr ""
+
+#: patterns/part-footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/part-footer.php
+msgctxt "Pattern description"
+msgid "Content of the \"Footer\" template part."
+msgstr ""
+
+#: patterns/part-footer.php:19
+msgid "Built with Featherlite"
+msgstr ""
+
+#: patterns/part-header-split.php
+msgctxt "Pattern title"
+msgid "Header: logo in the middle"
+msgstr ""
+
+#: patterns/part-header-split.php
+msgctxt "Pattern description"
+msgid "Content of the \"Header: logo in the middle\" template part."
+msgstr ""
+
+#: patterns/part-header-split.php:30
+#: patterns/part-header-top-bar.php:49
+msgid "Contact us"
+msgstr ""
+
+#: patterns/part-header-top-bar.php
+msgctxt "Pattern title"
+msgid "Header with top bar"
+msgstr ""
+
+#: patterns/part-header-top-bar.php
+msgctxt "Pattern description"
+msgid "Content of the \"Header with top bar\" template part."
+msgstr ""
+
+#: patterns/part-header-top-bar.php:18
+msgid "Mon–Fri 9:00–17:00"
+msgstr ""
+
+#: patterns/part-sidebar.php
+msgctxt "Pattern title"
+msgid "Sidebar"
+msgstr ""
+
+#: patterns/part-sidebar.php
+msgctxt "Pattern description"
+msgid "Content of the \"Sidebar\" template part."
+msgstr ""
+
+#: patterns/part-title-hero.php
+msgctxt "Pattern title"
+msgid "Title area: featured image"
+msgstr ""
+
+#: patterns/part-title-hero.php
+msgctxt "Pattern description"
+msgid "Content of the \"Title area: featured image\" template part."
+msgstr ""
+
+#: patterns/part-title-hero.php:21
+msgid "Scroll to content"
+msgstr ""
+
+#: patterns/pricing-table.php
+msgctxt "Pattern title"
+msgid "Pricing table"
+msgstr ""
+
+#: patterns/pricing-table.php
+msgctxt "Pattern description"
+msgid "Three plans side by side, with the middle one highlighted."
+msgstr ""
+
+#: patterns/pricing-table.php:18
+msgid "Starter"
+msgstr ""
+
+#: patterns/pricing-table.php:22
+#: patterns/pricing-table.php:58
+#: patterns/pricing-table.php:94
+msgid "/month"
+msgstr ""
+
+#: patterns/pricing-table.php:27
+msgid "One website"
+msgstr ""
+
+#: patterns/pricing-table.php:31
+msgid "Email support"
+msgstr ""
+
+#: patterns/pricing-table.php:35
+msgid "Monthly backups"
+msgstr ""
+
+#: patterns/pricing-table.php:41
+#: patterns/pricing-table.php:81
+#: patterns/pricing-table.php:117
+msgid "Choose plan"
+msgstr ""
+
+#: patterns/pricing-table.php:50
+msgid "Most popular"
+msgstr ""
+
+#: patterns/pricing-table.php:54
+msgid "Business"
+msgstr ""
+
+#: patterns/pricing-table.php:63
+msgid "Five websites"
+msgstr ""
+
+#: patterns/pricing-table.php:67
+msgid "Priority support"
+msgstr ""
+
+#: patterns/pricing-table.php:71
+msgid "Daily backups"
+msgstr ""
+
+#: patterns/pricing-table.php:75
+msgid "Performance reports"
+msgstr ""
+
+#: patterns/pricing-table.php:90
+msgid "Agency"
+msgstr ""
+
+#: patterns/pricing-table.php:99
+msgid "Unlimited websites"
+msgstr ""
+
+#: patterns/pricing-table.php:103
+msgid "Phone support"
+msgstr ""
+
+#: patterns/pricing-table.php:107
+msgid "Hourly backups"
+msgstr ""
+
+#: patterns/pricing-table.php:111
+msgid "Dedicated manager"
+msgstr ""
+
+#: patterns/search-form.php
+msgctxt "Pattern title"
+msgid "Search field"
+msgstr ""
+
+#: patterns/search-form.php
+msgctxt "Pattern description"
+msgid "Search field for the search results template."
+msgstr ""
+
+#: patterns/section-title.php
+msgctxt "Pattern title"
+msgid "Section title"
+msgstr ""
+
+#: patterns/section-title.php
+msgctxt "Pattern description"
+msgid "A small label, a heading and an introduction, centred."
+msgstr ""
+
+#: patterns/section-title.php:16
+msgid "What we do"
+msgstr ""
+
+#: patterns/section-title.php:20
+msgid "Services built around your goals"
+msgstr ""
+
+#: patterns/section-title.php:24
+msgid "A short introduction that tells visitors what this section is about and why it matters to them."
+msgstr ""
+
+#: patterns/slogan.php
+msgctxt "Pattern title"
+msgid "Slogan with buttons"
+msgstr ""
+
+#: patterns/slogan.php
+msgctxt "Pattern description"
+msgid "A full-width band with a large statement and two buttons."
+msgstr ""
+
+#: patterns/slogan.php:16
+msgid "Ready to start your next project?"
+msgstr ""
+
+#: patterns/slogan.php:20
+msgid "Tell us what you need and we will reply within one working day."
+msgstr ""
+
+#: patterns/split-content.php
+msgctxt "Pattern title"
+msgid "Split content"
+msgstr ""
+
+#: patterns/split-content.php
+msgctxt "Pattern description"
+msgid "A full-width band: image on one half, text on the other."
+msgstr ""
+
+#: patterns/split-content.php:17
+#: patterns/widget-links.php:21
+msgid "About us"
+msgstr ""
+
+#: patterns/split-content.php:21
+msgid "A small team with big attention to detail"
+msgstr ""
+
+#: patterns/split-content.php:25
+msgid "Use this space to tell your story. Keep it short and specific, and finish with one clear next step for the reader."
+msgstr ""
+
+#: patterns/split-content.php:30
+msgid "Meet the team"
+msgstr ""
+
+#: patterns/team-members.php
+msgctxt "Pattern title"
+msgid "Team members"
+msgstr ""
+
+#: patterns/team-members.php
+msgctxt "Pattern description"
+msgid "Three team members with photo, role and social links."
+msgstr ""
+
+#: patterns/team-members.php:21
+msgid "Alex Morgan"
+msgstr ""
+
+#: patterns/team-members.php:25
+msgid "Founder & director"
+msgstr ""
+
+#: patterns/team-members.php:43
+msgid "Sam Patel"
+msgstr ""
+
+#: patterns/team-members.php:47
+msgid "Lead designer"
+msgstr ""
+
+#: patterns/team-members.php:65
+msgid "Jamie Chen"
+msgstr ""
+
+#: patterns/team-members.php:69
+msgid "Developer"
+msgstr ""
+
+#: patterns/template-index.php
+msgctxt "Pattern title"
+msgid "Blog index"
+msgstr ""
+
+#: patterns/template-index.php
+msgctxt "Pattern description"
+msgid "Main content of the blog index template."
+msgstr ""
+
+#: patterns/template-single-sidebar.php
+msgctxt "Pattern title"
+msgid "Single post with sidebar"
+msgstr ""
+
+#: patterns/template-single-sidebar.php
+msgctxt "Pattern description"
+msgid "Main content of the single post with sidebar template."
+msgstr ""
+
+#: patterns/template-single-sidebar.php:37
+#: patterns/template-single.php:33
+msgid "Tags:"
+msgstr ""
+
+#: patterns/template-single-sidebar.php:42
+#: patterns/template-single.php:38
+msgid "Written by"
+msgstr ""
+
+#: patterns/template-single-sidebar.php:50
+#: patterns/template-single.php:46
+msgid "Previous"
+msgstr ""
+
+#: patterns/template-single-sidebar.php:51
+#: patterns/template-single.php:47
+msgid "Next"
+msgstr ""
+
+#: patterns/template-single-sidebar.php:81
+#: patterns/template-single.php:52
+msgid "Related posts"
+msgstr ""
+
+#: patterns/template-single.php
+msgctxt "Pattern title"
+msgid "Single post"
+msgstr ""
+
+#: patterns/template-single.php
+msgctxt "Pattern description"
+msgid "Main content of the single post template."
+msgstr ""
+
+#: patterns/widget-about.php
+msgctxt "Pattern title"
+msgid "Widget: about"
+msgstr ""
+
+#: patterns/widget-about.php
+msgctxt "Pattern description"
+msgid "A short introduction with social links."
+msgstr ""
+
+#: patterns/widget-about.php:20
+msgid "A short introduction: who you are, what you do and for whom. Two or three sentences are enough."
+msgstr ""
+
+#: patterns/widget-categories.php
+msgctxt "Pattern title"
+msgid "Widget: categories"
+msgstr ""
+
+#: patterns/widget-categories.php
+msgctxt "Pattern description"
+msgid "Post categories as pills."
+msgstr ""
+
+#: patterns/widget-categories.php:16
+msgid "Categories"
+msgstr ""
+
+#: patterns/widget-contact-info.php
+msgctxt "Pattern title"
+msgid "Widget: contact info"
+msgstr ""
+
+#: patterns/widget-contact-info.php
+msgctxt "Pattern description"
+msgid "Address, email and phone, with spam-protected email."
+msgstr ""
+
+#: patterns/widget-contact-info.php:21
+msgid "Example Street 12, 00100 Helsinki"
+msgstr ""
+
+#: patterns/widget-links.php
+msgctxt "Pattern title"
+msgid "Widget: links"
+msgstr ""
+
+#: patterns/widget-links.php
+msgctxt "Pattern description"
+msgid "A short list of links, for footer columns."
+msgstr ""
+
+#: patterns/widget-links.php:16
+msgid "Company"
+msgstr ""
+
+#: patterns/widget-links.php:25
+msgid "Services"
+msgstr ""
+
+#: patterns/widget-recent-posts.php
+msgctxt "Pattern title"
+msgid "Widget: recent posts"
+msgstr ""
+
+#: patterns/widget-recent-posts.php
+msgctxt "Pattern description"
+msgid "The five latest posts with dates."
+msgstr ""
+
+#: patterns/widget-recent-posts.php:16
+msgid "Recent posts"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr ""
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Primary to accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "Dark fade"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2X large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System sans-serif"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System serif"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header: logo in the middle"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header: logo on top"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header with top bar"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header: menu button only (off-canvas)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header: side (vertical)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer: columns on dark"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer: centred"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Title area"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Title area: coloured band"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Title area: featured image"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Sidebar"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Full width (no title)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Transparent header (over the first section)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Content and footer only"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Blank (content only)"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Sidebar on the right"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Sidebar on the left"
+msgstr ""
+
+#: styles/blocks/section-dark.json
+msgctxt "Style variation name"
+msgid "Dark section"
+msgstr ""
+
+#: styles/blocks/section-primary.json
+msgctxt "Style variation name"
+msgid "Primary section"
+msgstr ""
+
+#: styles/blocks/section-soft.json
+msgctxt "Style variation name"
+msgid "Soft section"
+msgstr ""

@@ -108,3 +108,16 @@ function featherlite_image_size_names( $sizes ) {
 add_filter( 'image_size_names_choose', 'featherlite_image_size_names' );
 
 require FEATHERLITE_DIR . '/inc/block-styles.php';
+
+// Updates from GitHub releases (left out of the WordPress.org package).
+if ( is_readable( FEATHERLITE_DIR . '/inc/updater.php' ) ) {
+	require FEATHERLITE_DIR . '/inc/updater.php';
+	new Featherlite_GitHub_Updater(
+		array(
+			'type'    => 'theme',
+			'slug'    => 'featherlite',
+			'version' => FEATHERLITE_VERSION,
+			'asset'   => 'featherlite.zip',
+		)
+	);
+}

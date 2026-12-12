@@ -57,12 +57,12 @@
 	}
 }
 
-/* Outline buttons on dark and primary sections use the section's text colour. */
-:is(.is-style-section-dark, .is-style-section-primary) .wp-block-button.is-style-outline > .wp-block-button__link {
+/* Outline buttons on dark and primary sections and dark covers use the text colour. */
+:is(.is-style-section-dark, .is-style-section-primary, .wp-block-cover:not(.is-light)) .wp-block-button.is-style-outline > .wp-block-button__link {
 	color: inherit;
 }
 
-:is(.is-style-section-dark, .is-style-section-primary) .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+:is(.is-style-section-dark, .is-style-section-primary, .wp-block-cover:not(.is-light)) .wp-block-button.is-style-outline > .wp-block-button__link:hover {
 	border-color: var(--wp--preset--color--base);
 	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--contrast);
