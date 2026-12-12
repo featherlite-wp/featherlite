@@ -1,0 +1,18 @@
+// Counter: front end and editor. Loaded only where the block is used.
+.wp-block-featherlite-counter {
+	&__number {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--huge, 3.5rem);
+		font-weight: 700;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__label {
+		margin: 0.5em 0 0;
+		color: var(--wp--preset--color--contrast-2, currentColor);
+	}
+
+	&.has-text-align-center { text-align: center; }
+	&.has-text-align-right { text-align: right; }
+}

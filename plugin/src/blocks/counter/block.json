@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "featherlite/counter",
+	"version": "0.1.0",
+	"title": "Counter",
+	"category": "featherlite",
+	"icon": "performance",
+	"description": "A number that counts up when it scrolls into view, with an optional prefix, suffix and label.",
+	"keywords": [ "number", "stat", "statistic", "count up" ],
+	"textdomain": "featherlite-blocks",
+	"attributes": {
+		"start": { "type": "number", "default": 0 },
+		"end": { "type": "number", "default": 100 },
+		"decimals": { "type": "number", "default": 0 },
+		"duration": { "type": "number", "default": 2000 },
+		"separator": { "type": "string", "default": "," },
+		"decimalPoint": { "type": "string", "default": "." },
+		"prefix": { "type": "string", "default": "" },
+		"suffix": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"textAlign": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"color": { "text": true, "background": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true, "__experimentalFontFamily": true },
+		"shadow": true,
+		"__experimentalBorder": { "radius": true, "width": true, "color": true, "style": true }
+	},
+	"example": {
+		"attributes": { "end": 250, "suffix": "+", "label": "Happy clients" }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

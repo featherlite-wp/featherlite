@@ -1,0 +1,67 @@
+# Local development environment. Credentials below are for local use only.
+#
+#   docker compose up -d                      start WordPress on http://localhost:8088
+#   docker compose run --rm node npm install  install build tools (first time)
+#   docker compose run --rm node npm run build
+#   docker compose run --rm node npm start    rebuild on change
+#   docker compose run --rm cli wp <command>  WP-CLI
+
+name: featherlite
+
+services:
+  db:
+    image: mariadb:lts
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports:
+      - "8088:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'local' );
+        define( 'SCRIPT_DEBUG', true );
+    volumes:
+      - wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/featherlite
+      - ./plugin:/var/www/html/wp-content/plugins/featherlite-blocks
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [tools]
+    depends_on: [db]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/featherlite
+      - ./plugin:/var/www/html/wp-content/plugins/featherlite-blocks
+
+  node:
+    image: node:22-alpine
+    profiles: [tools]
+    working_dir: /app/plugin
+    volumes:
+      - ./:/app
+      - node_modules:/app/plugin/node_modules
+
+volumes:
+  db:
+  wp:
+  node_modules:

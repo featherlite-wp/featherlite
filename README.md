@@ -17,6 +17,28 @@ A lightweight WordPress block theme. Each page loads only the CSS and JavaScript
 - WordPress 6.6 or later
 - PHP 7.4 or later
 
+## Repository layout
+
+| Folder | Installs as |
+|---|---|
+| `theme/` | `wp-content/themes/featherlite` |
+| `plugin/` | `wp-content/plugins/featherlite-blocks` (Featherlite Blocks) |
+
+See [ROADMAP.md](ROADMAP.md) for what is built and what is next.
+
+## Development
+
+Only Docker is needed; Node runs inside a container.
+
+```sh
+docker compose up -d                                  # WordPress on http://localhost:8088
+docker compose run --rm node npm install              # first time only
+docker compose run --rm node npm run build            # build blocks
+docker compose run --rm node npm start                # rebuild on change
+docker compose run --rm cli wp theme activate featherlite
+docker compose run --rm cli wp plugin activate featherlite-blocks
+```
+
 ## License
 
 Featherlite is free software, licensed under the [GNU General Public License v2.0 or later](LICENSE).

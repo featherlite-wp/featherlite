@@ -1,0 +1,13 @@
+/* core/button: loaded only on pages that contain a button. */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border: 2px solid currentColor;
+	padding: calc(0.75em - 2px) calc(1.5em - 2px);
+	background: transparent;
+	color: var(--wp--preset--color--primary);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--wp--preset--color--primary);
+	border-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--base);
+}

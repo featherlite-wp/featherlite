@@ -1,0 +1,50 @@
+/*
+Theme Name:        Featherlite
+Theme URI:         https://github.com/featherlite-wp/featherlite
+Author:            Featherlite contributors
+Author URI:        https://github.com/featherlite-wp
+Description:       A lightweight block theme. Each page loads only the CSS and JavaScript its blocks use. Pair it with the Featherlite Blocks plugin for sliders, galleries, counters, portfolios and more.
+Version:           0.1.0
+Requires at least: 6.6
+Tested up to:      7.1
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       featherlite
+Tags:              block-patterns, block-styles, full-site-editing, wide-blocks, custom-colors, custom-logo, editor-style, rtl-language-support, translation-ready, one-column, portfolio, blog
+*/
+
+/*
+ * Most styling comes from theme.json. This file holds only the few global rules
+ * theme.json cannot express. Styles for individual blocks live in
+ * assets/css/blocks/ and load only on pages that use that block.
+ */
+
+:where(html) {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:where(html) {
+		scroll-behavior: auto;
+	}
+}
+
+/* Visible keyboard focus everywhere. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+/* Screen-reader text (used by skip links and icon-only buttons). */
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
